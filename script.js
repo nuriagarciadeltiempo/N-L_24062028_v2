@@ -6,29 +6,19 @@ const body =
   document.body;
 
 const header =
-  document.querySelector(
-    ".site-header"
-  );
+  document.querySelector(".site-header");
 
 const menuToggle =
-  document.querySelector(
-    ".menu-toggle"
-  );
+  document.querySelector(".menu-toggle");
 
 const nav =
-  document.querySelector(
-    ".main-nav"
-  );
+  document.querySelector(".main-nav");
 
 const navLinks =
-  document.querySelectorAll(
-    ".main-nav a"
-  );
+  document.querySelectorAll(".main-nav a");
 
 const revealElements =
-  document.querySelectorAll(
-    ".reveal"
-  );
+  document.querySelectorAll(".reveal");
 
 
 /* =========================================================
@@ -36,24 +26,16 @@ const revealElements =
    ========================================================= */
 
 const invitationGate =
-  document.querySelector(
-    "#invitation-gate"
-  );
+  document.querySelector("#invitation-gate");
 
 const openInvitation =
-  document.querySelector(
-    "#open-invitation"
-  );
+  document.querySelector("#open-invitation");
 
 const invitationCard =
-  document.querySelector(
-    "#invitation-card"
-  );
+  document.querySelector("#invitation-card");
 
 const enterSite =
-  document.querySelector(
-    "#enter-site"
-  );
+  document.querySelector("#enter-site");
 
 
 if (
@@ -89,6 +71,18 @@ if (
 
           invitationGate
             .classList
+            .add("is-card-rising");
+
+        },
+        750
+      );
+
+
+      window.setTimeout(
+        () => {
+
+          invitationGate
+            .classList
             .add("is-open");
 
 
@@ -101,22 +95,22 @@ if (
 
           enterSite
             ?.focus({
-              preventScroll:
-                true
+              preventScroll: true
             });
 
         },
-
-        2000
-
+        2100
       );
 
     }
-
   );
 
 }
 
+
+/* =========================================================
+   ENTRAR EN LA WEB
+   ========================================================= */
 
 if (
   invitationGate &&
@@ -134,9 +128,7 @@ if (
 
       body
         .classList
-        .remove(
-          "invitation-locked"
-        );
+        .remove("invitation-locked");
 
 
       window.setTimeout(
@@ -147,29 +139,23 @@ if (
 
 
           document
-            .querySelector(
-              "#inici"
-            )
+            .querySelector("#inici")
             ?.scrollIntoView({
-              block:
-                "start"
+              block: "start"
             });
 
         },
-
-        650
-
+        700
       );
 
     }
-
   );
 
 }
 
 
 /* =========================================================
-   HEADER AL HACER SCROLL
+   HEADER
    ========================================================= */
 
 function updateHeader() {
@@ -196,8 +182,7 @@ window.addEventListener(
   "scroll",
   updateHeader,
   {
-    passive:
-      true
+    passive: true
   }
 );
 
@@ -218,9 +203,7 @@ if (
       const open =
         nav
           .classList
-          .toggle(
-            "is-open"
-          );
+          .toggle("is-open");
 
 
       menuToggle
@@ -244,7 +227,6 @@ if (
           : "";
 
     }
-
   );
 
 }
@@ -259,16 +241,12 @@ navLinks.forEach(
 
         nav
           ?.classList
-          .remove(
-            "is-open"
-          );
+          .remove("is-open");
 
 
         menuToggle
           ?.classList
-          .remove(
-            "is-open"
-          );
+          .remove("is-open");
 
 
         menuToggle
@@ -282,16 +260,14 @@ navLinks.forEach(
           "";
 
       }
-
     );
 
   }
-
 );
 
 
 /* =========================================================
-   ANIMACIONES AL ENTRAR EN PANTALLA
+   ANIMACIONES DE SCROLL
    ========================================================= */
 
 if (
@@ -319,9 +295,7 @@ if (
 
             entry.target
               .classList
-              .add(
-                "is-visible"
-              );
+              .add("is-visible");
 
 
             observer
@@ -330,7 +304,6 @@ if (
               );
 
           }
-
         );
 
       },
@@ -344,38 +317,29 @@ if (
           "0px 0px -6% 0px"
 
       }
-
     );
 
 
-  revealElements
-    .forEach(
-      element => {
+  revealElements.forEach(
+    element => {
 
-        revealObserver
-          .observe(
-            element
-          );
+      revealObserver
+        .observe(element);
 
-      }
-
-    );
+    }
+  );
 
 } else {
 
-  revealElements
-    .forEach(
-      element => {
+  revealElements.forEach(
+    element => {
 
-        element
-          .classList
-          .add(
-            "is-visible"
-          );
+      element
+        .classList
+        .add("is-visible");
 
-      }
-
-    );
+    }
+  );
 
 }
 
@@ -403,18 +367,15 @@ if (countdown) {
       "[data-days]"
     );
 
-
   const hours =
     countdown.querySelector(
       "[data-hours]"
     );
 
-
   const minutes =
     countdown.querySelector(
       "[data-minutes]"
     );
-
 
   const seconds =
     countdown.querySelector(
@@ -458,76 +419,70 @@ if (countdown) {
 
     const remainingDays =
       Math.floor(
-        total /
-        86400
+        total / 86400
       );
 
 
     const remainingHours =
       Math.floor(
         (
-          total %
-          86400
+          total % 86400
         )
-        /
-        3600
+        / 3600
       );
 
 
     const remainingMinutes =
       Math.floor(
         (
-          total %
-          3600
+          total % 3600
         )
-        /
-        60
+        / 60
       );
 
 
     const remainingSeconds =
-      total %
-      60;
+      total % 60;
 
 
     days.textContent =
       String(
         remainingDays
       )
-      .padStart(
-        3,
-        "0"
-      );
+        .padStart(
+          3,
+          "0"
+        );
 
 
     hours.textContent =
       String(
         remainingHours
       )
-      .padStart(
-        2,
-        "0"
-      );
+        .padStart(
+          2,
+          "0"
+        );
 
 
     minutes.textContent =
       String(
         remainingMinutes
       )
-      .padStart(
-        2,
-        "0"
-      );
+        .padStart(
+          2,
+          "0"
+        );
 
 
     seconds.textContent =
       String(
         remainingSeconds
       )
-      .padStart(
-        2,
-        "0"
-      );
+        .padStart(
+          2,
+          "0"
+        );
 
   }
 
@@ -539,107 +494,5 @@ if (countdown) {
     tick,
     1000
   );
-
-}
-
-
-/* =========================================================
-   ÍNDICE LATERAL ACTIVO
-   ========================================================= */
-
-const pageSections =
-  document.querySelectorAll(
-    ".page-section"
-  );
-
-
-const sideLinks =
-  document.querySelectorAll(
-    ".side-nav a[data-section]"
-  );
-
-
-if (
-  "IntersectionObserver"
-  in window &&
-  pageSections.length &&
-  sideLinks.length
-) {
-
-  const sectionObserver =
-    new IntersectionObserver(
-
-      entries => {
-
-        const visible =
-          entries
-
-            .filter(
-              entry =>
-                entry.isIntersecting
-            )
-
-            .sort(
-              (a, b) =>
-                b.intersectionRatio -
-                a.intersectionRatio
-            )[0];
-
-
-        if (!visible) {
-          return;
-        }
-
-
-        sideLinks
-          .forEach(
-            link => {
-
-              link
-                .classList
-                .toggle(
-
-                  "is-active",
-
-                  link.dataset.section ===
-                  visible.target.id
-
-                );
-
-            }
-
-          );
-
-      },
-
-      {
-
-        threshold:
-          [
-            .2,
-            .45,
-            .7
-          ],
-
-        rootMargin:
-          "-20% 0px -55% 0px"
-
-      }
-
-    );
-
-
-  pageSections
-    .forEach(
-      section => {
-
-        sectionObserver
-          .observe(
-            section
-          );
-
-      }
-
-    );
 
 }
