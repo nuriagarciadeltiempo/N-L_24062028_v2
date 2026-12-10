@@ -2662,12 +2662,66 @@ main {
   }
 
 
-  .section-photo {
+  /* =========================================================
+   FOTO DE LA MASIA
+   ========================================================= */
 
-    height:
-      460px;
+.masia-photo-wrapper {
+
+  width: 100%;
+
+  overflow: hidden;
+
+  border-radius: 2px;
+
+}
+
+
+.masia-photo {
+
+  width: 100%;
+
+  height: 520px;
+
+  display: block;
+
+  object-fit: cover;
+
+  object-position: center center;
+
+}
+
+
+/* =========================================================
+   FOTO DE LA MASIA - TABLET
+   ========================================================= */
+
+@media(max-width:900px) {
+
+  .masia-photo {
+
+    height: 440px;
 
   }
+
+}
+
+
+/* =========================================================
+   FOTO DE LA MASIA - MÓVIL
+   ========================================================= */
+
+@media(max-width:560px) {
+
+  .masia-photo {
+
+    height: 360px;
+
+    object-position: center center;
+
+  }
+
+}
 
 
   .invitation-card {
