@@ -1,343 +1,1091 @@
 <!doctype html>
 <html lang="ca">
+
 <head>
+
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="Casament de Núria i Luis · 24 de juny de 2028 · Torre d'en Bru, Vic">
-  <meta name="theme-color" content="#FAF7F2">
 
-  <title>Núria & Luis · 24.06.2028</title>
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <meta
+    name="robots"
+    content="noindex,nofollow"
+  >
 
-  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <meta
+    name="description"
+    content="Casament de Núria i Luis · 24 de juny de 2028 · Torre d'en Bru, Vic"
+  >
+
+  <meta
+    name="theme-color"
+    content="#FAF7F2"
+  >
+
+  <title>
+    Núria & Luis · 24.06.2028
+  </title>
+
+
+  <!-- =====================================================
+       TIPOGRAFÍAS
+       ===================================================== -->
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+    rel="stylesheet"
+  >
+
+
+  <!-- =====================================================
+       ARCHIVOS
+       ===================================================== -->
+
+  <link
+    rel="icon"
+    href="assets/icons/favicon.svg"
+    type="image/svg+xml"
+  >
+
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
+
+  <link
+    rel="stylesheet"
+    href="styles.css"
+  >
+
+  <script
+    src="script.js"
+    defer
+  ></script>
+
 </head>
 
+
 <body class="invitation-locked">
+
 
   <!-- =====================================================
        INVITACIÓ D'ENTRADA
        ===================================================== -->
-  <section class="invitation-gate" id="invitation-gate" aria-label="Invitació de casament">
-    <div class="gate-botanical gate-botanical--top" aria-hidden="true"></div>
-    <div class="gate-botanical gate-botanical--bottom" aria-hidden="true"></div>
 
-    <div class="gate-heading" aria-hidden="true">
-      <p>Núria & Luis</p>
-      <span>24 · 06 · 2028</span>
-    </div>
+  <section
+    class="invitation-gate"
+    id="invitation-gate"
+    aria-label="Invitació de casament"
+  >
 
-    <div class="envelope-scene" id="envelope-scene">
-      <div class="envelope" aria-hidden="true">
+    <div
+      class="gate-paper-grain"
+      aria-hidden="true"
+    ></div>
+
+
+    <!-- ===================================================
+         SOBRE
+         =================================================== -->
+
+    <div
+      class="envelope-scene"
+      id="envelope-scene"
+    >
+
+      <div
+        class="envelope"
+        aria-hidden="true"
+      >
+
         <div class="envelope-back"></div>
+
+
+        <!-- TARJETA DENTRO DEL SOBRE -->
+
         <div class="envelope-letter-preview">
-          <span>N & L</span>
+
+          <div class="envelope-letter-preview__inner">
+
+
+            <div class="preview-watercolor">
+
+              <img
+                src="assets/images/torre-en-bru-watercolor.png"
+                alt=""
+              >
+
+            </div>
+
+
+            <div class="preview-copy">
+
+              <span>
+                Ens casem
+              </span>
+
+              <strong>
+                Núria & Luis
+              </strong>
+
+              <small>
+                24 · 06 · 2028
+              </small>
+
+            </div>
+
+
+          </div>
+
         </div>
-        <div class="envelope-front envelope-front--left"></div>
-        <div class="envelope-front envelope-front--right"></div>
-        <div class="envelope-front envelope-front--bottom"></div>
+
+
+        <!-- FRONTALES DEL SOBRE -->
+
+        <div
+          class="envelope-front envelope-front--left"
+        ></div>
+
+        <div
+          class="envelope-front envelope-front--right"
+        ></div>
+
+        <div
+          class="envelope-front envelope-front--bottom"
+        ></div>
+
+
+        <!-- SOLAPA -->
+
         <div class="envelope-flap"></div>
+
+
       </div>
 
-      <button class="wax-seal" id="open-invitation" type="button" aria-label="Obrir la invitació">
-        <span class="wax-seal__monogram">N<span>/</span>L</span>
+
+      <!-- =================================================
+           SELLO
+           ================================================= -->
+
+      <button
+        class="wax-seal"
+        id="open-invitation"
+        type="button"
+        aria-label="Obrir la invitació"
+      >
+
+        <span class="wax-seal__monogram">
+
+          N
+
+          <span>
+            &
+          </span>
+
+          L
+
+        </span>
+
       </button>
 
-      <p class="open-hint" id="open-hint">Toca el segell per obrir la invitació</p>
+
+      <p
+        class="open-hint"
+        id="open-hint"
+      >
+        Toca el segell per obrir la invitació
+      </p>
+
+
     </div>
 
-    <article class="invitation-card" id="invitation-card" aria-hidden="true">
+
+    <!-- ===================================================
+         INVITACIÓN ABIERTA
+         =================================================== -->
+
+    <article
+      class="invitation-card"
+      id="invitation-card"
+      aria-hidden="true"
+    >
+
+
+      <!-- ACUARELA -->
+
       <div class="invitation-card__art">
-        <img src="assets/images/torre-en-bru-watercolor.png" alt="Aquarel·la de l'arc de Torre d'en Bru">
+
+        <div class="invitation-card__art-paper">
+
+          <img
+            src="assets/images/torre-en-bru-watercolor.png"
+            alt="Aquarel·la de Torre d'en Bru"
+          >
+
+        </div>
+
       </div>
+
+
+      <!-- INFORMACIÓN -->
 
       <div class="invitation-card__copy">
-        <img class="invitation-card__mark" src="assets/images/logo-header_v2.png" alt="">
-        <p class="invitation-kicker">Ens casem</p>
-        <h1>Núria <em>&</em> Luis</h1>
-        <p class="invitation-date">24 de juny de 2028</p>
-        <div class="invitation-rule" aria-hidden="true"></div>
-        <p class="invitation-place">Casa Rural Torre d'en Bru</p>
-        <p class="invitation-address">Ctra. Barcelona, s/n · 08500 Vic, Barcelona</p>
 
-        <button class="button button--primary invitation-enter" id="enter-site" type="button">
+
+        <img
+          class="invitation-card__mark"
+          src="assets/images/logo-header_v2.png"
+          alt=""
+        >
+
+
+        <p class="invitation-kicker">
+          Ens casem
+        </p>
+
+
+        <h1>
+          Núria <em>&</em> Luis
+        </h1>
+
+
+        <p class="invitation-date">
+          24 de juny de 2028
+        </p>
+
+
+        <div
+          class="invitation-rule"
+          aria-hidden="true"
+        ></div>
+
+
+        <p class="invitation-place">
+          Casa Rural Torre d'en Bru
+        </p>
+
+
+        <p class="invitation-address">
+          Ctra. Barcelona, s/n
+          <br>
+          08500 Vic, Barcelona
+        </p>
+
+
+        <button
+          class="button button--primary invitation-enter"
+          id="enter-site"
+          type="button"
+        >
+
           Descobriu la celebració
-          <span aria-hidden="true">→</span>
+
+          <span aria-hidden="true">
+            →
+          </span>
+
         </button>
+
+
       </div>
+
+
     </article>
+
+
   </section>
+
 
   <!-- =====================================================
        HEADER
        ===================================================== -->
-  <header class="site-header" id="top">
-    <a class="brand" href="#inici" aria-label="Tornar a l'inici">
-      <img class="brand-logo" src="assets/images/logo-header_v2.png" alt="Monograma de Núria i Luis">
+
+  <header
+    class="site-header"
+    id="top"
+  >
+
+    <a
+      class="brand"
+      href="#inici"
+      aria-label="Tornar a l'inici"
+    >
+
+      <img
+        class="brand-logo"
+        src="assets/images/logo-header_v2.png"
+        alt="Monograma de Núria i Luis"
+      >
+
     </a>
 
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Obrir menú">
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="main-nav"
+      aria-label="Obrir menú"
+    >
+
       <span></span>
       <span></span>
       <span></span>
+
     </button>
 
-    <nav id="main-nav" class="main-nav" aria-label="Navegació principal">
-      <a href="#nosaltres">Nosaltres</a>
-      <a href="#dia">El dia</a>
-      <a href="#lloc">El lloc</a>
-      <a href="#dresscode">Dress code</a>
-      <a href="#regal">Regal</a>
-      <a href="#faq">Preguntes</a>
-      <a href="#rsvp">Confirmació</a>
+
+    <nav
+      id="main-nav"
+      class="main-nav"
+      aria-label="Navegació principal"
+    >
+
+      <a href="#nosaltres">
+        Nosaltres
+      </a>
+
+      <a href="#dia">
+        El dia
+      </a>
+
+      <a href="#lloc">
+        El lloc
+      </a>
+
+      <a href="#dresscode">
+        Dress code
+      </a>
+
+      <a href="#regal">
+        Regal
+      </a>
+
+      <a href="#faq">
+        Preguntes
+      </a>
+
+      <a href="#rsvp">
+        Confirmació
+      </a>
+
     </nav>
+
+
   </header>
+
 
   <!-- =====================================================
        ÍNDEX LATERAL
        ===================================================== -->
-  <nav class="side-nav" aria-label="Índex de la pàgina">
-    <a href="#inici" data-section="inici"><span></span><b>Inici</b></a>
-    <a href="#nosaltres" data-section="nosaltres"><span></span><b>Nosaltres</b></a>
-    <a href="#dia" data-section="dia"><span></span><b>El dia</b></a>
-    <a href="#lloc" data-section="lloc"><span></span><b>El lloc</b></a>
-    <a href="#dresscode" data-section="dresscode"><span></span><b>Dress code</b></a>
-    <a href="#regal" data-section="regal"><span></span><b>Regal</b></a>
-    <a href="#rsvp" data-section="rsvp"><span></span><b>Confirmació</b></a>
+
+  <nav
+    class="side-nav"
+    aria-label="Índex de la pàgina"
+  >
+
+    <a
+      href="#inici"
+      data-section="inici"
+    >
+      <span></span>
+      <b>Inici</b>
+    </a>
+
+    <a
+      href="#nosaltres"
+      data-section="nosaltres"
+    >
+      <span></span>
+      <b>Nosaltres</b>
+    </a>
+
+    <a
+      href="#dia"
+      data-section="dia"
+    >
+      <span></span>
+      <b>El dia</b>
+    </a>
+
+    <a
+      href="#lloc"
+      data-section="lloc"
+    >
+      <span></span>
+      <b>El lloc</b>
+    </a>
+
+    <a
+      href="#dresscode"
+      data-section="dresscode"
+    >
+      <span></span>
+      <b>Dress code</b>
+    </a>
+
+    <a
+      href="#regal"
+      data-section="regal"
+    >
+      <span></span>
+      <b>Regal</b>
+    </a>
+
+    <a
+      href="#rsvp"
+      data-section="rsvp"
+    >
+      <span></span>
+      <b>Confirmació</b>
+    </a>
+
   </nav>
 
+
   <main>
+
 
     <!-- ===================================================
          HERO
          =================================================== -->
-    <section id="inici" class="hero page-section">
-      <div class="hero-paper" aria-hidden="true"></div>
-      <div class="hero-botanical hero-botanical--left" aria-hidden="true"></div>
+
+    <section
+      id="inici"
+      class="hero page-section"
+    >
+
+      <div
+        class="hero-paper"
+        aria-hidden="true"
+      ></div>
+
+      <div
+        class="hero-botanical hero-botanical--left"
+        aria-hidden="true"
+      ></div>
+
 
       <div class="hero-grid">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">Benvinguts</p>
-          <h2 class="hero-title">Núria <em>&</em> Luis</h2>
-          <p class="hero-subtitle">Ens casem!</p>
-          <p class="hero-date">24 · 06 · 2028</p>
 
-          <div class="countdown" data-countdown="2028-06-24T18:00:00+02:00" aria-label="Compte enrere per al casament">
-            <div><strong data-days>000</strong><span>dies</span></div>
-            <div><strong data-hours>00</strong><span>hores</span></div>
-            <div><strong data-minutes>00</strong><span>minuts</span></div>
-            <div><strong data-seconds>00</strong><span>segons</span></div>
+
+        <div class="hero-copy reveal">
+
+          <p class="eyebrow">
+            Benvinguts
+          </p>
+
+          <h2 class="hero-title">
+            Núria <em>&</em> Luis
+          </h2>
+
+          <p class="hero-subtitle">
+            Ens casem!
+          </p>
+
+          <p class="hero-date">
+            24 · 06 · 2028
+          </p>
+
+
+          <!-- CUENTA ATRÁS -->
+
+          <div
+            class="countdown"
+            data-countdown="2028-06-24T18:00:00+02:00"
+            aria-label="Compte enrere per al casament"
+          >
+
+            <div>
+              <strong data-days>
+                000
+              </strong>
+              <span>
+                dies
+              </span>
+            </div>
+
+            <div>
+              <strong data-hours>
+                00
+              </strong>
+              <span>
+                hores
+              </span>
+            </div>
+
+            <div>
+              <strong data-minutes>
+                00
+              </strong>
+              <span>
+                minuts
+              </span>
+            </div>
+
+            <div>
+              <strong data-seconds>
+                00
+              </strong>
+              <span>
+                segons
+              </span>
+            </div>
+
           </div>
 
-          <a class="button button--primary" href="#rsvp">Confirmar assistència <span aria-hidden="true">→</span></a>
+
+          <a
+            class="button button--primary"
+            href="#rsvp"
+          >
+
+            Confirmar assistència
+
+            <span aria-hidden="true">
+              →
+            </span>
+
+          </a>
+
+
         </div>
+
 
         <div class="hero-art reveal">
+
           <div class="hero-art__frame">
-            <img src="assets/images/torre-en-bru-watercolor.png" alt="Aquarel·la de Torre d'en Bru">
+
+            <img
+              src="assets/images/torre-en-bru-watercolor.png"
+              alt="Aquarel·la de Torre d'en Bru"
+            >
+
           </div>
+
         </div>
+
+
       </div>
+
+
     </section>
 
-    <div class="ribbon-divider" aria-hidden="true"></div>
+
+    <div
+      class="ribbon-divider"
+      aria-hidden="true"
+    ></div>
+
 
     <!-- ===================================================
          NOSALTRES
          =================================================== -->
-    <section id="nosaltres" class="section section--intro page-section">
-      <div class="section-inner section-inner--narrow reveal">
-        <p class="eyebrow">Nosaltres</p>
-        <h2>Una revetlla per celebrar-nos.</h2>
+
+    <section
+      id="nosaltres"
+      class="section section--intro page-section"
+    >
+
+      <div
+        class="section-inner section-inner--narrow reveal"
+      >
+
+        <p class="eyebrow">
+          Nosaltres
+        </p>
+
+        <h2>
+          Una revetlla per celebrar-nos.
+        </h2>
+
         <p class="lead">
-          El 24 de juny de 2028 volem reunir la nostra gent i celebrar-ho sense presses:
-          una tarda d'estiu, una masia, una taula compartida i una nit de Sant Joan feta molt nostra.
+          El 24 de juny de 2028 volem reunir la nostra gent i
+          celebrar-ho sense presses: una tarda d'estiu, una masia,
+          una taula compartida i una nit de Sant Joan feta molt nostra.
         </p>
+
         <p>
-          Aquesta web serà la nostra invitació i també el lloc on anirem actualitzant tots els detalls
-          que necessitareu a mesura que s'acosti el dia.
+          Aquesta web serà la nostra invitació i també el lloc on
+          anirem actualitzant tots els detalls que necessitareu a
+          mesura que s'acosti el dia.
         </p>
+
       </div>
+
     </section>
+
 
     <!-- ===================================================
          EL DIA
          =================================================== -->
-    <section id="dia" class="section section--olive-wash page-section">
+
+    <section
+      id="dia"
+      class="section section--olive-wash page-section"
+    >
+
       <div class="section-inner">
+
+
         <div class="section-heading reveal">
-          <p class="eyebrow">24 de juny</p>
-          <h2>El pla</h2>
+
+          <p class="eyebrow">
+            24 de juny
+          </p>
+
+          <h2>
+            El pla
+          </h2>
+
           <p>
-            Encara estem acabant de donar forma al dia. Més endavant compartirem els horaris definitius,
+            Encara estem acabant de donar forma al dia.
+            Més endavant compartirem els horaris definitius,
             però ja us podem avançar l'esperit de la celebració.
           </p>
+
         </div>
+
 
         <div class="day-cards">
-          <article class="day-card reveal">
-            <span class="day-card__number">01</span>
-            <h3>Una tarda tranquil·la</h3>
-            <p>Arribada a la masia, retrobaments i temps per començar a gaudir del lloc.</p>
-          </article>
+
 
           <article class="day-card reveal">
-            <span class="day-card__number">02</span>
-            <h3>Celebrar</h3>
-            <p>Una cerimònia íntima, aperitiu i una taula d'estiu pensada per compartir.</p>
+
+            <span class="day-card__number">
+              01
+            </span>
+
+            <h3>
+              Una tarda tranquil·la
+            </h3>
+
+            <p>
+              Arribada a la masia, retrobaments i temps per
+              començar a gaudir del lloc.
+            </p>
+
           </article>
 
+
           <article class="day-card reveal">
-            <span class="day-card__number">03</span>
-            <h3>Revetlla</h3>
-            <p>Llums, música, brindis i una nit llarga amb aquella màgia una mica fairy de Sant Joan.</p>
+
+            <span class="day-card__number">
+              02
+            </span>
+
+            <h3>
+              Celebrar
+            </h3>
+
+            <p>
+              Una cerimònia íntima, aperitiu i una taula
+              d'estiu pensada per compartir.
+            </p>
+
           </article>
+
+
+          <article class="day-card reveal">
+
+            <span class="day-card__number">
+              03
+            </span>
+
+            <h3>
+              Revetlla
+            </h3>
+
+            <p>
+              Llums, música, brindis i una nit llarga amb aquella
+              màgia una mica fairy de Sant Joan.
+            </p>
+
+          </article>
+
+
         </div>
 
-        <p class="detail-note reveal">Els horaris i detalls pràctics arribaran més endavant.</p>
+
+        <p class="detail-note reveal">
+          Els horaris i detalls pràctics arribaran més endavant.
+        </p>
+
+
       </div>
+
     </section>
+
 
     <!-- ===================================================
          EL LLOC
          =================================================== -->
-    <section id="lloc" class="section section--venue page-section">
+
+    <section
+      id="lloc"
+      class="section section--venue page-section"
+    >
+
       <div class="venue-grid">
+
+
         <div class="venue-photo reveal">
-          <img src="assets/images/masia.jpg" alt="Casa Rural Torre d'en Bru, Vic">
+
+          <img
+            src="assets/images/masia.jpg"
+            alt="Casa Rural Torre d'en Bru, Vic"
+          >
+
         </div>
+
 
         <div class="venue-copy reveal">
-          <p class="eyebrow">El lloc</p>
-          <h2>Torre d'en Bru</h2>
-          <p class="venue-name">Casa Rural Torre d'en Bru</p>
-          <p>Ctra. Barcelona, s/n<br>08500 Vic, Barcelona</p>
-          <p>
-            Una casa de camp envoltada de verd, amb espais per celebrar la tarda, sopar a la fresca
-            i allargar la revetlla fins que el cos digui prou.
+
+          <p class="eyebrow">
+            El lloc
           </p>
 
-          <a class="button button--outline" href="https://www.google.com/maps/search/?api=1&query=Casa+Rural+Torre+d%27en+Bru+Vic" target="_blank" rel="noopener noreferrer">
-            Obrir a Google Maps <span aria-hidden="true">↗</span>
+          <h2>
+            Torre d'en Bru
+          </h2>
+
+          <p class="venue-name">
+            Casa Rural Torre d'en Bru
+          </p>
+
+          <p>
+            Ctra. Barcelona, s/n
+            <br>
+            08500 Vic, Barcelona
+          </p>
+
+          <p>
+            Una casa de camp envoltada de verd, amb espais per
+            celebrar la tarda, sopar a la fresca i allargar la
+            revetlla fins que el cos digui prou.
+          </p>
+
+
+          <a
+            class="button button--outline"
+            href="https://www.google.com/maps/search/?api=1&query=Casa+Rural+Torre+d%27en+Bru+Vic"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            Obrir a Google Maps
+
+            <span aria-hidden="true">
+              ↗
+            </span>
+
           </a>
+
+
         </div>
+
+
       </div>
+
     </section>
+
 
     <!-- ===================================================
          DRESS CODE
          =================================================== -->
-    <section id="dresscode" class="section section--dress page-section">
+
+    <section
+      id="dresscode"
+      class="section section--dress page-section"
+    >
+
       <div class="section-inner dress-grid">
+
+
         <div class="dress-copy reveal">
-          <p class="eyebrow">Dress code</p>
-          <h2>Elegant, festiu i amb ganes de jugar.</h2>
+
+          <p class="eyebrow">
+            Dress code
+          </p>
+
+          <h2>
+            Elegant, festiu i amb ganes de jugar.
+          </h2>
+
           <p class="lead">
-            Penseu en una revetlla mediterrània al camp: teixits amb moviment, volants, color,
+            Penseu en una revetlla mediterrània al camp:
+            teixits amb moviment, volants, color,
             textures lleugeres i algun detall amb un punt màgic.
           </p>
+
           <p>
-            No cal seguir la nostra paleta. Ens encantaria veure-us còmodes, elegants i molt vosaltres.
+            No cal seguir la nostra paleta.
+            Ens encantaria veure-us còmodes,
+            elegants i molt vosaltres.
           </p>
+
         </div>
 
-        <div class="palette-card reveal" aria-label="Paleta visual de la boda">
-          <div class="palette-swatch palette-swatch--navy"><span>navy</span></div>
-          <div class="palette-swatch palette-swatch--pink"><span>rosa</span></div>
-          <div class="palette-swatch palette-swatch--sky"><span>blau cel</span></div>
-          <div class="palette-swatch palette-swatch--olive"><span>oliva</span></div>
-          <div class="palette-swatch palette-swatch--ivory"><span>marfil</span></div>
-          <div class="palette-swatch palette-swatch--gold"><span>daurat</span></div>
-          <p>La paleta és inspiració per a l'ambient, no una norma per als convidats.</p>
+
+        <div
+          class="palette-card reveal"
+          aria-label="Paleta visual de la boda"
+        >
+
+          <div class="palette-swatch palette-swatch--navy">
+            <span>navy</span>
+          </div>
+
+          <div class="palette-swatch palette-swatch--pink">
+            <span>rosa</span>
+          </div>
+
+          <div class="palette-swatch palette-swatch--sky">
+            <span>blau cel</span>
+          </div>
+
+          <div class="palette-swatch palette-swatch--olive">
+            <span>oliva</span>
+          </div>
+
+          <div class="palette-swatch palette-swatch--ivory">
+            <span>marfil</span>
+          </div>
+
+          <div class="palette-swatch palette-swatch--gold">
+            <span>daurat</span>
+          </div>
+
+          <p>
+            La paleta és inspiració per a l'ambient,
+            no una norma per als convidats.
+          </p>
+
         </div>
+
+
       </div>
+
     </section>
+
 
     <!-- ===================================================
          REGAL
          =================================================== -->
-    <section id="regal" class="section section--gift page-section">
+
+    <section
+      id="regal"
+      class="section section--gift page-section"
+    >
+
       <div class="gift-card reveal">
-        <p class="eyebrow">Un petit detall</p>
-        <h2>El millor regal és tenir-vos amb nosaltres.</h2>
-        <p>
-          Si, a més, us fa il·lusió regalar-nos alguna cosa, ens encantarà que ens ajudeu
-          a omplir la maleta de records per a la nostra lluna de mel.
+
+        <p class="eyebrow">
+          Un petit detall
         </p>
-        <p class="gift-note">Compartirem les dades per fer una aportació més endavant.</p>
-        <!-- Quan tingueu l'IBAN, es pot afegir aquí sense tocar la resta del disseny. -->
+
+        <h2>
+          El millor regal és tenir-vos amb nosaltres.
+        </h2>
+
+        <p>
+          Si, a més, us fa il·lusió regalar-nos alguna cosa,
+          ens encantarà que ens ajudeu a omplir la maleta
+          de records per a la nostra lluna de mel.
+        </p>
+
+        <p class="gift-note">
+          Compartirem les dades per fer una aportació més endavant.
+        </p>
+
       </div>
+
     </section>
+
 
     <!-- ===================================================
          PREGUNTES
          =================================================== -->
-    <section id="faq" class="section page-section">
+
+    <section
+      id="faq"
+      class="section page-section"
+    >
+
       <div class="section-inner faq-layout">
+
+
         <div class="section-heading reveal">
-          <p class="eyebrow">Informació útil</p>
-          <h2>Preguntes</h2>
-          <p>Anirem completant aquesta secció quan tinguem tots els detalls tancats.</p>
+
+          <p class="eyebrow">
+            Informació útil
+          </p>
+
+          <h2>
+            Preguntes
+          </h2>
+
+          <p>
+            Anirem completant aquesta secció quan
+            tinguem tots els detalls tancats.
+          </p>
+
         </div>
+
 
         <div class="faq-list reveal">
-          <details>
-            <summary>Quan sabrem els horaris?</summary>
-            <p>Els compartirem més endavant, quan el planning del dia estigui completament tancat.</p>
-          </details>
+
 
           <details>
-            <summary>On és la celebració?</summary>
-            <p>A Casa Rural Torre d'en Bru, Ctra. Barcelona, s/n, 08500 Vic, Barcelona.</p>
+
+            <summary>
+              Quan sabrem els horaris?
+            </summary>
+
+            <p>
+              Els compartirem més endavant,
+              quan el planning del dia estigui
+              completament tancat.
+            </p>
+
           </details>
 
-          <details>
-            <summary>Què passa amb al·lèrgies o intoleràncies?</summary>
-            <p>Us demanarem aquesta informació més endavant, quan tanquem el menú.</p>
-          </details>
 
           <details>
-            <summary>Com sabrem si hi ha informació nova?</summary>
-            <p>Anirem actualitzant aquesta mateixa web. Guardeu-vos l'enllaç!</p>
+
+            <summary>
+              On és la celebració?
+            </summary>
+
+            <p>
+              A Casa Rural Torre d'en Bru,
+              Ctra. Barcelona, s/n,
+              08500 Vic, Barcelona.
+            </p>
+
           </details>
+
+
+          <details>
+
+            <summary>
+              Què passa amb al·lèrgies o intoleràncies?
+            </summary>
+
+            <p>
+              Us demanarem aquesta informació més endavant,
+              quan tanquem el menú.
+            </p>
+
+          </details>
+
+
+          <details>
+
+            <summary>
+              Com sabrem si hi ha informació nova?
+            </summary>
+
+            <p>
+              Anirem actualitzant aquesta mateixa web.
+              Guardeu-vos l'enllaç!
+            </p>
+
+          </details>
+
+
         </div>
+
+
       </div>
+
     </section>
+
 
     <!-- ===================================================
          RSVP
          =================================================== -->
-    <section id="rsvp" class="section section--rsvp page-section">
+
+    <section
+      id="rsvp"
+      class="section section--rsvp page-section"
+    >
+
       <div class="rsvp-inner reveal">
-        <img src="assets/images/logo-header_v2.png" alt="" class="rsvp-mark">
-        <p class="eyebrow">Us esperem</p>
-        <h2>Vindràs?</h2>
-        <p>
-          La confirmació d'assistència s'activarà aviat. Quan estigui preparada,
-          podreu respondre des d'aquí mateix.
+
+
+        <img
+          src="assets/images/logo-header_v2.png"
+          alt=""
+          class="rsvp-mark"
+        >
+
+
+        <p class="eyebrow">
+          Us esperem
         </p>
-        <button class="button button--primary" type="button" disabled aria-disabled="true">
+
+
+        <h2>
+          Vindràs?
+        </h2>
+
+
+        <p>
+          La confirmació d'assistència s'activarà aviat.
+          Quan estigui preparada, podreu respondre
+          des d'aquí mateix.
+        </p>
+
+
+        <button
+          class="button button--primary"
+          type="button"
+          disabled
+          aria-disabled="true"
+        >
           Confirmació disponible aviat
         </button>
+
+
       </div>
+
     </section>
 
+
   </main>
+
 
   <!-- =====================================================
        FOOTER
        ===================================================== -->
+
   <footer class="site-footer">
-    <a href="#top" class="footer-text-link" aria-label="Tornar a l'inici">
+
+    <a
+      href="#top"
+      class="footer-text-link"
+      aria-label="Tornar a l'inici"
+    >
       Núria i Luis · 24 de juny de 2028
     </a>
+
   </footer>
 
+
 </body>
+
 </html>
