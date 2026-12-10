@@ -2,497 +2,635 @@
    BODA NÚRIA & LUIS
    ========================================================= */
 
-const body =
-  document.body;
-
-const header =
-  document.querySelector(".site-header");
-
-const menuToggle =
-  document.querySelector(".menu-toggle");
-
-const nav =
-  document.querySelector(".main-nav");
-
-const navLinks =
-  document.querySelectorAll(".main-nav a");
-
-const revealElements =
-  document.querySelectorAll(".reveal");
+document.addEventListener("DOMContentLoaded", () => {
 
 
-/* =========================================================
-   INVITACIÓN DE ENTRADA
-   ========================================================= */
+  /* =======================================================
+     ELEMENTOS PRINCIPALES
+     ======================================================= */
 
-const invitationGate =
-  document.querySelector("#invitation-gate");
+  const body = document.body;
 
-const openInvitation =
-  document.querySelector("#open-invitation");
+  const header =
+    document.querySelector(".site-header");
 
-const invitationCard =
-  document.querySelector("#invitation-card");
+  const menuToggle =
+    document.querySelector(".menu-toggle");
 
-const enterSite =
-  document.querySelector("#enter-site");
+  const mainNav =
+    document.querySelector(".main-nav");
 
+  const gate =
+    document.getElementById("invitation-gate");
 
-if (
-  invitationGate &&
-  openInvitation &&
-  invitationCard
-) {
+  const openInvitationButton =
+    document.getElementById("open-invitation");
 
-  openInvitation.addEventListener(
-    "click",
-    () => {
+  const reopenInvitationButton =
+    document.getElementById("reopen-invitation");
 
-      if (
-        invitationGate
-          .classList
-          .contains("is-opening")
-      ) {
-        return;
-      }
+  const footerReopenInvitationButton =
+    document.getElementById("footer-reopen-invitation");
 
 
-      invitationGate
-        .classList
-        .add("is-opening");
+  /* =======================================================
+     INVITACIÓ D'ENTRADA
+     ======================================================= */
+
+  let invitationAnimating = false;
 
 
-      openInvitation.disabled =
-        true;
+  function showInvitation() {
+
+    if (!gate) {
+      return;
+    }
 
 
-      window.setTimeout(
-        () => {
-
-          invitationGate
-            .classList
-            .add("is-card-rising");
-
-        },
-        750
-      );
+    invitationAnimating = false;
 
 
-      window.setTimeout(
-        () => {
+    /*
+     * Reiniciamos las clases para que
+     * el sobre vuelva a aparecer cerrado.
+     */
 
-          invitationGate
-            .classList
-            .add("is-open");
-
-
-          invitationCard
-            .setAttribute(
-              "aria-hidden",
-              "false"
-            );
+    gate.classList.remove(
+      "is-hidden",
+      "is-opening"
+    );
 
 
-          enterSite
-            ?.focus({
-              preventScroll: true
-            });
+    gate.style.display =
+      "flex";
 
-        },
-        2100
+
+    /*
+     * Forzamos un pequeño recalculado
+     * antes de bloquear el scroll.
+     */
+
+    void gate.offsetWidth;
+
+
+    body.classList.add(
+      "gate-open"
+    );
+
+
+    /*
+     * Cerramos el menú móvil si estaba abierto.
+     */
+
+    if (mainNav) {
+
+      mainNav.classList.remove(
+        "is-open"
       );
 
     }
-  );
-
-}
 
 
-/* =========================================================
-   ENTRAR EN LA WEB
-   ========================================================= */
+    if (menuToggle) {
 
-if (
-  invitationGate &&
-  enterSite
-) {
+      menuToggle.classList.remove(
+        "is-open"
+      );
 
-  enterSite.addEventListener(
-    "click",
-    () => {
-
-      invitationGate
-        .classList
-        .add("is-leaving");
-
-
-      body
-        .classList
-        .remove("invitation-locked");
-
-
-      window.setTimeout(
-        () => {
-
-          invitationGate.hidden =
-            true;
-
-
-          document
-            .querySelector("#inici")
-            ?.scrollIntoView({
-              block: "start"
-            });
-
-        },
-        700
+      menuToggle.setAttribute(
+        "aria-expanded",
+        "false"
       );
 
     }
-  );
-
-}
-
-
-/* =========================================================
-   HEADER
-   ========================================================= */
-
-function updateHeader() {
-
-  if (!header) {
-    return;
-  }
-
-
-  header
-    .classList
-    .toggle(
-      "is-scrolled",
-      window.scrollY > 24
-    );
-
-}
-
-
-updateHeader();
-
-
-window.addEventListener(
-  "scroll",
-  updateHeader,
-  {
-    passive: true
-  }
-);
-
-
-/* =========================================================
-   MENÚ MÓVIL
-   ========================================================= */
-
-if (
-  menuToggle &&
-  nav
-) {
-
-  menuToggle.addEventListener(
-    "click",
-    () => {
-
-      const open =
-        nav
-          .classList
-          .toggle("is-open");
-
-
-      menuToggle
-        .classList
-        .toggle(
-          "is-open",
-          open
-        );
-
-
-      menuToggle
-        .setAttribute(
-          "aria-expanded",
-          String(open)
-        );
-
-
-      body.style.overflow =
-        open
-          ? "hidden"
-          : "";
-
-    }
-  );
-
-}
-
-
-navLinks.forEach(
-  link => {
-
-    link.addEventListener(
-      "click",
-      () => {
-
-        nav
-          ?.classList
-          .remove("is-open");
-
-
-        menuToggle
-          ?.classList
-          .remove("is-open");
-
-
-        menuToggle
-          ?.setAttribute(
-            "aria-expanded",
-            "false"
-          );
-
-
-        body.style.overflow =
-          "";
-
-      }
-    );
 
   }
-);
 
 
-/* =========================================================
-   ANIMACIONES DE SCROLL
-   ========================================================= */
 
-if (
-  "IntersectionObserver"
-  in window
-) {
-
-  const revealObserver =
-    new IntersectionObserver(
-
-      (
-        entries,
-        observer
-      ) => {
-
-        entries.forEach(
-          entry => {
-
-            if (
-              !entry.isIntersecting
-            ) {
-              return;
-            }
-
-
-            entry.target
-              .classList
-              .add("is-visible");
-
-
-            observer
-              .unobserve(
-                entry.target
-              );
-
-          }
-        );
-
-      },
-
-      {
-
-        threshold:
-          .12,
-
-        rootMargin:
-          "0px 0px -6% 0px"
-
-      }
-    );
-
-
-  revealElements.forEach(
-    element => {
-
-      revealObserver
-        .observe(element);
-
-    }
-  );
-
-} else {
-
-  revealElements.forEach(
-    element => {
-
-      element
-        .classList
-        .add("is-visible");
-
-    }
-  );
-
-}
-
-
-/* =========================================================
-   CUENTA ATRÁS
-   ========================================================= */
-
-const countdown =
-  document.querySelector(
-    "[data-countdown]"
-  );
-
-
-if (countdown) {
-
-  const target =
-    new Date(
-      countdown.dataset.countdown
-    );
-
-
-  const days =
-    countdown.querySelector(
-      "[data-days]"
-    );
-
-  const hours =
-    countdown.querySelector(
-      "[data-hours]"
-    );
-
-  const minutes =
-    countdown.querySelector(
-      "[data-minutes]"
-    );
-
-  const seconds =
-    countdown.querySelector(
-      "[data-seconds]"
-    );
-
-
-  function tick() {
-
-    const diff =
-      target -
-      new Date();
-
+  function openInvitation() {
 
     if (
-      diff <= 0
+      !gate ||
+      invitationAnimating
     ) {
-
-      days.textContent =
-        "000";
-
-      hours.textContent =
-        "00";
-
-      minutes.textContent =
-        "00";
-
-      seconds.textContent =
-        "00";
 
       return;
 
     }
 
 
-    const total =
-      Math.floor(
-        diff / 1000
-      );
+    invitationAnimating =
+      true;
 
 
-    const remainingDays =
-      Math.floor(
-        total / 86400
-      );
+    /*
+     * 1. Abre la solapa.
+     * 2. La carta sube.
+     */
+
+    gate.classList.add(
+      "is-opening"
+    );
 
 
-    const remainingHours =
-      Math.floor(
-        (
-          total % 86400
-        )
-        / 3600
-      );
+    /*
+     * Después dejamos desaparecer
+     * toda la pantalla de invitación.
+     */
 
+    window.setTimeout(
+      () => {
 
-    const remainingMinutes =
-      Math.floor(
-        (
-          total % 3600
-        )
-        / 60
-      );
-
-
-    const remainingSeconds =
-      total % 60;
-
-
-    days.textContent =
-      String(
-        remainingDays
-      )
-        .padStart(
-          3,
-          "0"
+        gate.classList.add(
+          "is-hidden"
         );
 
-
-    hours.textContent =
-      String(
-        remainingHours
-      )
-        .padStart(
-          2,
-          "0"
+        body.classList.remove(
+          "gate-open"
         );
 
-
-    minutes.textContent =
-      String(
-        remainingMinutes
-      )
-        .padStart(
-          2,
-          "0"
-        );
+      },
+      1600
+    );
 
 
-    seconds.textContent =
-      String(
-        remainingSeconds
-      )
-        .padStart(
-          2,
-          "0"
-        );
+    /*
+     * Una vez invisible,
+     * la sacamos del flujo visual.
+     */
+
+    window.setTimeout(
+      () => {
+
+        gate.style.display =
+          "none";
+
+        invitationAnimating =
+          false;
+
+      },
+      2450
+    );
 
   }
 
 
-  tick();
+
+  if (openInvitationButton) {
+
+    openInvitationButton.addEventListener(
+      "click",
+      openInvitation
+    );
+
+  }
 
 
-  window.setInterval(
-    tick,
-    1000
+
+  /*
+   * SELLO DE ARRIBA A LA IZQUIERDA
+   *
+   * Al pulsarlo vuelve a aparecer
+   * la invitación desde cero.
+   */
+
+  if (reopenInvitationButton) {
+
+    reopenInvitationButton.addEventListener(
+      "click",
+      () => {
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+
+
+        showInvitation();
+
+      }
+    );
+
+  }
+
+
+
+  /*
+   * También permitimos abrirla
+   * desde el footer.
+   */
+
+  if (footerReopenInvitationButton) {
+
+    footerReopenInvitationButton.addEventListener(
+      "click",
+      showInvitation
+    );
+
+  }
+
+
+
+  /* =======================================================
+     HEADER AL HACER SCROLL
+     ======================================================= */
+
+  function updateHeader() {
+
+    if (!header) {
+      return;
+    }
+
+
+    if (window.scrollY > 30) {
+
+      header.classList.add(
+        "is-scrolled"
+      );
+
+    } else {
+
+      header.classList.remove(
+        "is-scrolled"
+      );
+
+    }
+
+  }
+
+
+  updateHeader();
+
+
+  window.addEventListener(
+    "scroll",
+    updateHeader,
+    {
+      passive: true
+    }
   );
 
-}
+
+
+  /* =======================================================
+     MENÚ MÓVIL
+     ======================================================= */
+
+  if (
+    menuToggle &&
+    mainNav
+  ) {
+
+
+    menuToggle.addEventListener(
+      "click",
+      () => {
+
+
+        const isOpen =
+          mainNav.classList.toggle(
+            "is-open"
+          );
+
+
+        menuToggle.classList.toggle(
+          "is-open",
+          isOpen
+        );
+
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          String(isOpen)
+        );
+
+
+      }
+    );
+
+
+
+    /*
+     * Cerramos el menú al pulsar
+     * cualquier enlace.
+     */
+
+    const menuLinks =
+      mainNav.querySelectorAll("a");
+
+
+    menuLinks.forEach(
+      link => {
+
+
+        link.addEventListener(
+          "click",
+          () => {
+
+
+            mainNav.classList.remove(
+              "is-open"
+            );
+
+
+            menuToggle.classList.remove(
+              "is-open"
+            );
+
+
+            menuToggle.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+
+          }
+        );
+
+
+      }
+    );
+
+
+  }
+
+
+
+  /* =======================================================
+     ANIMACIONES AL HACER SCROLL
+     ======================================================= */
+
+  const revealElements =
+    document.querySelectorAll(
+      ".reveal"
+    );
+
+
+  /*
+   * Si el navegador no soportara
+   * IntersectionObserver,
+   * mostramos todo directamente.
+   */
+
+  if (
+    !("IntersectionObserver" in window)
+  ) {
+
+
+    revealElements.forEach(
+      element => {
+
+        element.classList.add(
+          "is-visible"
+        );
+
+      }
+    );
+
+
+  } else {
+
+
+    const revealObserver =
+      new IntersectionObserver(
+        entries => {
+
+
+          entries.forEach(
+            entry => {
+
+
+              if (
+                entry.isIntersecting
+              ) {
+
+
+                entry.target.classList.add(
+                  "is-visible"
+                );
+
+
+                revealObserver.unobserve(
+                  entry.target
+                );
+
+
+              }
+
+
+            }
+          );
+
+
+        },
+        {
+
+          threshold: 0.12,
+
+          rootMargin:
+            "0px 0px -30px 0px"
+
+        }
+      );
+
+
+    revealElements.forEach(
+      element => {
+
+        revealObserver.observe(
+          element
+        );
+
+      }
+    );
+
+
+  }
+
+
+
+  /* =======================================================
+     COMPTE ENRERE
+     ======================================================= */
+
+  const countdown =
+    document.querySelector(
+      "[data-countdown]"
+    );
+
+
+  if (countdown) {
+
+
+    const targetDate =
+      new Date(
+        countdown.dataset.countdown
+      );
+
+
+    const daysElement =
+      countdown.querySelector(
+        "[data-days]"
+      );
+
+
+    const hoursElement =
+      countdown.querySelector(
+        "[data-hours]"
+      );
+
+
+    const minutesElement =
+      countdown.querySelector(
+        "[data-minutes]"
+      );
+
+
+    const secondsElement =
+      countdown.querySelector(
+        "[data-seconds]"
+      );
+
+
+
+    function padNumber(
+      number,
+      length = 2
+    ) {
+
+
+      return String(number)
+        .padStart(
+          length,
+          "0"
+        );
+
+
+    }
+
+
+
+    function updateCountdown() {
+
+
+      const now =
+        new Date();
+
+
+      let difference =
+        targetDate.getTime() -
+        now.getTime();
+
+
+      /*
+       * Si ya hemos llegado
+       * al día de la boda.
+       */
+
+      if (difference <= 0) {
+
+
+        daysElement.textContent =
+          "000";
+
+
+        hoursElement.textContent =
+          "00";
+
+
+        minutesElement.textContent =
+          "00";
+
+
+        secondsElement.textContent =
+          "00";
+
+
+        return;
+
+      }
+
+
+
+      const totalSeconds =
+        Math.floor(
+          difference / 1000
+        );
+
+
+      const days =
+        Math.floor(
+          totalSeconds /
+          86400
+        );
+
+
+      const hours =
+        Math.floor(
+          (
+            totalSeconds %
+            86400
+          ) /
+          3600
+        );
+
+
+      const minutes =
+        Math.floor(
+          (
+            totalSeconds %
+            3600
+          ) /
+          60
+        );
+
+
+      const seconds =
+        totalSeconds %
+        60;
+
+
+
+      daysElement.textContent =
+        padNumber(
+          days,
+          3
+        );
+
+
+      hoursElement.textContent =
+        padNumber(
+          hours
+        );
+
+
+      minutesElement.textContent =
+        padNumber(
+          minutes
+        );
+
+
+      secondsElement.textContent =
+        padNumber(
+          seconds
+        );
+
+
+    }
+
+
+
+    updateCountdown();
+
+
+    window.setInterval(
+      updateCountdown,
+      1000
+    );
+
+
+  }
+
+
+});
