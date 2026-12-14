@@ -28,8 +28,6 @@
   <title>Luis & Núria · 24.06.2028</title>
 
 
-  <!-- TIPOGRAFIES -->
-
   <link
     rel="preconnect"
     href="https://fonts.googleapis.com"
@@ -59,7 +57,7 @@
   </script>
 
 
-  <!-- PRELOAD DEL SOBRE -->
+  <!-- SOBRE -->
 
   <link
     rel="preload"
@@ -80,18 +78,13 @@
   >
 
 
-  <!-- ESTILS -->
-
   <link
     rel="stylesheet"
-    href="styles.css?v=20261214-05"
+    href="styles.css?v=20261214-07"
   >
 
-
-  <!-- JAVASCRIPT -->
-
   <script
-    src="script.js?v=20261214-05"
+    src="script.js?v=20261214-07"
     defer
   ></script>
 
@@ -156,8 +149,6 @@
       <div class="envelope-photo-stack">
 
 
-        <!-- 1 · SOBRE CERRADO -->
-
         <img
           class="envelope-frame envelope-frame--closed"
           src="assets/images/sobre_cerrado_LN.png"
@@ -165,8 +156,6 @@
           aria-hidden="true"
         >
 
-
-        <!-- 2 · SOBRE ABIERTO -->
 
         <img
           class="envelope-frame envelope-frame--open"
@@ -176,8 +165,6 @@
         >
 
 
-        <!-- 3 · TARJETA ASOMANDO -->
-
         <img
           class="envelope-frame envelope-frame--card"
           src="assets/images/sobre_tarjeta_LN.png"
@@ -185,11 +172,6 @@
           aria-hidden="true"
         >
 
-
-        <!--
-          ZONA CLICABLE.
-          Está encima de los corazones de la imagen.
-        -->
 
         <button
           class="envelope-click-target"
@@ -320,11 +302,7 @@
   >
 
 
-    <!--
-      De momento usamos un wordmark limpio.
-      Cuando aprobemos el logo definitivo,
-      solo habrá que sustituir este bloque.
-    -->
+    <!-- LOGO OFICIAL -->
 
     <button
       class="brand"
@@ -334,17 +312,73 @@
       aria-label="Tornar a veure la invitació"
     >
 
-      <span class="brand-wordmark">
 
-        <strong>
-          L <em>&</em> N
-        </strong>
+      <svg
+        class="brand-logo-svg"
+        viewBox="0 0 190 120"
+        aria-hidden="true"
+      >
 
-        <small>
-          24·06·2028
-        </small>
 
-      </span>
+        <!-- COR GRAN · L -->
+
+        <path
+          class="brand-heart brand-heart--large"
+          d="
+            M83 18
+            C69 0 34 3 24 28
+            C13 56 39 80 78 103
+            C108 82 125 58 121 37
+            C117 13 92 5 83 18
+            Z
+          "
+        ></path>
+
+
+        <!-- COR PETIT · N -->
+
+        <path
+          class="brand-heart brand-heart--small"
+          d="
+            M124 39
+            C114 24 91 27 85 45
+            C78 65 96 83 121 101
+            C143 84 156 66 153 50
+            C150 33 132 28 124 39
+            Z
+          "
+        ></path>
+
+
+        <text
+          class="brand-initial brand-initial--l"
+          x="72"
+          y="58"
+        >
+          L
+        </text>
+
+
+        <text
+          class="brand-initial brand-initial--n"
+          x="122"
+          y="68"
+        >
+          N
+        </text>
+
+
+        <text
+          class="brand-logo-date"
+          x="92"
+          y="116"
+        >
+          24 · 06 · 2028
+        </text>
+
+
+      </svg>
+
 
     </button>
 
@@ -404,7 +438,7 @@
 
 
 
-    <!-- IDIOMA + MENÚ -->
+    <!-- IDIOMA + MÒBIL -->
 
     <div class="header-actions">
 
@@ -673,6 +707,8 @@
         <div class="timeline-journey">
 
 
+          <!-- ENREDADERA -->
+
           <svg
             class="timeline-route"
             viewBox="0 0 200 1000"
@@ -709,13 +745,70 @@
 
 
 
-          <!-- 01 -->
+          <!-- ARRIBADA -->
 
           <article class="timeline-stop reveal">
 
-            <span class="timeline-stop__number">
-              01
+
+            <span
+              class="timeline-flower"
+              aria-hidden="true"
+            >
+
+              <svg viewBox="0 0 70 70">
+
+                <g class="timeline-daisy">
+
+                  <ellipse cx="35" cy="14" rx="6" ry="15"></ellipse>
+                  <ellipse cx="35" cy="56" rx="6" ry="15"></ellipse>
+                  <ellipse cx="14" cy="35" rx="15" ry="6"></ellipse>
+                  <ellipse cx="56" cy="35" rx="15" ry="6"></ellipse>
+
+                  <ellipse
+                    cx="20"
+                    cy="20"
+                    rx="6"
+                    ry="14"
+                    transform="rotate(-45 20 20)"
+                  ></ellipse>
+
+                  <ellipse
+                    cx="50"
+                    cy="20"
+                    rx="6"
+                    ry="14"
+                    transform="rotate(45 50 20)"
+                  ></ellipse>
+
+                  <ellipse
+                    cx="20"
+                    cy="50"
+                    rx="6"
+                    ry="14"
+                    transform="rotate(45 20 50)"
+                  ></ellipse>
+
+                  <ellipse
+                    cx="50"
+                    cy="50"
+                    rx="6"
+                    ry="14"
+                    transform="rotate(-45 50 50)"
+                  ></ellipse>
+
+                  <circle
+                    class="timeline-daisy__centre"
+                    cx="35"
+                    cy="35"
+                    r="8"
+                  ></circle>
+
+                </g>
+
+              </svg>
+
             </span>
+
 
             <div class="timeline-stop__copy">
 
@@ -730,17 +823,55 @@
 
             </div>
 
+
           </article>
 
 
 
-          <!-- 02 -->
+          <!-- CERIMÒNIA -->
 
           <article class="timeline-stop reveal">
 
-            <span class="timeline-stop__number">
-              02
+
+            <span
+              class="timeline-flower"
+              aria-hidden="true"
+            >
+
+              <svg viewBox="0 0 70 70">
+
+                <g class="timeline-daisy">
+
+                  <ellipse cx="35" cy="14" rx="6" ry="15"></ellipse>
+                  <ellipse cx="35" cy="56" rx="6" ry="15"></ellipse>
+                  <ellipse cx="14" cy="35" rx="15" ry="6"></ellipse>
+                  <ellipse cx="56" cy="35" rx="15" ry="6"></ellipse>
+
+                  <ellipse cx="20" cy="20" rx="6" ry="14"
+                    transform="rotate(-45 20 20)"></ellipse>
+
+                  <ellipse cx="50" cy="20" rx="6" ry="14"
+                    transform="rotate(45 50 20)"></ellipse>
+
+                  <ellipse cx="20" cy="50" rx="6" ry="14"
+                    transform="rotate(45 20 50)"></ellipse>
+
+                  <ellipse cx="50" cy="50" rx="6" ry="14"
+                    transform="rotate(-45 50 50)"></ellipse>
+
+                  <circle
+                    class="timeline-daisy__centre"
+                    cx="35"
+                    cy="35"
+                    r="8"
+                  ></circle>
+
+                </g>
+
+              </svg>
+
             </span>
+
 
             <div class="timeline-stop__copy">
 
@@ -755,17 +886,55 @@
 
             </div>
 
+
           </article>
 
 
 
-          <!-- 03 -->
+          <!-- APERITIU -->
 
           <article class="timeline-stop reveal">
 
-            <span class="timeline-stop__number">
-              03
+
+            <span
+              class="timeline-flower"
+              aria-hidden="true"
+            >
+
+              <svg viewBox="0 0 70 70">
+
+                <g class="timeline-daisy">
+
+                  <ellipse cx="35" cy="14" rx="6" ry="15"></ellipse>
+                  <ellipse cx="35" cy="56" rx="6" ry="15"></ellipse>
+                  <ellipse cx="14" cy="35" rx="15" ry="6"></ellipse>
+                  <ellipse cx="56" cy="35" rx="15" ry="6"></ellipse>
+
+                  <ellipse cx="20" cy="20" rx="6" ry="14"
+                    transform="rotate(-45 20 20)"></ellipse>
+
+                  <ellipse cx="50" cy="20" rx="6" ry="14"
+                    transform="rotate(45 50 20)"></ellipse>
+
+                  <ellipse cx="20" cy="50" rx="6" ry="14"
+                    transform="rotate(45 20 50)"></ellipse>
+
+                  <ellipse cx="50" cy="50" rx="6" ry="14"
+                    transform="rotate(-45 50 50)"></ellipse>
+
+                  <circle
+                    class="timeline-daisy__centre"
+                    cx="35"
+                    cy="35"
+                    r="8"
+                  ></circle>
+
+                </g>
+
+              </svg>
+
             </span>
+
 
             <div class="timeline-stop__copy">
 
@@ -780,17 +949,55 @@
 
             </div>
 
+
           </article>
 
 
 
-          <!-- 04 -->
+          <!-- SOPAR -->
 
           <article class="timeline-stop reveal">
 
-            <span class="timeline-stop__number">
-              04
+
+            <span
+              class="timeline-flower"
+              aria-hidden="true"
+            >
+
+              <svg viewBox="0 0 70 70">
+
+                <g class="timeline-daisy">
+
+                  <ellipse cx="35" cy="14" rx="6" ry="15"></ellipse>
+                  <ellipse cx="35" cy="56" rx="6" ry="15"></ellipse>
+                  <ellipse cx="14" cy="35" rx="15" ry="6"></ellipse>
+                  <ellipse cx="56" cy="35" rx="15" ry="6"></ellipse>
+
+                  <ellipse cx="20" cy="20" rx="6" ry="14"
+                    transform="rotate(-45 20 20)"></ellipse>
+
+                  <ellipse cx="50" cy="20" rx="6" ry="14"
+                    transform="rotate(45 50 20)"></ellipse>
+
+                  <ellipse cx="20" cy="50" rx="6" ry="14"
+                    transform="rotate(45 20 50)"></ellipse>
+
+                  <ellipse cx="50" cy="50" rx="6" ry="14"
+                    transform="rotate(-45 50 50)"></ellipse>
+
+                  <circle
+                    class="timeline-daisy__centre"
+                    cx="35"
+                    cy="35"
+                    r="8"
+                  ></circle>
+
+                </g>
+
+              </svg>
+
             </span>
+
 
             <div class="timeline-stop__copy">
 
@@ -805,17 +1012,55 @@
 
             </div>
 
+
           </article>
 
 
 
-          <!-- 05 -->
+          <!-- FESTA -->
 
           <article class="timeline-stop reveal">
 
-            <span class="timeline-stop__number">
-              05
+
+            <span
+              class="timeline-flower"
+              aria-hidden="true"
+            >
+
+              <svg viewBox="0 0 70 70">
+
+                <g class="timeline-daisy">
+
+                  <ellipse cx="35" cy="14" rx="6" ry="15"></ellipse>
+                  <ellipse cx="35" cy="56" rx="6" ry="15"></ellipse>
+                  <ellipse cx="14" cy="35" rx="15" ry="6"></ellipse>
+                  <ellipse cx="56" cy="35" rx="15" ry="6"></ellipse>
+
+                  <ellipse cx="20" cy="20" rx="6" ry="14"
+                    transform="rotate(-45 20 20)"></ellipse>
+
+                  <ellipse cx="50" cy="20" rx="6" ry="14"
+                    transform="rotate(45 50 20)"></ellipse>
+
+                  <ellipse cx="20" cy="50" rx="6" ry="14"
+                    transform="rotate(45 20 50)"></ellipse>
+
+                  <ellipse cx="50" cy="50" rx="6" ry="14"
+                    transform="rotate(-45 50 50)"></ellipse>
+
+                  <circle
+                    class="timeline-daisy__centre"
+                    cx="35"
+                    cy="35"
+                    r="8"
+                  ></circle>
+
+                </g>
+
+              </svg>
+
             </span>
+
 
             <div class="timeline-stop__copy">
 
@@ -830,11 +1075,11 @@
 
             </div>
 
+
           </article>
 
 
         </div>
-
 
 
         <p
@@ -905,7 +1150,6 @@
             la tarda, soparem a la fresca
             i allargarem la revetlla.
           </p>
-
 
 
           <div class="button-row">
@@ -1113,7 +1357,6 @@
           </details>
 
 
-
           <details class="faq-item reveal">
 
             <summary data-i18n="faq.dress.q">
@@ -1128,7 +1371,6 @@
             </p>
 
           </details>
-
 
 
           <details class="faq-item reveal">
@@ -1146,7 +1388,6 @@
           </details>
 
 
-
           <details class="faq-item reveal">
 
             <summary data-i18n="faq.parking.q">
@@ -1159,7 +1400,6 @@
             </p>
 
           </details>
-
 
 
           <details class="faq-item reveal">
@@ -1177,7 +1417,6 @@
             </p>
 
           </details>
-
 
 
           <details class="faq-item reveal">
@@ -1217,8 +1456,6 @@
       <div class="closing-grid">
 
 
-        <!-- FOTO 03 -->
-
         <figure
           class="couple-photo couple-photo--closing reveal"
         >
@@ -1253,22 +1490,6 @@
         <div class="closing-copy reveal">
 
 
-          <div
-            class="closing-monogram"
-            aria-hidden="true"
-          >
-
-            <strong>
-              L <em>&</em> N
-            </strong>
-
-            <small>
-              24 · 06 · 2028
-            </small>
-
-          </div>
-
-
           <p
             class="eyebrow"
             data-i18n="closing.eyebrow"
@@ -1298,7 +1519,6 @@
           >
             Cada vegada falta menys...
           </p>
-
 
 
           <div
@@ -1360,7 +1580,6 @@
 
 
           </div>
-
 
 
           <button
