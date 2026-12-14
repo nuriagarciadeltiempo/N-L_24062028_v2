@@ -120,16 +120,24 @@ document.addEventListener(
           "Espai reservat per a una foto vostra",
 
 
+        "photo.cover.alt":
+          "Luis i Núria sota un gran arbre",
+
+
         "photo.one.alt":
-          "Luis i Núria durant la seva sessió de parella",
+          "Luis i Núria al costat del llac",
 
 
         "photo.two.alt":
-          "Luis i Núria durant la seva sessió de parella",
+          "Luis i Núria al capvespre",
 
 
-        "photo.three.alt":
-          "Luis i Núria durant la seva sessió de parella",
+        "photo.family.alt":
+          "Luis, Núria i el seu gos al costat del llac",
+
+
+        "photo.goodbye.alt":
+          "Luis i Núria caminant junts al capvespre",
 
 
         "plan.eyebrow":
@@ -422,16 +430,24 @@ document.addEventListener(
           "Espacio reservado para una foto vuestra",
 
 
+        "photo.cover.alt":
+          "Luis y Núria bajo un gran árbol",
+
+
         "photo.one.alt":
-          "Luis y Núria durante su sesión de pareja",
+          "Luis y Núria junto al lago",
 
 
         "photo.two.alt":
-          "Luis y Núria durante su sesión de pareja",
+          "Luis y Núria al atardecer",
 
 
-        "photo.three.alt":
-          "Luis y Núria durante su sesión de pareja",
+        "photo.family.alt":
+          "Luis, Núria y su perro junto al lago",
+
+
+        "photo.goodbye.alt":
+          "Luis y Núria caminando juntos al atardecer",
 
 
         "plan.eyebrow":
@@ -946,10 +962,6 @@ document.addEventListener(
 
 
 
-    /* =====================================================
-       CONTROL DE TIMERS
-       ===================================================== */
-
     let invitationTimers =
       [];
 
@@ -996,10 +1008,6 @@ document.addEventListener(
     }
 
 
-
-    /* =====================================================
-       MOSTRAR UNA ÚNICA IMAGEN DEL SOBRE
-       ===================================================== */
 
     function showEnvelopeFrame(
       frame
@@ -1234,29 +1242,45 @@ document.addEventListener(
         );
 
 
-      body.style.overflow = "";
-      body.style.overflowX = "";
-      body.style.overflowY = "";
+      body.style.overflow =
+        "";
 
-      body.style.position = "";
-      body.style.top = "";
-      body.style.left = "";
-      body.style.right = "";
+      body.style.overflowX =
+        "";
 
-      body.style.width = "";
-      body.style.height = "";
+      body.style.overflowY =
+        "";
 
-      body.style.touchAction = "";
+      body.style.position =
+        "";
+
+      body.style.width =
+        "";
+
+      body.style.height =
+        "";
+
+      body.style.touchAction =
+        "";
 
 
-      html.style.overflow = "";
-      html.style.overflowX = "";
-      html.style.overflowY = "";
+      html.style.overflow =
+        "";
 
-      html.style.position = "";
-      html.style.height = "";
+      html.style.overflowX =
+        "";
 
-      html.style.touchAction = "";
+      html.style.overflowY =
+        "";
+
+      html.style.position =
+        "";
+
+      html.style.height =
+        "";
+
+      html.style.touchAction =
+        "";
 
     }
 
@@ -1283,15 +1307,6 @@ document.addEventListener(
           unlockPageScroll();
 
 
-
-          /*
-            RETIRAMOS COMPLETAMENTE
-            LA CAPA DE INVITACIÓN.
-
-            Así no puede quedarse invisible
-            capturando clics o gestos en iPhone.
-          */
-
           invitationGate.hidden =
             true;
 
@@ -1304,27 +1319,14 @@ document.addEventListener(
             "none";
 
 
-
-          /*
-            Dejamos la web arriba del todo.
-          */
-
           window.scrollTo(
             0,
             0
           );
 
 
-
-          /*
-            Safari/iOS:
-            garantizamos scroll vertical
-            en el siguiente frame.
-          */
-
           window.requestAnimationFrame(
             () => {
-
 
               body.style.overflowY =
                 "auto";
@@ -1332,7 +1334,6 @@ document.addEventListener(
 
               html.style.overflowY =
                 "auto";
-
 
             }
           );
@@ -1390,7 +1391,7 @@ document.addEventListener(
 
 
     /* =====================================================
-       VOLVER A VER LA INVITACIÓN
+       REABRIR INVITACIÓN
        ===================================================== */
 
     function showInvitationAgain() {
@@ -1420,12 +1421,6 @@ document.addEventListener(
       });
 
 
-
-      /*
-        Volvemos a mostrar físicamente
-        la capa de invitación.
-      */
-
       invitationGate.hidden =
         false;
 
@@ -1436,7 +1431,6 @@ document.addEventListener(
 
       invitationGate.style.pointerEvents =
         "auto";
-
 
 
       invitationGate
@@ -1481,21 +1475,11 @@ document.addEventListener(
         false;
 
 
-
       body
         .classList
         .add(
           "invitation-locked"
         );
-
-
-      body.style.overflow =
-        "";
-
-
-      html.style.overflow =
-        "";
-
 
 
       window.requestAnimationFrame(
@@ -1611,13 +1595,6 @@ document.addEventListener(
             );
 
 
-
-          /*
-            IMPORTANTE:
-            ya NO bloqueamos el body
-            cuando abrimos el menú.
-          */
-
           if (!open) {
 
             unlockPageScroll();
@@ -1633,10 +1610,6 @@ document.addEventListener(
 
 
 
-    /* =====================================================
-       LINKS DEL MENÚ
-       ===================================================== */
-
     navLinks.forEach(
       link => {
 
@@ -1644,12 +1617,9 @@ document.addEventListener(
           "click",
           () => {
 
-
             closeMenu();
 
-
             unlockPageScroll();
-
 
           }
         );
@@ -1658,10 +1628,6 @@ document.addEventListener(
     );
 
 
-
-    /* =====================================================
-       CERRAR MENÚ AL PASAR A ESCRITORIO
-       ===================================================== */
 
     window.addEventListener(
       "resize",
@@ -1804,7 +1770,8 @@ document.addEventListener(
 
           {
 
-            threshold: .12,
+            threshold:
+              .12,
 
             rootMargin:
               "0px 0px -6% 0px"
