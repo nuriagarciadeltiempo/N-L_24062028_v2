@@ -3,6 +3,10 @@ document.addEventListener(
   () => {
 
 
+    /* =====================================================
+       ELEMENTOS GENERALES
+       ===================================================== */
+
     const body =
       document.body;
 
@@ -39,11 +43,15 @@ document.addEventListener(
 
 
     /* =====================================================
-       TRADUCCIONS
+       TRADUCCIONES
        ===================================================== */
 
     const translations = {
 
+
+      /* ===================================================
+         CATALÀ
+         =================================================== */
 
       ca: {
 
@@ -354,6 +362,10 @@ document.addEventListener(
       },
 
 
+
+      /* ===================================================
+         ESPAÑOL
+         =================================================== */
 
       es: {
 
@@ -708,7 +720,7 @@ document.addEventListener(
 
       } catch {
 
-        /* res */
+        /* No hacemos nada */
 
       }
 
@@ -941,7 +953,7 @@ document.addEventListener(
 
 
     /* =====================================================
-       SOBRE · TRANSICIÓN FLUIDA
+       SOBRE · TRANSICIÓN RÁPIDA Y FLUIDA
        ===================================================== */
 
     if (
@@ -982,7 +994,7 @@ document.addEventListener(
 
 
           /* ===============================================
-             1 · SOBRE CERRADO -> SOBRE ABIERTO
+             1 · EL SOBRE EMPIEZA A ABRIRSE
              =============================================== */
 
           window.setTimeout(
@@ -995,13 +1007,16 @@ document.addEventListener(
                 );
 
             },
-            100
+            80
           );
 
 
 
           /* ===============================================
-             2 · TARJETA APARECE DENTRO
+             2 · APARECE LA TARJETA
+
+             El sobre abierto ya es visible, pero no dejamos
+             una pausa demasiado larga.
              =============================================== */
 
           window.setTimeout(
@@ -1014,13 +1029,13 @@ document.addEventListener(
                 );
 
             },
-            1450
+            1050
           );
 
 
 
           /* ===============================================
-             3 · TARJETA SALE DEL SOBRE
+             3 · LA TARJETA SALE DEL SOBRE
              =============================================== */
 
           window.setTimeout(
@@ -1033,13 +1048,15 @@ document.addEventListener(
                 );
 
             },
-            2550
+            1750
           );
 
 
 
           /* ===============================================
-             4 · FUNDIDO A LA INVITACIÓN COMPLETA
+             4 · INVITACIÓN COMPLETA
+
+             Tiempo total aproximado: 3 segundos.
              =============================================== */
 
           window.setTimeout(
@@ -1065,7 +1082,7 @@ document.addEventListener(
                 });
 
             },
-            4100
+            3000
           );
 
 
@@ -1210,8 +1227,9 @@ document.addEventListener(
 
 
       /*
-       * Quitamos las transiciones durante el reset.
-       * Así no vemos la animación al revés.
+       * Quitamos temporalmente las transiciones
+       * para evitar que la animación se reproduzca
+       * al revés durante el reset.
        */
 
       invitationGate
@@ -1378,6 +1396,7 @@ document.addEventListener(
     }
 
 
+
     navLinks.forEach(
       link => {
 
@@ -1487,7 +1506,9 @@ document.addEventListener(
               entry => {
 
 
-                if (!entry.isIntersecting) {
+                if (
+                  !entry.isIntersecting
+                ) {
 
                   return;
 
