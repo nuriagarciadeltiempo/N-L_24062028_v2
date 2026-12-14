@@ -303,10 +303,11 @@ h3 {
 
 
 /* =========================================================
-   INVITATION GATE
+   INVITACIÓ
    ========================================================= */
 
 .invitation-gate {
+
   position: fixed;
 
   z-index: 5000;
@@ -314,19 +315,20 @@ h3 {
   inset: 0;
 
   display: grid;
+
   place-items: center;
 
   overflow: hidden;
 
-  padding: 1rem;
+  padding: 1.5rem;
 
   background: var(--ivory);
 
   isolation: isolate;
 
   transition:
-    opacity .6s ease,
-    visibility .6s ease;
+    opacity .7s ease,
+    visibility .7s ease;
 }
 
 
@@ -347,13 +349,13 @@ h3 {
   background:
     repeating-linear-gradient(
       0deg,
-      rgba(31,42,68,.008) 0 1px,
+      rgba(31,42,68,.01) 0 1px,
       transparent 1px 5px
     ),
     radial-gradient(
-      circle at 50% 38%,
-      rgba(255,255,255,.62),
-      transparent 54%
+      circle at 50% 40%,
+      rgba(255,255,255,.55),
+      transparent 52%
     ),
     var(--ivory);
 }
@@ -361,7 +363,7 @@ h3 {
 
 
 /* =========================================================
-   ESCENA DEL SOBRE
+   SOBRE FOTOREALISTA
    ========================================================= */
 
 .envelope-photo-stage {
@@ -370,19 +372,21 @@ h3 {
   width: min(940px,94vw);
 
   display: flex;
+
   flex-direction: column;
 
   align-items: center;
+
   justify-content: center;
 
-  /*
-    El sobre empieza un poco más arriba.
-  */
-  transform: translateY(-6vh);
+  will-change:
+    opacity,
+    transform;
 
   transition:
-    transform .65s
-    cubic-bezier(.2,.72,.2,1);
+    opacity .9s ease,
+    transform 1.05s
+    cubic-bezier(.22,.75,.22,1);
 }
 
 
@@ -392,15 +396,8 @@ h3 {
   width: 100%;
 
   aspect-ratio: 2 / 1;
-
-  overflow: visible;
 }
 
-
-
-/* =========================================================
-   IMÁGENES DEL SOBRE
-   ========================================================= */
 
 .envelope-frame {
   position: absolute;
@@ -417,41 +414,70 @@ h3 {
 
   will-change:
     opacity,
-    transform;
+    transform,
+    filter;
 }
 
 
 .envelope-frame--closed {
-  z-index: 7;
+  z-index: 5;
 
   opacity: 1;
 
-  transform: scale(1);
+  transform:
+    translateY(0)
+    scale(1);
+
+  filter: blur(0);
 
   transition:
-    opacity .55s ease,
-    transform .6s ease;
+    opacity .85s ease,
+    transform 1s
+    cubic-bezier(.22,.75,.22,1),
+    filter .7s ease;
 }
 
 
 .envelope-frame--open {
+  z-index: 4;
+
+  opacity: 0;
+
+  transform:
+    translateY(.5%)
+    scale(.992);
+
+  filter: blur(1px);
+
+  transition:
+    opacity .9s ease,
+    transform 1.1s
+    cubic-bezier(.22,.75,.22,1),
+    filter .7s ease;
+}
+
+
+.envelope-frame--card {
   z-index: 6;
 
   opacity: 0;
 
-  transform: scale(.995);
+  transform:
+    translateY(5%)
+    scale(.985);
+
+  filter: blur(1.5px);
 
   transition:
-    opacity .55s ease,
-    transform .65s
-    cubic-bezier(.2,.72,.2,1);
+    opacity 1.05s ease,
+    transform 1.35s
+    cubic-bezier(.16,.78,.2,1),
+    filter .8s ease;
 }
 
 
 
-/* =========================================================
-   EL SOBRE SE ABRE
-   ========================================================= */
+/* SOBRE ABIERTO */
 
 .invitation-gate.is-envelope-open
 .envelope-frame--closed {
@@ -468,333 +494,111 @@ h3 {
 
   transform:
     scale(1);
+
+  filter: blur(0);
 }
 
 
 
-/* =========================================================
-   INVITACIÓN
-
-   IMPORTANTE:
-
-   Esta es LA MISMA tarjeta que finalmente queda abierta.
-
-   Primero está escondida detrás del sobre.
-   Después sube.
-   Finalmente pasa delante del sobre.
-   ========================================================= */
-
-.invitation-card {
-  position: absolute;
-
-  z-index: 5;
-
-  left: 50%;
-  top: 50%;
-
-  width: min(820px,86%);
-
-  height: clamp(
-    350px,
-    45vw,
-    455px
-  );
-
-  display: grid;
-
-  grid-template-columns:
-    1.08fr .92fr;
-
-  overflow: hidden;
-
-  border:
-    1px solid
-    rgba(201,162,77,.36);
-
-  border-radius: 3px;
-
-  background:
-    var(--paper);
-
-  box-shadow:
-    0 14px 34px
-    rgba(31,42,68,.12);
-
-  opacity: 0;
-
-  visibility: hidden;
-
-  pointer-events: none;
-
-  /*
-    Empieza dentro del sobre.
-  */
-  transform:
-    translate(-50%,28%)
-    scale(.70);
-
-  transform-origin:
-    center center;
-
-  will-change:
-    opacity,
-    transform;
-
-  transition:
-    opacity .35s ease,
-    visibility .35s ease,
-    transform .8s
-    cubic-bezier(.16,.76,.18,1),
-    box-shadow .6s ease;
-}
-
-
-.invitation-card::before {
-  content: "";
-
-  position: absolute;
-
-  z-index: 10;
-
-  inset: 10px;
-
-  border:
-    1px solid
-    rgba(201,162,77,.18);
-
-  pointer-events: none;
-}
-
-
-
-/* =========================================================
-   FASE 1
-
-   La invitación empieza a asomar.
-
-   Sigue DETRÁS del sobre abierto.
-   ========================================================= */
+/* TARJETA APARECIENDO */
 
 .invitation-gate.is-card-preview
-.invitation-card {
-  opacity: 1;
-
-  visibility: visible;
-
-  transform:
-    translate(-50%,-8%)
-    scale(.76);
-}
-
-
-
-/* =========================================================
-   FASE 2
-
-   La invitación sube claramente.
-   ========================================================= */
-
-.invitation-gate.is-card-lifted
-.invitation-card {
-  opacity: 1;
-
-  visibility: visible;
-
-  transform:
-    translate(-50%,-58%)
-    scale(.91);
-}
-
-
-
-/* =========================================================
-   FASE 3
-
-   La tarjeta ya ha salido.
-
-   Ahora pasa delante y se coloca en su posición final.
-   ========================================================= */
-
-.invitation-gate.is-open
-.invitation-card {
-  z-index: 30;
-
-  opacity: 1;
-
-  visibility: visible;
-
-  pointer-events: auto;
-
-  transform:
-    translate(-50%,-50%)
-    scale(1);
-
-  box-shadow:
-    0 28px 75px
-    rgba(31,42,68,.19);
-
-  transition:
-    opacity .35s ease,
-    visibility .35s ease,
-    transform .65s
-    cubic-bezier(.18,.76,.18,1),
-    box-shadow .65s ease;
-}
-
-
-
-/* =========================================================
-   AL FINAL EL SOBRE DESAPARECE HACIA ABAJO
-   ========================================================= */
-
-.invitation-gate.is-open
-.envelope-frame--open {
-  opacity: 0;
-
-  transform:
-    translateY(10%)
-    scale(.985);
-
-  transition:
-    opacity .5s ease,
-    transform .65s
-    cubic-bezier(.2,.72,.2,1);
-}
-
-
-.invitation-gate.is-open
 .envelope-frame--closed {
   opacity: 0;
 }
 
 
+.invitation-gate.is-card-preview
+.envelope-frame--open {
+  opacity: 1;
+
+  transform:
+    scale(1);
+
+  filter: blur(0);
+}
+
+
+.invitation-gate.is-card-preview
+.envelope-frame--card {
+  opacity: 1;
+
+  transform:
+    translateY(2%)
+    scale(.998);
+
+  filter: blur(0);
+}
+
+
+
+/* NUEVA CAPA YA TAPANDO EL SOBRE ABIERTO */
+
+.invitation-gate.is-card-settled
+.envelope-frame--open {
+  opacity: 0;
+
+  transform:
+    scale(.997);
+}
+
+
+.invitation-gate.is-card-settled
+.envelope-frame--card {
+  opacity: 1;
+}
+
+
+
+/* TARJETA SUBIENDO */
+
+.invitation-gate.is-card-lifted
+.envelope-frame--card {
+  opacity: 1;
+
+  transform:
+    translateY(-5%)
+    scale(1.018);
+}
+
+
+
+/* PASO A INVITACIÓN COMPLETA */
+
 .invitation-gate.is-open
 .envelope-photo-stage {
+  opacity: 0;
+
   transform:
-    translateY(0);
+    translateY(4vh)
+    scale(.965);
+
+  pointer-events: none;
+}
+
+
+.invitation-gate.is-open
+.invitation-card {
+  transition-delay: .18s;
+}
+
+
+
+/* RESET */
+
+.invitation-gate.is-resetting
+.envelope-frame,
+.invitation-gate.is-resetting
+.envelope-photo-stage,
+.invitation-gate.is-resetting
+.invitation-card {
+  transition: none !important;
 }
 
 
 
 /* =========================================================
-   CONTENIDO DE LA INVITACIÓN
-   ========================================================= */
-
-.invitation-card__art {
-  min-width: 0;
-  min-height: 0;
-
-  display: grid;
-  place-items: center;
-
-  padding: 1rem;
-
-  background:
-    #F8F5EE;
-}
-
-
-.invitation-card__art img {
-  width: 100%;
-  height: 100%;
-
-  object-fit: contain;
-}
-
-
-.invitation-card__copy {
-  position: relative;
-
-  display: flex;
-  flex-direction: column;
-
-  align-items: center;
-  justify-content: center;
-
-  min-width: 0;
-
-  padding:
-    clamp(1.4rem,3vw,3rem);
-
-  text-align: center;
-}
-
-
-.invitation-kicker {
-  margin-bottom: .45rem;
-
-  color:
-    var(--olive-dark);
-
-  font-size: .67rem;
-  font-weight: 600;
-  letter-spacing: .25em;
-
-  text-transform: uppercase;
-}
-
-
-.invitation-card h1 {
-  margin-bottom: .45rem;
-
-  font-size:
-    clamp(2rem,4vw,3.8rem);
-
-  letter-spacing: -.04em;
-}
-
-
-.invitation-card h1 em {
-  color: var(--gold);
-  font-weight: 500;
-}
-
-
-.invitation-date {
-  margin-bottom: .55rem;
-
-  font-family:
-    var(--font-display);
-
-  font-size: 1rem;
-}
-
-
-.invitation-rule {
-  width: 52px;
-  height: 1px;
-
-  margin:
-    .15rem 0 .7rem;
-
-  background:
-    var(--gold);
-}
-
-
-.invitation-place {
-  margin-bottom: .15rem;
-
-  font-family:
-    var(--font-display);
-
-  font-size: 1rem;
-}
-
-
-.invitation-address {
-  margin-bottom: 1rem;
-
-  color:
-    var(--muted);
-
-  font-size: .78rem;
-}
-
-
-
-/* =========================================================
-   BOTÓN INVISIBLE SOBRE EL SELLO
+   CLICK SOBRE CORAZONES
    ========================================================= */
 
 .envelope-click-target {
@@ -803,12 +607,12 @@ h3 {
 
   position: absolute;
 
-  z-index: 50;
+  z-index: 20;
 
   left: 50%;
   top: 54%;
 
-  width: 26%;
+  width: 25%;
   height: 34%;
 
   transform:
@@ -825,19 +629,9 @@ h3 {
 }
 
 
-.envelope-click-target:disabled {
-  cursor: default;
-}
-
-
-
-/* =========================================================
-   TEXTO BAJO SOBRE
-   ========================================================= */
-
 .open-hint {
   margin:
-    .3rem 0 0;
+    .75rem 0 0;
 
   color:
     var(--navy);
@@ -853,44 +647,15 @@ h3 {
   text-align: center;
 
   transition:
-    opacity .25s ease,
-    transform .25s ease;
+    opacity .3s ease;
 }
 
 
 .invitation-gate.is-opening
 .open-hint {
   opacity: 0;
-
-  transform:
-    translateY(4px);
 }
 
-
-
-/* =========================================================
-   RESET
-   ========================================================= */
-
-.invitation-gate.is-resetting
-.envelope-frame,
-
-.invitation-gate.is-resetting
-.invitation-card,
-
-.invitation-gate.is-resetting
-.envelope-photo-stage,
-
-.invitation-gate.is-resetting
-.open-hint {
-  transition: none !important;
-}
-
-
-
-/* =========================================================
-   ACCESSIBILITY
-   ========================================================= */
 
 .sr-only {
   position: absolute;
@@ -909,6 +674,206 @@ h3 {
   white-space: nowrap;
 
   border: 0;
+}
+
+
+
+/* =========================================================
+   INVITACIÓN COMPLETA
+   ========================================================= */
+
+.invitation-card {
+  position: absolute;
+
+  z-index: 30;
+
+  top: 50%;
+  left: 50%;
+
+  width:
+    min(
+      1050px,
+      calc(100vw - 3rem)
+    );
+
+  max-height:
+    calc(100vh - 3rem);
+
+  display: grid;
+
+  grid-template-columns:
+    1.08fr .92fr;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    rgba(201,162,77,.35);
+
+  background:
+    var(--paper);
+
+  box-shadow:
+    0 32px 90px
+    rgba(31,42,68,.20);
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  transform:
+    translate(-50%,-42%)
+    scale(.95);
+
+  transition:
+    opacity .75s ease,
+    visibility .75s ease,
+    transform .9s
+    cubic-bezier(.2,.8,.2,1);
+}
+
+
+.invitation-card::before {
+  content: "";
+
+  position: absolute;
+
+  z-index: 5;
+
+  inset: 12px;
+
+  border:
+    1px solid
+    rgba(201,162,77,.18);
+
+  pointer-events: none;
+}
+
+
+.invitation-gate.is-open
+.invitation-card {
+  opacity: 1;
+
+  visibility: visible;
+
+  transform:
+    translate(-50%,-50%)
+    scale(1);
+}
+
+
+.invitation-card__art {
+  min-height: 570px;
+
+  display: grid;
+
+  place-items: center;
+
+  padding: 1.5rem;
+
+  background:
+    #F8F5EE;
+}
+
+
+.invitation-card__art img {
+  width: 100%;
+  height: 100%;
+
+  max-height: 540px;
+
+  object-fit: contain;
+}
+
+
+.invitation-card__copy {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    clamp(2.5rem,5vw,4.5rem);
+
+  text-align: center;
+}
+
+
+.invitation-kicker {
+  margin-bottom: .65rem;
+
+  color:
+    var(--olive-dark);
+
+  font-size: .72rem;
+
+  font-weight: 600;
+
+  letter-spacing: .27em;
+
+  text-transform: uppercase;
+}
+
+
+.invitation-card h1 {
+  margin-bottom: .6rem;
+
+  font-size:
+    clamp(2.8rem,5vw,4.7rem);
+
+  letter-spacing: -.04em;
+}
+
+
+.invitation-card h1 em {
+  color: var(--gold);
+
+  font-weight: 500;
+}
+
+
+.invitation-date {
+  margin-bottom: .9rem;
+
+  font-family:
+    var(--font-display);
+
+  font-size: 1.15rem;
+}
+
+
+.invitation-rule {
+  width: 58px;
+
+  height: 1px;
+
+  margin:
+    .2rem 0 1rem;
+
+  background:
+    var(--gold);
+}
+
+
+.invitation-place {
+  margin-bottom: .25rem;
+
+  font-family:
+    var(--font-display);
+
+  font-size: 1.2rem;
+}
+
+
+.invitation-address {
+  margin-bottom: 1.6rem;
+
+  color:
+    var(--muted);
+
+  font-size: .86rem;
 }
 
 
@@ -2326,98 +2291,51 @@ summary::after {
   }
 
 
-  /* SOBRE */
+
+  /* SOBRE E INVITACIÓN */
 
   .envelope-photo-stage {
-    width: 97vw;
-
-    transform:
-      translateY(-3vh);
-  }
-
-
-  .envelope-photo-stack {
-    aspect-ratio:
-      2 / 1;
+    width: 96vw;
   }
 
 
   .envelope-click-target {
-    width: 34%;
-    height: 45%;
+    width: 32%;
+    height: 42%;
   }
 
 
   .open-hint {
-    margin-top: .15rem;
-
     font-size: 1rem;
   }
 
 
-  /* INVITACIÓN QUE SALE */
-
   .invitation-card {
-    width: 92vw;
-
-    height: auto;
+    width:
+      calc(100vw - 1rem);
 
     max-height:
       calc(100vh - 1rem);
 
-    grid-template-columns: 1fr;
+    grid-template-columns:
+      1fr;
 
     overflow-y: auto;
-
-    transform:
-      translate(-50%,30%)
-      scale(.48);
-  }
-
-
-  .invitation-gate.is-card-preview
-  .invitation-card {
-    transform:
-      translate(-50%,-4%)
-      scale(.53);
-  }
-
-
-  .invitation-gate.is-card-lifted
-  .invitation-card {
-    transform:
-      translate(-50%,-54%)
-      scale(.72);
-  }
-
-
-  .invitation-gate.is-open
-  .invitation-card {
-    transform:
-      translate(-50%,-50%)
-      scale(1);
   }
 
 
   .invitation-card__art {
-    height: 35vh;
+    height: 40vh;
 
-    min-height: 220px;
-
-    padding: .65rem;
+    min-height: 0;
   }
 
 
   .invitation-card__copy {
     padding:
-      1.4rem 1.2rem 1.7rem;
+      1.5rem 1.2rem 1.8rem;
   }
 
-
-  .invitation-card h1 {
-    font-size:
-      clamp(2.3rem,13vw,3.4rem);
-  }
 
 
   /* HERO */
@@ -2434,6 +2352,7 @@ summary::after {
     font-size:
       clamp(3.5rem,18vw,5.3rem);
   }
+
 
 
   /* FOTOS */
