@@ -72,11 +72,14 @@ body {
   overflow-x: hidden;
   overflow-y: auto;
 
-  background: var(--ivory);
+  background:
+    var(--ivory);
 
-  color: var(--text);
+  color:
+    var(--text);
 
-  font-family: var(--font-body);
+  font-family:
+    var(--font-body);
 
   line-height: 1.65;
 }
@@ -96,6 +99,7 @@ body.invitation-locked .site-footer {
 
 img {
   display: block;
+
   max-width: 100%;
 }
 
@@ -129,8 +133,11 @@ p {
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
+  font-family:
+    var(--font-display);
+
   font-weight: 500;
+
   line-height: 1.05;
 }
 
@@ -154,7 +161,8 @@ h3 {
 
 
 .eyebrow {
-  margin: 0 0 1rem;
+  margin:
+    0 0 1rem;
 
   color:
     var(--pink-dark);
@@ -168,7 +176,8 @@ h3 {
 
 
 .eyebrow--light {
-  color: var(--gold);
+  color:
+    var(--gold);
 }
 
 
@@ -219,15 +228,23 @@ h3 {
     1px solid
     var(--navy);
 
-  border-radius: 999px;
+  border-radius:
+    999px;
 
-  font-size: .72rem;
-  font-weight: 600;
+  font-size:
+    .72rem;
 
-  letter-spacing: .13em;
+  font-weight:
+    600;
 
-  text-decoration: none;
-  text-transform: uppercase;
+  letter-spacing:
+    .13em;
+
+  text-decoration:
+    none;
+
+  text-transform:
+    uppercase;
 
   transition:
     transform .2s ease,
@@ -258,7 +275,8 @@ h3 {
 
 
 .button--large {
-  min-height: 58px;
+  min-height:
+    58px;
 
   padding-inline:
     2rem;
@@ -266,11 +284,14 @@ h3 {
 
 
 .button:disabled {
-  cursor: default;
+  cursor:
+    default;
 
-  opacity: .58;
+  opacity:
+    .58;
 
-  transform: none;
+  transform:
+    none;
 }
 
 
@@ -286,17 +307,21 @@ h3 {
    ========================================================= */
 
 .language-switch {
-  display: inline-flex;
+  display:
+    inline-flex;
 
-  align-items: center;
+  align-items:
+    center;
 
-  padding: 3px;
+  padding:
+    3px;
 
   border:
     1px solid
     rgba(31,42,68,.14);
 
-  border-radius: 999px;
+  border-radius:
+    999px;
 
   background:
     rgba(255,253,248,.82);
@@ -304,16 +329,23 @@ h3 {
 
 
 .language-switch button {
-  appearance: none;
-  -webkit-appearance: none;
+  appearance:
+    none;
 
-  min-width: 44px;
+  -webkit-appearance:
+    none;
+
+  min-width:
+    44px;
 
   padding:
     .4rem .62rem;
 
-  border: 0;
-  border-radius: 999px;
+  border:
+    0;
+
+  border-radius:
+    999px;
 
   background:
     transparent;
@@ -321,11 +353,17 @@ h3 {
   color:
     rgba(31,42,68,.43);
 
-  cursor: pointer;
+  cursor:
+    pointer;
 
-  font-size: .61rem;
-  font-weight: 600;
-  letter-spacing: .08em;
+  font-size:
+    .61rem;
+
+  font-weight:
+    600;
+
+  letter-spacing:
+    .08em;
 
   transition:
     background .2s ease,
@@ -343,12 +381,17 @@ h3 {
 
 
 .language-switch--gate {
-  position: absolute;
+  position:
+    absolute;
 
-  z-index: 100;
+  z-index:
+    100;
 
-  top: 24px;
-  right: 30px;
+  top:
+    24px;
+
+  right:
+    30px;
 }
 
 
@@ -358,17 +401,23 @@ h3 {
    ========================================================= */
 
 .invitation-gate {
-  position: fixed;
+  position:
+    fixed;
 
-  z-index: 5000;
+  z-index:
+    5000;
 
-  inset: 0;
+  inset:
+    0;
 
-  display: grid;
+  display:
+    grid;
 
-  place-items: center;
+  place-items:
+    center;
 
-  overflow: hidden;
+  overflow:
+    hidden;
 
   padding:
     1.5rem;
@@ -376,7 +425,8 @@ h3 {
   background:
     var(--ivory);
 
-  isolation: isolate;
+  isolation:
+    isolate;
 
   transition:
     opacity .6s ease,
@@ -384,39 +434,38 @@ h3 {
 }
 
 
-/*
-  MUY IMPORTANTE
-
-  Cuando JS pone hidden en la invitación,
-  desaparece físicamente y NO puede bloquear
-  clics, gestos o scroll en iPhone.
-*/
-
 .invitation-gate[hidden] {
-  display: none !important;
+  display:
+    none !important;
 
-  pointer-events: none !important;
+  pointer-events:
+    none !important;
 }
 
 
 .invitation-gate.is-leaving {
-  opacity: 0;
+  opacity:
+    0;
 
-  visibility: hidden;
+  visibility:
+    hidden;
 
-  pointer-events: none;
+  pointer-events:
+    none;
 }
 
 
 .gate-paper-texture {
-  position: absolute;
+  position:
+    absolute;
 
-  z-index: -1;
+  z-index:
+    -1;
 
-  inset: 0;
+  inset:
+    0;
 
   background:
-
     repeating-linear-gradient(
       0deg,
       rgba(31,42,68,.01) 0 1px,
@@ -439,19 +488,26 @@ h3 {
    ========================================================= */
 
 .envelope-photo-stage {
-  position: relative;
+  position:
+    relative;
 
   width:
     min(940px,94vw);
 
-  display: flex;
+  display:
+    flex;
 
-  flex-direction: column;
+  flex-direction:
+    column;
 
-  align-items: center;
-  justify-content: center;
+  align-items:
+    center;
 
-  opacity: 1;
+  justify-content:
+    center;
+
+  opacity:
+    1;
 
   transform:
     translateY(0)
@@ -468,9 +524,11 @@ h3 {
 
 
 .envelope-photo-stack {
-  position: relative;
+  position:
+    relative;
 
-  width: 100%;
+  width:
+    100%;
 
   aspect-ratio:
     2 / 1;
@@ -478,31 +536,34 @@ h3 {
 
 
 .envelope-frame {
-  position: absolute;
+  position:
+    absolute;
 
-  inset: 0;
+  inset:
+    0;
 
-  width: 100%;
-  height: 100%;
+  width:
+    100%;
 
-  object-fit: contain;
-  object-position: center;
+  height:
+    100%;
 
-  pointer-events: none;
+  object-fit:
+    contain;
 
-  filter: none;
+  object-position:
+    center;
+
+  pointer-events:
+    none;
 }
 
 
 .envelope-frame[hidden] {
-  display: none !important;
+  display:
+    none !important;
 }
 
-
-
-/* =========================================================
-   MOVIMIENTO DE LA INVITACIÓN SALIENDO DEL SOBRE
-   ========================================================= */
 
 .invitation-gate.is-card-preview
 .envelope-photo-stage {
@@ -520,61 +581,69 @@ h3 {
 }
 
 
-
-/* =========================================================
-   HANDOFF
-   ========================================================= */
-
 .invitation-gate.is-card-handoff
 .envelope-photo-stage {
-  opacity: 0;
+  opacity:
+    0;
 
   transform:
     translateY(-46px)
     scale(1.045);
 
-  pointer-events: none;
+  pointer-events:
+    none;
 }
 
 
 .invitation-gate.is-open
 .envelope-photo-stage {
-  display: none;
+  display:
+    none;
 }
 
 
-
-/* =========================================================
-   BOTÓN INVISIBLE SOBRE LOS CORAZONES
-   ========================================================= */
-
 .envelope-click-target {
-  appearance: none;
-  -webkit-appearance: none;
+  appearance:
+    none;
 
-  position: absolute;
+  -webkit-appearance:
+    none;
 
-  z-index: 20;
+  position:
+    absolute;
 
-  left: 50%;
-  top: 54%;
+  z-index:
+    20;
 
-  width: 25%;
-  height: 34%;
+  left:
+    50%;
+
+  top:
+    54%;
+
+  width:
+    25%;
+
+  height:
+    34%;
 
   transform:
     translate(-50%,-50%);
 
-  padding: 0;
+  padding:
+    0;
 
-  border: 0;
+  border:
+    0;
 
-  border-radius: 50%;
+  border-radius:
+    50%;
 
   background:
     transparent;
 
-  cursor: pointer;
+  cursor:
+    pointer;
 }
 
 
@@ -591,9 +660,11 @@ h3 {
   font-size:
     clamp(1.05rem,2vw,1.35rem);
 
-  font-style: italic;
+  font-style:
+    italic;
 
-  text-align: center;
+  text-align:
+    center;
 
   transition:
     opacity .18s ease;
@@ -602,28 +673,38 @@ h3 {
 
 .invitation-gate.is-opening
 .open-hint {
-  opacity: 0;
+  opacity:
+    0;
 }
 
 
 .sr-only {
-  position: absolute;
+  position:
+    absolute;
 
-  width: 1px;
-  height: 1px;
+  width:
+    1px;
 
-  padding: 0;
+  height:
+    1px;
 
-  margin: -1px;
+  padding:
+    0;
 
-  overflow: hidden;
+  margin:
+    -1px;
+
+  overflow:
+    hidden;
 
   clip:
     rect(0,0,0,0);
 
-  white-space: nowrap;
+  white-space:
+    nowrap;
 
-  border: 0;
+  border:
+    0;
 }
 
 
@@ -633,12 +714,17 @@ h3 {
    ========================================================= */
 
 .invitation-card {
-  position: absolute;
+  position:
+    absolute;
 
-  z-index: 30;
+  z-index:
+    30;
 
-  top: 50%;
-  left: 50%;
+  top:
+    50%;
+
+  left:
+    50%;
 
   width:
     min(
@@ -649,12 +735,14 @@ h3 {
   max-height:
     calc(100vh - 3rem);
 
-  display: grid;
+  display:
+    grid;
 
   grid-template-columns:
     1.08fr .92fr;
 
-  overflow: hidden;
+  overflow:
+    hidden;
 
   border:
     1px solid
@@ -667,11 +755,14 @@ h3 {
     0 32px 90px
     rgba(31,42,68,.20);
 
-  opacity: 0;
+  opacity:
+    0;
 
-  visibility: hidden;
+  visibility:
+    hidden;
 
-  pointer-events: none;
+  pointer-events:
+    none;
 
   transform:
     translate(-50%,-44%)
@@ -685,32 +776,39 @@ h3 {
 
 
 .invitation-card::before {
-  content: "";
+  content:
+    "";
 
-  position: absolute;
+  position:
+    absolute;
 
-  z-index: 5;
+  z-index:
+    5;
 
-  inset: 12px;
+  inset:
+    12px;
 
   border:
     1px solid
     rgba(201,162,77,.18);
 
-  pointer-events: none;
+  pointer-events:
+    none;
 }
 
 
 .invitation-gate.is-card-handoff
 .invitation-card,
-
 .invitation-gate.is-open
 .invitation-card {
-  opacity: 1;
+  opacity:
+    1;
 
-  visibility: visible;
+  visibility:
+    visible;
 
-  pointer-events: auto;
+  pointer-events:
+    auto;
 
   transform:
     translate(-50%,-50%)
@@ -719,11 +817,14 @@ h3 {
 
 
 .invitation-card__art {
-  min-height: 570px;
+  min-height:
+    570px;
 
-  display: grid;
+  display:
+    grid;
 
-  place-items: center;
+  place-items:
+    center;
 
   padding:
     1.5rem;
@@ -734,27 +835,38 @@ h3 {
 
 
 .invitation-card__art img {
-  width: 100%;
-  height: 100%;
+  width:
+    100%;
 
-  max-height: 540px;
+  height:
+    100%;
 
-  object-fit: contain;
+  max-height:
+    540px;
+
+  object-fit:
+    contain;
 }
 
 
 .invitation-card__copy {
-  display: flex;
+  display:
+    flex;
 
-  flex-direction: column;
+  flex-direction:
+    column;
 
-  align-items: center;
-  justify-content: center;
+  align-items:
+    center;
+
+  justify-content:
+    center;
 
   padding:
     clamp(2.5rem,5vw,4.5rem);
 
-  text-align: center;
+  text-align:
+    center;
 }
 
 
@@ -765,13 +877,17 @@ h3 {
   color:
     var(--olive-dark);
 
-  font-size: .72rem;
+  font-size:
+    .72rem;
 
-  font-weight: 600;
+  font-weight:
+    600;
 
-  letter-spacing: .27em;
+  letter-spacing:
+    .27em;
 
-  text-transform: uppercase;
+  text-transform:
+    uppercase;
 }
 
 
@@ -791,7 +907,8 @@ h3 {
   color:
     var(--gold);
 
-  font-weight: 500;
+  font-weight:
+    500;
 }
 
 
@@ -808,9 +925,11 @@ h3 {
 
 
 .invitation-rule {
-  width: 58px;
+  width:
+    58px;
 
-  height: 1px;
+  height:
+    1px;
 
   margin:
     .2rem 0 1rem;
@@ -844,14 +963,8 @@ h3 {
 }
 
 
-
-/* =========================================================
-   RESET DE LA INVITACIÓN
-   ========================================================= */
-
 .invitation-gate.is-resetting
 .envelope-photo-stage,
-
 .invitation-gate.is-resetting
 .invitation-card {
   transition:
@@ -865,21 +978,29 @@ h3 {
    ========================================================= */
 
 .site-header {
-  position: fixed;
+  position:
+    fixed;
 
-  z-index: 1000;
+  z-index:
+    1000;
 
-  top: 0;
-  left: 0;
+  top:
+    0;
 
-  width: 100%;
+  left:
+    0;
+
+  width:
+    100%;
 
   height:
     var(--header-height);
 
-  display: flex;
+  display:
+    flex;
 
-  align-items: center;
+  align-items:
+    center;
 
   padding:
     7px
@@ -905,7 +1026,8 @@ h3 {
 
 
 .site-header.is-scrolled {
-  height: 72px;
+  height:
+    72px;
 
   box-shadow:
     0 1px 0
@@ -913,43 +1035,54 @@ h3 {
 }
 
 
-
-/* =========================================================
-   LOGO HEADER
-   ========================================================= */
-
 .brand {
-  appearance: none;
-  -webkit-appearance: none;
+  appearance:
+    none;
 
-  position: relative;
+  -webkit-appearance:
+    none;
 
-  z-index: 1200;
+  position:
+    relative;
 
-  width: 92px;
-  height: 70px;
+  z-index:
+    1200;
 
-  display: grid;
+  width:
+    92px;
 
-  place-items: center;
+  height:
+    70px;
 
-  padding: 0;
+  display:
+    grid;
 
-  border: 0;
+  place-items:
+    center;
+
+  padding:
+    0;
+
+  border:
+    0;
 
   background:
     transparent;
 
-  cursor: pointer;
+  cursor:
+    pointer;
 }
 
 
 .brand-logo-svg {
-  width: 88px;
+  width:
+    88px;
 
-  height: auto;
+  height:
+    auto;
 
-  overflow: visible;
+  overflow:
+    visible;
 
   transition:
     transform .2s ease;
@@ -965,16 +1098,20 @@ h3 {
 
 
 .brand-heart {
-  fill: none;
+  fill:
+    none;
 
   stroke:
     #C9A24D;
 
-  stroke-width: 2.2;
+  stroke-width:
+    2.2;
 
-  stroke-linecap: round;
+  stroke-linecap:
+    round;
 
-  stroke-linejoin: round;
+  stroke-linejoin:
+    round;
 }
 
 
@@ -985,23 +1122,29 @@ h3 {
   font-family:
     var(--font-script);
 
-  font-style: italic;
+  font-style:
+    italic;
 
-  font-weight: 500;
+  font-weight:
+    500;
 
-  text-anchor: middle;
+  text-anchor:
+    middle;
 
-  dominant-baseline: middle;
+  dominant-baseline:
+    middle;
 }
 
 
 .brand-initial--l {
-  font-size: 34px;
+  font-size:
+    34px;
 }
 
 
 .brand-initial--n {
-  font-size: 25px;
+  font-size:
+    25px;
 }
 
 
@@ -1012,13 +1155,17 @@ h3 {
   font-family:
     var(--font-body);
 
-  font-size: 8px;
+  font-size:
+    8px;
 
-  font-weight: 600;
+  font-weight:
+    600;
 
-  letter-spacing: 2px;
+  letter-spacing:
+    2px;
 
-  text-anchor: middle;
+  text-anchor:
+    middle;
 }
 
 
@@ -1028,16 +1175,20 @@ h3 {
    ========================================================= */
 
 .main-nav {
-  position: absolute;
+  position:
+    absolute;
 
-  left: 50%;
+  left:
+    50%;
 
   transform:
     translateX(-50%);
 
-  display: flex;
+  display:
+    flex;
 
-  align-items: center;
+  align-items:
+    center;
 
   gap:
     clamp(.9rem,1.8vw,1.5rem);
@@ -1045,37 +1196,50 @@ h3 {
 
 
 .main-nav a {
-  position: relative;
+  position:
+    relative;
 
-  white-space: nowrap;
+  white-space:
+    nowrap;
 
   color:
     var(--navy);
 
-  font-size: .68rem;
+  font-size:
+    .68rem;
 
-  font-weight: 600;
+  font-weight:
+    600;
 
-  letter-spacing: .13em;
+  letter-spacing:
+    .13em;
 
-  text-decoration: none;
+  text-decoration:
+    none;
 
-  text-transform: uppercase;
+  text-transform:
+    uppercase;
 }
 
 
 .main-nav a::after {
-  content: "";
+  content:
+    "";
 
-  position: absolute;
+  position:
+    absolute;
 
-  right: 50%;
+  right:
+    50%;
 
-  bottom: -.45rem;
+  bottom:
+    -.45rem;
 
-  left: 50%;
+  left:
+    50%;
 
-  height: 1px;
+  height:
+    1px;
 
   background:
     var(--pink);
@@ -1087,52 +1251,68 @@ h3 {
 
 
 .main-nav a:hover::after {
-  left: 0;
-  right: 0;
+  left:
+    0;
+
+  right:
+    0;
 }
 
 
 .header-actions {
-  position: relative;
+  position:
+    relative;
 
-  z-index: 1200;
+  z-index:
+    1200;
 
-  display: flex;
+  display:
+    flex;
 
-  align-items: center;
+  align-items:
+    center;
 
-  gap: .7rem;
+  gap:
+    .7rem;
 
-  margin-left: auto;
+  margin-left:
+    auto;
 }
 
 
-
-/* =========================================================
-   MENÚ MÓVIL
-   ========================================================= */
-
 .menu-toggle {
-  display: none;
+  display:
+    none;
 
-  appearance: none;
-  -webkit-appearance: none;
+  appearance:
+    none;
 
-  position: relative;
+  -webkit-appearance:
+    none;
 
-  z-index: 1300;
+  position:
+    relative;
 
-  width: 42px;
-  height: 42px;
+  z-index:
+    1300;
 
-  padding: 7px;
+  width:
+    42px;
 
-  border: 0;
+  height:
+    42px;
+
+  padding:
+    7px;
+
+  border:
+    0;
 
   background:
     transparent;
 
-  cursor: pointer;
+  cursor:
+    pointer;
 
   touch-action:
     manipulation;
@@ -1140,10 +1320,14 @@ h3 {
 
 
 .menu-toggle span {
-  display: block;
+  display:
+    block;
 
-  width: 24px;
-  height: 1.5px;
+  width:
+    24px;
+
+  height:
+    1.5px;
 
   margin:
     6px auto;
@@ -1165,7 +1349,8 @@ h3 {
 
 
 .menu-toggle.is-open span:nth-child(2) {
-  opacity: 0;
+  opacity:
+    0;
 }
 
 
@@ -1182,8 +1367,11 @@ h3 {
    ========================================================= */
 
 main {
-  overflow-x: hidden;
-  overflow-y: visible;
+  overflow-x:
+    hidden;
+
+  overflow-y:
+    visible;
 }
 
 
@@ -1207,7 +1395,8 @@ main {
 
 
 .narrow {
-  max-width: 760px;
+  max-width:
+    760px;
 
   margin-inline:
     auto;
@@ -1247,7 +1436,8 @@ main {
 
 
 .split {
-  display: grid;
+  display:
+    grid;
 
   grid-template-columns:
     1fr 1fr;
@@ -1266,7 +1456,8 @@ main {
    ========================================================= */
 
 .js .reveal {
-  opacity: 0;
+  opacity:
+    0;
 
   transform:
     translateY(24px);
@@ -1278,9 +1469,11 @@ main {
 
 
 .js .reveal.is-visible {
-  opacity: 1;
+  opacity:
+    1;
 
-  transform: none;
+  transform:
+    none;
 }
 
 
@@ -1293,9 +1486,11 @@ main {
   min-height:
     100svh;
 
-  display: grid;
+  display:
+    grid;
 
-  align-items: center;
+  align-items:
+    center;
 
   padding:
     calc(var(--header-height) + 4rem)
@@ -1311,7 +1506,8 @@ main {
   margin-inline:
     auto;
 
-  display: grid;
+  display:
+    grid;
 
   grid-template-columns:
     .9fr 1.1fr;
@@ -1361,11 +1557,14 @@ main {
 
 
 .hero-date {
-  margin-bottom: 0;
+  margin-bottom:
+    0;
 
-  font-size: .95rem;
+  font-size:
+    .95rem;
 
-  font-weight: 600;
+  font-weight:
+    600;
 
   letter-spacing:
     .22em;
@@ -1389,24 +1588,38 @@ main {
 }
 
 
-.hero-art__frame img {
-  width: 100%;
+.hero-art__frame--photo {
+  padding:
+    .75rem;
+}
 
-  max-height:
-    610px;
+
+.hero-art__frame img {
+  width:
+    100%;
+
+  height:
+    min(62vh,610px);
 
   object-fit:
-    contain;
+    cover;
+}
+
+
+.hero-art__frame--photo img {
+  object-position:
+    center center;
 }
 
 
 
 /* =========================================================
-   FOTOS PAREJA
+   FOTOS DE PAREJA
    ========================================================= */
 
 .couple-break {
-  position: relative;
+  position:
+    relative;
 
   padding:
     clamp(2.5rem,6vw,5.5rem)
@@ -1414,54 +1627,6 @@ main {
 
   background:
     var(--ivory);
-}
-
-
-.couple-photo {
-  position: relative;
-
-  overflow: hidden;
-
-  margin: 0;
-
-  background:
-    #F3EEE6;
-
-  box-shadow:
-    0 24px 60px
-    rgba(31,42,68,.10);
-}
-
-
-.couple-photo img {
-  width: 100%;
-
-  height: 100%;
-
-  object-fit:
-    cover;
-}
-
-
-.couple-photo--one {
-  width:
-    min(1180px,100%);
-
-  height:
-    clamp(380px,55vw,650px);
-
-  margin-inline:
-    auto;
-}
-
-
-.couple-break--editorial {
-  padding:
-    clamp(5rem,9vw,8rem)
-    24px;
-
-  background:
-    var(--paper);
 }
 
 
@@ -1474,37 +1639,142 @@ main {
 }
 
 
-.couple-photo--two {
+.couple-photo {
+  position:
+    relative;
+
+  overflow:
+    hidden;
+
+  margin:
+    0;
+
+  background:
+    #F3EEE6;
+
+  box-shadow:
+    0 24px 60px
+    rgba(31,42,68,.10);
+}
+
+
+.couple-photo img {
   width:
-    min(720px,72vw);
+    100%;
 
   height:
-    clamp(520px,68vw,820px);
+    100%;
+
+  object-fit:
+    cover;
+}
+
+
+.couple-photo--one {
+  width:
+    min(1180px,100%);
+
+  height:
+    clamp(420px,55vw,680px);
+
+  margin-inline:
+    auto;
+}
+
+
+.couple-photo--one img {
+  object-position:
+    center center;
+}
+
+
+
+/* FOTO ROMÁNTICA ATARDECER */
+
+.couple-break--sunset {
+  padding:
+    clamp(4rem,8vw,7rem)
+    24px;
+
+  background:
+    var(--paper);
+}
+
+
+.couple-photo--sunset {
+  width:
+    min(900px,85vw);
+
+  height:
+    clamp(520px,62vw,760px);
 
   margin-left:
     auto;
 
   margin-right:
-    6%;
+    3%;
+}
+
+
+.couple-photo--sunset img {
+  object-position:
+    center center;
+}
+
+
+
+/* FOTO FAMILIAR CON PERRO */
+
+.couple-break--family {
+  padding:
+    clamp(4rem,8vw,7rem)
+    24px;
+
+  background:
+    var(--ivory);
+}
+
+
+.couple-photo--family {
+  width:
+    min(1050px,92vw);
+
+  height:
+    clamp(430px,55vw,700px);
+
+  margin-inline:
+    auto;
+}
+
+
+.couple-photo--family img {
+  object-position:
+    center center;
 }
 
 
 .couple-photo__placeholder {
-  position: absolute;
+  position:
+    absolute;
 
-  inset: 0;
+  inset:
+    0;
 
-  display: none;
+  display:
+    none;
 
-  place-items: center;
+  place-items:
+    center;
 
-  text-align: center;
+  text-align:
+    center;
 }
 
 
 .couple-photo.is-placeholder
 .couple-photo__placeholder {
-  display: grid;
+  display:
+    grid;
 }
 
 
@@ -1514,9 +1784,11 @@ main {
    ========================================================= */
 
 .section--plan {
-  position: relative;
+  position:
+    relative;
 
-  overflow: hidden;
+  overflow:
+    hidden;
 
   background:
     #FBF8F3;
@@ -1536,7 +1808,8 @@ main {
 
 
 .timeline-journey {
-  position: relative;
+  position:
+    relative;
 
   width:
     min(980px,100%);
@@ -1547,15 +1820,20 @@ main {
 
 
 .timeline-route {
-  position: absolute;
+  position:
+    absolute;
 
-  z-index: 0;
+  z-index:
+    0;
 
-  top: 24px;
+  top:
+    24px;
 
-  left: 50%;
+  left:
+    50%;
 
-  width: 180px;
+  width:
+    180px;
 
   height:
     calc(100% - 48px);
@@ -1563,17 +1841,20 @@ main {
   transform:
     translateX(-50%);
 
-  pointer-events: none;
+  pointer-events:
+    none;
 }
 
 
 .timeline-route__wash {
-  fill: none;
+  fill:
+    none;
 
   stroke:
     rgba(122,136,100,.12);
 
-  stroke-width: 24;
+  stroke-width:
+    24;
 
   stroke-linecap:
     round;
@@ -1584,7 +1865,8 @@ main {
 
 
 .timeline-route__line {
-  fill: none;
+  fill:
+    none;
 
   stroke:
     rgba(122,136,100,.68);
@@ -1601,13 +1883,17 @@ main {
 
 
 .timeline-stop {
-  position: relative;
+  position:
+    relative;
 
-  z-index: 2;
+  z-index:
+    2;
 
-  min-height: 190px;
+  min-height:
+    190px;
 
-  display: grid;
+  display:
+    grid;
 
   grid-template-columns:
     1fr 110px 1fr;
@@ -1617,24 +1903,27 @@ main {
 }
 
 
-
-/* =========================================================
-   MARGARITAS SIN TALLO
-   ========================================================= */
-
 .timeline-flower {
-  position: relative;
+  position:
+    relative;
 
-  z-index: 4;
+  z-index:
+    4;
 
-  grid-column: 2;
-  grid-row: 1;
+  grid-column:
+    2;
+
+  grid-row:
+    1;
 
   justify-self:
     center;
 
-  width: 52px;
-  height: 52px;
+  width:
+    52px;
+
+  height:
+    52px;
 
   transform:
     rotate(-7deg);
@@ -1642,8 +1931,11 @@ main {
 
 
 .timeline-flower svg {
-  width: 100%;
-  height: 100%;
+  width:
+    100%;
+
+  height:
+    100%;
 
   overflow:
     visible;
@@ -1721,14 +2013,12 @@ main {
 }
 
 
-
-/* =========================================================
-   TEXTOS TIMELINE
-   ========================================================= */
-
 .timeline-stop__copy {
-  grid-column: 1;
-  grid-row: 1;
+  grid-column:
+    1;
+
+  grid-row:
+    1;
 
   max-width:
     330px;
@@ -1746,7 +2036,8 @@ main {
 
 .timeline-stop:nth-of-type(even)
 .timeline-stop__copy {
-  grid-column: 3;
+  grid-column:
+    3;
 
   justify-self:
     start;
@@ -1784,7 +2075,8 @@ main {
 
 
 .timeline-stop__copy p {
-  margin: 0;
+  margin:
+    0;
 
   color:
     var(--muted);
@@ -1824,7 +2116,8 @@ main {
 
 
 .section-photo {
-  width: 100%;
+  width:
+    100%;
 
   height:
     520px;
@@ -1839,7 +2132,8 @@ main {
 
 
 .button-row {
-  display: flex;
+  display:
+    flex;
 
   flex-wrap:
     wrap;
@@ -1916,7 +2210,8 @@ main {
 
 
 .faq-item summary {
-  position: relative;
+  position:
+    relative;
 
   padding:
     1.5rem 3rem 1.5rem 0;
@@ -1943,13 +2238,17 @@ summary::-webkit-details-marker {
 
 
 .faq-item summary::after {
-  content: "+";
+  content:
+    "+";
 
-  position: absolute;
+  position:
+    absolute;
 
-  right: .2rem;
+  right:
+    .2rem;
 
-  top: 50%;
+  top:
+    50%;
 
   transform:
     translateY(-50%);
@@ -1964,7 +2263,8 @@ summary::-webkit-details-marker {
 
 .faq-item[open]
 summary::after {
-  content: "−";
+  content:
+    "−";
 }
 
 
@@ -1989,7 +2289,8 @@ summary::after {
    ========================================================= */
 
 .section--closing {
-  padding: 0;
+  padding:
+    0;
 
   background:
     #F2F5F5;
@@ -2023,6 +2324,12 @@ summary::after {
 
   box-shadow:
     none;
+}
+
+
+.couple-photo--closing img {
+  object-position:
+    center center;
 }
 
 
@@ -2177,7 +2484,8 @@ summary::after {
   -webkit-appearance:
     none;
 
-  border: 0;
+  border:
+    0;
 
   background:
     transparent;
@@ -2248,14 +2556,6 @@ summary::after {
   }
 
 
-  /*
-    MENU MÓVIL
-
-    Absolute respecto al header para evitar
-    problemas de Safari/iPhone con fixed +
-    backdrop-filter.
-  */
-
   .main-nav {
     position:
       absolute;
@@ -2299,9 +2599,6 @@ summary::after {
 
     overflow-y:
       auto;
-
-    overscroll-behavior:
-      contain;
 
     background:
       rgba(250,247,242,.995);
@@ -2370,6 +2667,12 @@ summary::after {
   .hero-copy {
     text-align:
       center;
+  }
+
+
+  .hero-art__frame img {
+    height:
+      min(62vw,650px);
   }
 
 
@@ -2520,9 +2823,7 @@ summary::after {
 
 
 
-  /* =======================================================
-     SOBRE
-     ======================================================= */
+  /* SOBRE */
 
   .envelope-photo-stage {
     width:
@@ -2555,9 +2856,7 @@ summary::after {
 
 
 
-  /* =======================================================
-     INVITACIÓN FINAL
-     ======================================================= */
+  /* INVITACIÓN */
 
   .invitation-card {
     width:
@@ -2577,9 +2876,6 @@ summary::after {
 
     overflow-y:
       auto;
-
-    overscroll-behavior:
-      contain;
 
     -webkit-overflow-scrolling:
       touch;
@@ -2604,9 +2900,6 @@ summary::after {
 
     overflow:
       hidden;
-
-    background:
-      #F8F5EE;
   }
 
 
@@ -2622,9 +2915,6 @@ summary::after {
 
     object-fit:
       contain;
-
-    object-position:
-      center;
   }
 
 
@@ -2654,43 +2944,14 @@ summary::after {
   }
 
 
-  .invitation-kicker {
-    margin-bottom:
-      .45rem;
-  }
-
-
   .invitation-card h1 {
-    margin-bottom:
-      .45rem;
-
     font-size:
       clamp(2.35rem,12vw,3.2rem);
   }
 
 
-  .invitation-date {
-    margin-bottom:
-      .7rem;
-  }
 
-
-  .invitation-rule {
-    margin:
-      .15rem 0 .85rem;
-  }
-
-
-  .invitation-address {
-    margin-bottom:
-      1.3rem;
-  }
-
-
-
-  /* =======================================================
-     HERO / PORTADA
-     ======================================================= */
+  /* HERO */
 
   .hero {
     min-height:
@@ -2709,68 +2970,74 @@ summary::after {
   }
 
 
-  .hero-copy {
-    text-align:
-      center;
-  }
-
-
   .hero-title {
     font-size:
       clamp(3.5rem,18vw,5.3rem);
   }
 
 
-  .hero-date {
-    margin-bottom:
-      0;
-  }
-
-
-  .hero-art {
-    width:
-      100%;
-  }
-
-
   .hero-art__frame {
     padding:
-      .65rem;
+      .5rem;
   }
 
 
   .hero-art__frame img {
-    width:
-      100%;
+    height:
+      72vw;
+
+    min-height:
+      285px;
 
     max-height:
-      none;
+      410px;
 
     object-fit:
-      contain;
+      cover;
+
+    /*
+      En portada interesa conservar
+      el árbol y a vosotros en el centro.
+    */
+
+    object-position:
+      center 62%;
   }
 
 
 
-  /* =======================================================
-     FOTOS
-     ======================================================= */
+  /* PAREJA 1 */
 
   .couple-photo--one {
     height:
-      68vw;
+      78vw;
 
     min-height:
-      330px;
+      320px;
   }
 
 
-  .couple-photo--two {
+  .couple-photo--one img {
+    object-position:
+      center center;
+  }
+
+
+
+  /* FOTO ATARDECER */
+
+  .couple-break--sunset {
+    padding:
+      4rem 1.2rem;
+  }
+
+
+  .couple-photo--sunset {
     width:
       100%;
 
     height:
-      125vw;
+      118vw;
 
     min-height:
       470px;
@@ -2780,14 +3047,49 @@ summary::after {
   }
 
 
-  .couple-photo--closing {
-    min-height:
-      500px;
+  .couple-photo--sunset img {
+    /*
+      Conserva caras y luz.
+    */
 
-    height:
-      125vw;
+    object-position:
+      center center;
   }
 
+
+
+  /* FOTO CON EL PERRO */
+
+  .couple-break--family {
+    padding:
+      4rem 1.2rem;
+  }
+
+
+  .couple-photo--family {
+    width:
+      100%;
+
+    height:
+      76vw;
+
+    min-height:
+      320px;
+  }
+
+
+  .couple-photo--family img {
+    /*
+      Evita cortar al perro.
+    */
+
+    object-position:
+      center center;
+  }
+
+
+
+  /* LUGAR */
 
   .section-photo {
     height:
@@ -2801,6 +3103,29 @@ summary::after {
 
     align-items:
       flex-start;
+  }
+
+
+
+  /* FINAL */
+
+  .couple-photo--closing {
+    min-height:
+      500px;
+
+    height:
+      112vw;
+  }
+
+
+  .couple-photo--closing img {
+    /*
+      En despedida interesa conservar
+      las figuras completas.
+    */
+
+    object-position:
+      center center;
   }
 
 
