@@ -941,7 +941,7 @@ document.addEventListener(
 
 
     /* =====================================================
-       SOBRE · TRANSICIÓN SUAVE
+       SOBRE · TRANSICIÓN FLUIDA
        ===================================================== */
 
     if (
@@ -981,7 +981,9 @@ document.addEventListener(
 
 
 
-          /* 1 · SOBRE ABIERTO */
+          /* ===============================================
+             1 · SOBRE CERRADO -> SOBRE ABIERTO
+             =============================================== */
 
           window.setTimeout(
             () => {
@@ -993,12 +995,14 @@ document.addEventListener(
                 );
 
             },
-            120
+            100
           );
 
 
 
-          /* 2 · APARECE TARJETA SOBRE EL SOBRE ABIERTO */
+          /* ===============================================
+             2 · TARJETA APARECE DENTRO
+             =============================================== */
 
           window.setTimeout(
             () => {
@@ -1010,29 +1014,14 @@ document.addEventListener(
                 );
 
             },
-            1550
+            1450
           );
 
 
 
-          /* 3 · YA PODEMOS RETIRAR EL SOBRE ABIERTO */
-
-          window.setTimeout(
-            () => {
-
-              invitationGate
-                .classList
-                .add(
-                  "is-card-settled"
-                );
-
-            },
-            2750
-          );
-
-
-
-          /* 4 · LA TARJETA SUBE */
+          /* ===============================================
+             3 · TARJETA SALE DEL SOBRE
+             =============================================== */
 
           window.setTimeout(
             () => {
@@ -1044,12 +1033,14 @@ document.addEventListener(
                 );
 
             },
-            3050
+            2550
           );
 
 
 
-          /* 5 · INVITACIÓN COMPLETA */
+          /* ===============================================
+             4 · FUNDIDO A LA INVITACIÓN COMPLETA
+             =============================================== */
 
           window.setTimeout(
             () => {
@@ -1074,7 +1065,7 @@ document.addEventListener(
                 });
 
             },
-            4200
+            4100
           );
 
 
@@ -1188,7 +1179,7 @@ document.addEventListener(
 
 
     /* =====================================================
-       TORNAR A VEURE INVITACIÓ
+       VOLVER A VER LA INVITACIÓN
        ===================================================== */
 
     function showInvitationAgain() {
@@ -1218,6 +1209,11 @@ document.addEventListener(
         false;
 
 
+      /*
+       * Quitamos las transiciones durante el reset.
+       * Así no vemos la animación al revés.
+       */
+
       invitationGate
         .classList
         .add(
@@ -1232,7 +1228,6 @@ document.addEventListener(
           "is-opening",
           "is-envelope-open",
           "is-card-preview",
-          "is-card-settled",
           "is-card-lifted",
           "is-open"
         );
@@ -1334,7 +1329,7 @@ document.addEventListener(
 
 
     /* =====================================================
-       MENÚ MÒBIL
+       MENÚ MÓVIL
        ===================================================== */
 
     if (
