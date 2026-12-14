@@ -931,63 +931,28 @@ document.addEventListener(
       );
 
 
-    let invitationTimers =
-      [];
-
-
-
-    function clearInvitationTimers() {
-
-      invitationTimers
-        .forEach(
-          timer => {
-
-            window.clearTimeout(
-              timer
-            );
-
-          }
-        );
-
-
-      invitationTimers =
-        [];
-
-    }
-
-
-
-    function scheduleInvitation(
-      callback,
-      delay
-    ) {
-
-      const timer =
-        window.setTimeout(
-          callback,
-          delay
-        );
-
-
-      invitationTimers
-        .push(
-          timer
-        );
-
-    }
-
-
 
     /* =====================================================
-       ABRIR SOBRE
+       SOBRE · TRANSICIÓN ANTIGUA
 
-       TRANSICIÓN:
-       1. El sobre se abre.
-       2. La tarjeta empieza a asomar.
-       3. La tarjeta sale físicamente del sobre.
-       4. La tarjeta queda colocada en el centro.
+       CERRADO
+         ↓
+       ABIERTO
+         ↓
+       SOBRE + TARJETA
+         ↓
+       SE RETIRA SOBRE ABIERTO
+         ↓
+       SUBE SOBRE + TARJETA
+         ↓
+       INVITACIÓN COMPLETA
 
-       TOTAL PRINCIPAL: ~1,45 SEGUNDOS
+       TIEMPOS:
+       120 ms
+       1550 ms
+       2750 ms
+       3050 ms
+       4200 ms
        ===================================================== */
 
     if (
@@ -1015,9 +980,6 @@ document.addEventListener(
           }
 
 
-          clearInvitationTimers();
-
-
           invitationGate
             .classList
             .add(
@@ -1031,10 +993,10 @@ document.addEventListener(
 
 
           /* ===============================================
-             1 · EL SOBRE SE ABRE
+             1 · SOBRE ABIERTO
              =============================================== */
 
-          scheduleInvitation(
+          window.setTimeout(
             () => {
 
               invitationGate
@@ -1044,18 +1006,17 @@ document.addEventListener(
                 );
 
             },
-            40
+            120
           );
 
 
 
           /* ===============================================
-             2 · LA TARJETA EMPIEZA A ASOMAR
-
-             Sigue detrás del sobre.
+             2 · APARECE SOBRE + TARJETA
+             sobre_tarjeta_LN.png
              =============================================== */
 
-          scheduleInvitation(
+          window.setTimeout(
             () => {
 
               invitationGate
@@ -1065,19 +1026,38 @@ document.addEventListener(
                 );
 
             },
-            360
+            1550
           );
 
 
 
           /* ===============================================
-             3 · LA TARJETA SALE DEL SOBRE
+             3 · RETIRAMOS EL SOBRE ABIERTO
 
-             En este punto ya está suficientemente fuera
-             para pasar visualmente por delante.
+             Ya queda visualmente
+             sobre_tarjeta_LN.png
              =============================================== */
 
-          scheduleInvitation(
+          window.setTimeout(
+            () => {
+
+              invitationGate
+                .classList
+                .add(
+                  "is-card-settled"
+                );
+
+            },
+            2750
+          );
+
+
+
+          /* ===============================================
+             4 · SOBRE + TARJETA SUBE
+             =============================================== */
+
+          window.setTimeout(
             () => {
 
               invitationGate
@@ -1087,19 +1067,16 @@ document.addEventListener(
                 );
 
             },
-            820
+            3050
           );
 
 
 
           /* ===============================================
-             4 · POSICIÓN FINAL
-
-             El sobre desaparece mientras la tarjeta
-             se acomoda ligeramente hacia el centro.
+             5 · INVITACIÓN COMPLETA
              =============================================== */
 
-          scheduleInvitation(
+          window.setTimeout(
             () => {
 
               invitationGate
@@ -1121,18 +1098,6 @@ document.addEventListener(
                   "inert"
                 );
 
-            },
-            1450
-          );
-
-
-
-          /* ===============================================
-             FOCUS DESPUÉS DE TERMINAR EL MOVIMIENTO
-             =============================================== */
-
-          scheduleInvitation(
-            () => {
 
               enterSite
                 ?.focus({
@@ -1140,7 +1105,7 @@ document.addEventListener(
                 });
 
             },
-            1800
+            4200
           );
 
 
@@ -1165,9 +1130,6 @@ document.addEventListener(
       enterSite.addEventListener(
         "click",
         () => {
-
-
-          clearInvitationTimers();
 
 
           invitationGate
@@ -1200,7 +1162,7 @@ document.addEventListener(
                 });
 
             },
-            600
+            700
           );
 
 
@@ -1274,9 +1236,6 @@ document.addEventListener(
       }
 
 
-      clearInvitationTimers();
-
-
       closeMenu();
 
 
@@ -1304,6 +1263,7 @@ document.addEventListener(
           "is-opening",
           "is-envelope-open",
           "is-card-preview",
+          "is-card-settled",
           "is-card-lifted",
           "is-open"
         );
