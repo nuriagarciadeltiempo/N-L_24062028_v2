@@ -28,8 +28,6 @@
   <title>Núria & Luis · 24.06.2028</title>
 
 
-  <!-- TIPOGRAFIES -->
-
   <link
     rel="preconnect"
     href="https://fonts.googleapis.com"
@@ -59,18 +57,14 @@
   </script>
 
 
-  <!--
-       El ?v= fuerza al navegador/GitHub Pages
-       a cargar los archivos nuevos.
-  -->
-
   <link
     rel="stylesheet"
-    href="styles.css?v=20261214-02"
+    href="styles.css?v=20261214-03"
   >
 
+
   <script
-    src="script.js?v=20261214-02"
+    src="script.js?v=20261214-03"
     defer
   ></script>
 
@@ -81,7 +75,7 @@
 
 
   <!-- =====================================================
-       INVITACIÓ D'ENTRADA
+       INVITACIÓ
        ===================================================== -->
 
   <section
@@ -95,6 +89,7 @@
       class="gate-paper-texture"
       aria-hidden="true"
     ></div>
+
 
 
     <!-- IDIOMA -->
@@ -122,7 +117,9 @@
 
 
 
-    <!-- SOBRE -->
+    <!-- ===================================================
+         SOBRE
+         =================================================== -->
 
     <div
       class="envelope-scene"
@@ -140,7 +137,7 @@
 
 
 
-        <!-- TARGETA QUE SURT -->
+        <!-- TARGETA QUE SURT DEL SOBRE -->
 
         <div class="envelope-letter-preview">
 
@@ -182,49 +179,128 @@
 
 
 
-        <!-- PLECS -->
+        <!-- PART FRONTAL DEL SOBRE -->
 
-        <div
-          class="envelope-front envelope-front--left"
-        ></div>
+        <div class="envelope-front-panel"></div>
 
-        <div
-          class="envelope-front envelope-front--right"
-        ></div>
 
-        <div
-          class="envelope-front envelope-front--bottom"
-        ></div>
 
-        <div class="envelope-flap"></div>
+        <!-- SOLAPA ONDULADA -->
+
+        <svg
+          class="envelope-wave-flap"
+          viewBox="0 0 1000 360"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+
+          <path
+            d="
+              M0 0
+              H1000
+              V210
+
+              C900 150
+              835 265
+              742 205
+
+              C650 145
+              575 270
+              492 200
+
+              C410 132
+              338 260
+              250 200
+
+              C160 140
+              95 245
+              0 205
+
+              Z
+            "
+          ></path>
+
+        </svg>
 
 
       </div>
 
 
 
-      <!-- SEGELL -->
+      <!-- =================================================
+           NOU SEGELL: DOS CORS
+           ================================================= -->
 
       <button
-        class="wax-seal"
+        class="envelope-heart-button"
         id="open-invitation"
         type="button"
         data-i18n-aria-label="aria.open"
         aria-label="Obrir la invitació"
       >
 
-        <span class="wax-seal__monogram">
-          N <em>&</em> L
-        </span>
+
+        <svg
+          class="heart-monogram heart-monogram--envelope"
+          viewBox="0 0 125 75"
+          aria-hidden="true"
+        >
+
+
+          <path
+            class="heart heart--left"
+            d="
+              M56 17
+              C49 4 29 5 23 19
+              C17 35 31 49 53 64
+              C68 52 79 39 77 25
+              C75 12 61 8 56 17
+              Z
+            "
+          ></path>
+
+
+          <path
+            class="heart heart--right"
+            d="
+              M78 18
+              C71 5 52 6 46 20
+              C40 36 55 50 77 64
+              C94 52 104 39 102 25
+              C100 12 84 8 78 18
+              Z
+            "
+          ></path>
+
+
+          <text
+            x="45"
+            y="37"
+          >
+            N
+          </text>
+
+
+          <text
+            x="78"
+            y="38"
+          >
+            L
+          </text>
+
+
+        </svg>
+
 
       </button>
+
 
 
       <p
         class="open-hint"
         data-i18n="gate.open"
       >
-        Toca el segell per obrir la invitació
+        Toca els cors per obrir la invitació
       </p>
 
 
@@ -258,18 +334,58 @@
       <div class="invitation-card__copy">
 
 
-        <div
-          class="paper-monogram invitation-card__mark"
+        <!-- CORAZONES N + L -->
+
+        <svg
+          class="heart-monogram heart-monogram--paper invitation-card__mark"
+          viewBox="0 0 125 75"
           aria-hidden="true"
         >
 
-          <span>N</span>
+          <path
+            class="heart heart--left"
+            d="
+              M56 17
+              C49 4 29 5 23 19
+              C17 35 31 49 53 64
+              C68 52 79 39 77 25
+              C75 12 61 8 56 17
+              Z
+            "
+          ></path>
 
-          <em>&</em>
 
-          <span>L</span>
+          <path
+            class="heart heart--right"
+            d="
+              M78 18
+              C71 5 52 6 46 20
+              C40 36 55 50 77 64
+              C94 52 104 39 102 25
+              C100 12 84 8 78 18
+              Z
+            "
+          ></path>
 
-        </div>
+
+          <text
+            x="45"
+            y="37"
+          >
+            N
+          </text>
+
+
+          <text
+            x="78"
+            y="38"
+          >
+            L
+          </text>
+
+
+        </svg>
+
 
 
         <p
@@ -345,7 +461,7 @@
   >
 
 
-    <!-- MONOGRAMA -->
+    <!-- NOU LOGO -->
 
     <button
       class="brand"
@@ -355,18 +471,58 @@
       aria-label="Tornar a veure la invitació"
     >
 
-      <span
-        class="brand-mark"
+
+      <svg
+        class="heart-monogram heart-monogram--header"
+        viewBox="0 0 125 75"
         aria-hidden="true"
       >
 
-        <span>N</span>
 
-        <em>&</em>
+        <path
+          class="heart heart--left"
+          d="
+            M56 17
+            C49 4 29 5 23 19
+            C17 35 31 49 53 64
+            C68 52 79 39 77 25
+            C75 12 61 8 56 17
+            Z
+          "
+        ></path>
 
-        <span>L</span>
 
-      </span>
+        <path
+          class="heart heart--right"
+          d="
+            M78 18
+            C71 5 52 6 46 20
+            C40 36 55 50 77 64
+            C94 52 104 39 102 25
+            C100 12 84 8 78 18
+            Z
+          "
+        ></path>
+
+
+        <text
+          x="45"
+          y="37"
+        >
+          N
+        </text>
+
+
+        <text
+          x="78"
+          y="38"
+        >
+          L
+        </text>
+
+
+      </svg>
+
 
     </button>
 
@@ -425,8 +581,6 @@
     </nav>
 
 
-
-    <!-- IDIOMA + MENÚ MÒBIL -->
 
     <div class="header-actions">
 
@@ -692,12 +846,8 @@
 
 
 
-        <!-- RECORREGUT -->
-
         <div class="timeline-journey">
 
-
-          <!-- CAMÍ PINTAT -->
 
           <svg
             class="timeline-route"
@@ -718,6 +868,7 @@
               "
             ></path>
 
+
             <path
               class="timeline-route__line"
               d="
@@ -734,156 +885,116 @@
 
 
 
-          <!-- 01 -->
-
           <article class="timeline-stop reveal">
-
 
             <span class="timeline-stop__number">
               01
             </span>
 
-
             <div class="timeline-stop__copy">
-
 
               <h3 data-i18n="plan.arrival.title">
                 Arribada
               </h3>
-
 
               <p data-i18n="plan.arrival.text">
                 Ens retrobarem a Torre d'en Bru
                 i començarem la tarda sense presses.
               </p>
 
-
             </div>
-
 
           </article>
 
 
 
-          <!-- 02 -->
-
           <article class="timeline-stop reveal">
-
 
             <span class="timeline-stop__number">
               02
             </span>
 
-
             <div class="timeline-stop__copy">
-
 
               <h3 data-i18n="plan.ceremony.title">
                 Cerimònia
               </h3>
-
 
               <p data-i18n="plan.ceremony.text">
                 Una cerimònia íntima,
                 senzilla i molt nostra.
               </p>
 
-
             </div>
-
 
           </article>
 
 
 
-          <!-- 03 -->
-
           <article class="timeline-stop reveal">
-
 
             <span class="timeline-stop__number">
               03
             </span>
 
-
             <div class="timeline-stop__copy">
-
 
               <h3 data-i18n="plan.aperitif.title">
                 Aperitiu
               </h3>
-
 
               <p data-i18n="plan.aperitif.text">
                 Capvespre, conversa, copes
                 i alguna cosa bona per compartir.
               </p>
 
-
             </div>
-
 
           </article>
 
 
 
-          <!-- 04 -->
-
           <article class="timeline-stop reveal">
-
 
             <span class="timeline-stop__number">
               04
             </span>
 
-
             <div class="timeline-stop__copy">
-
 
               <h3 data-i18n="plan.dinner.title">
                 Sopar a la fresca
               </h3>
-
 
               <p data-i18n="plan.dinner.text">
                 Una taula d'estiu,
                 llums càlides i ambient de revetlla.
               </p>
 
-
             </div>
-
 
           </article>
 
 
 
-          <!-- 05 -->
-
           <article class="timeline-stop reveal">
-
 
             <span class="timeline-stop__number">
               05
             </span>
 
-
             <div class="timeline-stop__copy">
-
 
               <h3 data-i18n="plan.party.title">
                 Festa
               </h3>
-
 
               <p data-i18n="plan.party.text">
                 Música, brindis i ganes
                 d'allargar la nit tant com puguem.
               </p>
 
-
             </div>
-
 
           </article>
 
@@ -940,8 +1051,7 @@
             class="lead"
             data-i18n="place.lead"
           >
-            Ens casem a Casa Rural Torre d'en Bru,
-            a Vic.
+            Ens casem a Casa Rural Torre d'en Bru, a Vic.
           </p>
 
 
@@ -1100,8 +1210,7 @@
           class="gift-note"
           data-i18n="gift.note"
         >
-          Compartirem les dades per fer una aportació
-          més endavant.
+          Compartirem les dades per fer una aportació més endavant.
         </p>
 
 
@@ -1260,7 +1369,7 @@
 
 
     <!-- ===================================================
-         FINAL · FOTO 03 + COMPTE ENRERE
+         FINAL
          =================================================== -->
 
     <section
@@ -1271,6 +1380,8 @@
 
       <div class="closing-grid">
 
+
+        <!-- FOTO 03 -->
 
         <figure
           class="couple-photo couple-photo--closing reveal"
@@ -1306,18 +1417,52 @@
         <div class="closing-copy reveal">
 
 
-          <div
-            class="paper-monogram rsvp-mark"
+          <svg
+            class="heart-monogram heart-monogram--paper rsvp-mark"
+            viewBox="0 0 125 75"
             aria-hidden="true"
           >
 
-            <span>N</span>
+            <path
+              class="heart heart--left"
+              d="
+                M56 17
+                C49 4 29 5 23 19
+                C17 35 31 49 53 64
+                C68 52 79 39 77 25
+                C75 12 61 8 56 17
+                Z
+              "
+            ></path>
 
-            <em>&</em>
+            <path
+              class="heart heart--right"
+              d="
+                M78 18
+                C71 5 52 6 46 20
+                C40 36 55 50 77 64
+                C94 52 104 39 102 25
+                C100 12 84 8 78 18
+                Z
+              "
+            ></path>
 
-            <span>L</span>
+            <text
+              x="45"
+              y="37"
+            >
+              N
+            </text>
 
-          </div>
+            <text
+              x="78"
+              y="38"
+            >
+              L
+            </text>
+
+          </svg>
+
 
 
           <p
@@ -1338,8 +1483,8 @@
             data-i18n="closing.lead"
           >
             La confirmació d'assistència s'activarà aviat.
-            Quan estigui preparada, podreu respondre
-            des d'aquí mateix.
+            Quan estigui preparada,
+            podreu respondre des d'aquí mateix.
           </p>
 
 
@@ -1450,18 +1595,61 @@
       type="button"
     >
 
-      <span
-        class="footer-seal"
+
+      <svg
+        class="heart-monogram heart-monogram--footer"
+        viewBox="0 0 125 75"
         aria-hidden="true"
       >
-        N&L
-      </span>
+
+        <path
+          class="heart heart--left"
+          d="
+            M56 17
+            C49 4 29 5 23 19
+            C17 35 31 49 53 64
+            C68 52 79 39 77 25
+            C75 12 61 8 56 17
+            Z
+          "
+        ></path>
+
+        <path
+          class="heart heart--right"
+          d="
+            M78 18
+            C71 5 52 6 46 20
+            C40 36 55 50 77 64
+            C94 52 104 39 102 25
+            C100 12 84 8 78 18
+            Z
+          "
+        ></path>
+
+        <text
+          x="45"
+          y="37"
+        >
+          N
+        </text>
+
+        <text
+          x="78"
+          y="38"
+        >
+          L
+        </text>
+
+      </svg>
+
 
       <span data-i18n="footer.invitation">
         Reobrir la invitació
       </span>
 
+
     </button>
+
 
 
     <p data-i18n="footer.date">
