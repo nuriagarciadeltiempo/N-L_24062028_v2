@@ -57,7 +57,7 @@
   </script>
 
 
-  <!-- PRELOAD SOBRE -->
+  <!-- PRELOAD DE LAS 3 FASES DEL SOBRE -->
 
   <link
     rel="preload"
@@ -78,13 +78,15 @@
   >
 
 
+  <!-- CAMBIAMOS VERSIÓN PARA EVITAR CACHÉ -->
+
   <link
     rel="stylesheet"
-    href="styles.css?v=20261214-12"
+    href="styles.css?v=20261214-20"
   >
 
   <script
-    src="script.js?v=20261214-11"
+    src="script.js?v=20261214-20"
     defer
   ></script>
 
@@ -137,7 +139,12 @@
 
 
     <!-- ===================================================
-         SOBRE FOTOREALISTA
+         SOBRE
+
+         IMPORTANTE:
+
+         Las tres imágenes están en el mismo sitio,
+         pero el JS únicamente permite que UNA esté visible.
          =================================================== -->
 
     <div
@@ -149,29 +156,42 @@
       <div class="envelope-photo-stack">
 
 
+        <!-- 1 · SOBRE CERRADO -->
+
         <img
-          class="envelope-frame envelope-frame--closed"
+          id="envelope-frame-closed"
+          class="envelope-frame"
           src="assets/images/sobre_cerrado_LN.png"
           alt=""
           aria-hidden="true"
         >
 
 
+        <!-- 2 · SOBRE ABIERTO -->
+
         <img
-          class="envelope-frame envelope-frame--open"
+          id="envelope-frame-open"
+          class="envelope-frame"
           src="assets/images/sobre_abierto_LN.png"
           alt=""
           aria-hidden="true"
+          hidden
         >
 
 
+        <!-- 3 · SOBRE ABIERTO + INVITACIÓN -->
+
         <img
-          class="envelope-frame envelope-frame--card"
+          id="envelope-frame-card"
+          class="envelope-frame"
           src="assets/images/sobre_tarjeta_LN.png"
           alt=""
           aria-hidden="true"
+          hidden
         >
 
+
+        <!-- CLICK SOBRE LOS CORAZONES -->
 
         <button
           class="envelope-click-target"
@@ -204,13 +224,17 @@
 
 
     <!-- ===================================================
-         INVITACIÓ COMPLETA
+         4 · INVITACIÓN FINAL
+
+         Está FUERA del bloque del sobre.
+         Nunca puede quedar el sobre detrás.
          =================================================== -->
 
     <article
       class="invitation-card"
       id="invitation-card"
       aria-hidden="true"
+      inert
     >
 
 
@@ -223,7 +247,6 @@
         >
 
       </div>
-
 
 
       <div class="invitation-card__copy">
@@ -302,8 +325,6 @@
   >
 
 
-    <!-- LOGO CORAZONES -->
-
     <button
       class="brand"
       id="reopen-invitation"
@@ -380,53 +401,33 @@
 
 
 
-    <!-- NAV -->
-
     <nav
       id="main-nav"
       class="main-nav"
       aria-label="Navegació principal"
     >
 
-      <a
-        href="#nosaltres"
-        data-i18n="nav.us"
-      >
+      <a href="#nosaltres" data-i18n="nav.us">
         Nosaltres
       </a>
 
-      <a
-        href="#plan"
-        data-i18n="nav.plan"
-      >
+      <a href="#plan" data-i18n="nav.plan">
         El pla
       </a>
 
-      <a
-        href="#lloc"
-        data-i18n="nav.place"
-      >
+      <a href="#lloc" data-i18n="nav.place">
         El lloc
       </a>
 
-      <a
-        href="#regal"
-        data-i18n="nav.gift"
-      >
+      <a href="#regal" data-i18n="nav.gift">
         Regal
       </a>
 
-      <a
-        href="#faq"
-        data-i18n="nav.faq"
-      >
+      <a href="#faq" data-i18n="nav.faq">
         Preguntes
       </a>
 
-      <a
-        href="#rsvp"
-        data-i18n="nav.rsvp"
-      >
+      <a href="#rsvp" data-i18n="nav.rsvp">
         Confirmació
       </a>
 
@@ -442,17 +443,11 @@
         aria-label="Idioma"
       >
 
-        <button
-          type="button"
-          data-lang="ca"
-        >
+        <button type="button" data-lang="ca">
           CAT
         </button>
 
-        <button
-          type="button"
-          data-lang="es"
-        >
+        <button type="button" data-lang="es">
           ESP
         </button>
 
@@ -614,9 +609,7 @@
 
 
 
-    <!-- ===================================================
-         FOTO 01
-         =================================================== -->
+    <!-- FOTO 01 -->
 
     <section class="couple-break couple-break--wide">
 
@@ -739,10 +732,7 @@
           <article class="timeline-stop reveal">
 
 
-            <span
-              class="timeline-flower"
-              aria-hidden="true"
-            >
+            <span class="timeline-flower" aria-hidden="true">
 
               <svg viewBox="0 0 70 70">
 
@@ -822,10 +812,7 @@
           <article class="timeline-stop reveal">
 
 
-            <span
-              class="timeline-flower"
-              aria-hidden="true"
-            >
+            <span class="timeline-flower" aria-hidden="true">
 
               <svg viewBox="0 0 70 70">
 
@@ -885,10 +872,7 @@
           <article class="timeline-stop reveal">
 
 
-            <span
-              class="timeline-flower"
-              aria-hidden="true"
-            >
+            <span class="timeline-flower" aria-hidden="true">
 
               <svg viewBox="0 0 70 70">
 
@@ -948,10 +932,7 @@
           <article class="timeline-stop reveal">
 
 
-            <span
-              class="timeline-flower"
-              aria-hidden="true"
-            >
+            <span class="timeline-flower" aria-hidden="true">
 
               <svg viewBox="0 0 70 70">
 
@@ -1011,10 +992,7 @@
           <article class="timeline-stop reveal">
 
 
-            <span
-              class="timeline-flower"
-              aria-hidden="true"
-            >
+            <span class="timeline-flower" aria-hidden="true">
 
               <svg viewBox="0 0 70 70">
 
@@ -1185,9 +1163,7 @@
 
 
 
-    <!-- ===================================================
-         FOTO 02
-         =================================================== -->
+    <!-- FOTO 02 -->
 
     <section class="couple-break couple-break--editorial">
 
