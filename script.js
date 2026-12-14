@@ -904,7 +904,7 @@ document.addEventListener(
 
 
     /* =====================================================
-       INVITACIÓN
+       INVITACION
        ===================================================== */
 
     const invitationGate =
@@ -1047,7 +1047,7 @@ document.addEventListener(
 
 
     /* =====================================================
-       ABRIR INVITACIÓN
+       ABRIR INVITACION
        ===================================================== */
 
     if (
@@ -1165,7 +1165,6 @@ document.addEventListener(
           scheduleInvitation(
             () => {
 
-
               invitationGate
                 .classList
                 .add(
@@ -1229,7 +1228,7 @@ document.addEventListener(
 
 
     /* =====================================================
-       DESBLOQUEAR PÁGINA
+       DESBLOQUEAR PAGINA
        ===================================================== */
 
     function unlockPageScroll() {
@@ -1242,45 +1241,23 @@ document.addEventListener(
         );
 
 
-      body.style.overflow =
-        "";
+      body.style.overflow = "";
+      body.style.overflowX = "";
+      body.style.overflowY = "";
 
-      body.style.overflowX =
-        "";
-
-      body.style.overflowY =
-        "";
-
-      body.style.position =
-        "";
-
-      body.style.width =
-        "";
-
-      body.style.height =
-        "";
-
-      body.style.touchAction =
-        "";
+      body.style.position = "";
+      body.style.width = "";
+      body.style.height = "";
+      body.style.touchAction = "";
 
 
-      html.style.overflow =
-        "";
+      html.style.overflow = "";
+      html.style.overflowX = "";
+      html.style.overflowY = "";
 
-      html.style.overflowX =
-        "";
-
-      html.style.overflowY =
-        "";
-
-      html.style.position =
-        "";
-
-      html.style.height =
-        "";
-
-      html.style.touchAction =
-        "";
+      html.style.position = "";
+      html.style.height = "";
+      html.style.touchAction = "";
 
     }
 
@@ -1348,7 +1325,7 @@ document.addEventListener(
 
 
     /* =====================================================
-       MENÚ
+       MENU
        ===================================================== */
 
     function closeMenu() {
@@ -1391,7 +1368,7 @@ document.addEventListener(
 
 
     /* =====================================================
-       REABRIR INVITACIÓN
+       REABRIR INVITACION
        ===================================================== */
 
     function showInvitationAgain() {
@@ -1558,7 +1535,7 @@ document.addEventListener(
 
 
     /* =====================================================
-       MENÚ MÓVIL
+       MENU MOVIL
        ===================================================== */
 
     if (
@@ -1770,8 +1747,7 @@ document.addEventListener(
 
           {
 
-            threshold:
-              .12,
+            threshold: .12,
 
             rootMargin:
               "0px 0px -6% 0px"
