@@ -981,7 +981,13 @@ document.addEventListener(
     /* =====================================================
        ABRIR SOBRE
 
-       TOTAL: ~2,25 SEGUNDOS
+       TRANSICIÓN:
+       1. El sobre se abre.
+       2. La tarjeta empieza a asomar.
+       3. La tarjeta sale físicamente del sobre.
+       4. La tarjeta queda colocada en el centro.
+
+       TOTAL PRINCIPAL: ~1,45 SEGUNDOS
        ===================================================== */
 
     if (
@@ -1025,7 +1031,7 @@ document.addEventListener(
 
 
           /* ===============================================
-             1 · SOBRE ABIERTO
+             1 · EL SOBRE SE ABRE
              =============================================== */
 
           scheduleInvitation(
@@ -1038,13 +1044,15 @@ document.addEventListener(
                 );
 
             },
-            60
+            40
           );
 
 
 
           /* ===============================================
-             2 · LA MISMA INVITACIÓN EMPIEZA A ASOMAR
+             2 · LA TARJETA EMPIEZA A ASOMAR
+
+             Sigue detrás del sobre.
              =============================================== */
 
           scheduleInvitation(
@@ -1057,13 +1065,16 @@ document.addEventListener(
                 );
 
             },
-            650
+            360
           );
 
 
 
           /* ===============================================
-             3 · LA INVITACIÓN SALE DEL SOBRE
+             3 · LA TARJETA SALE DEL SOBRE
+
+             En este punto ya está suficientemente fuera
+             para pasar visualmente por delante.
              =============================================== */
 
           scheduleInvitation(
@@ -1076,13 +1087,16 @@ document.addEventListener(
                 );
 
             },
-            1250
+            820
           );
 
 
 
           /* ===============================================
-             4 · LA INVITACIÓN QUEDA COMPLETAMENTE ABIERTA
+             4 · POSICIÓN FINAL
+
+             El sobre desaparece mientras la tarjeta
+             se acomoda ligeramente hacia el centro.
              =============================================== */
 
           scheduleInvitation(
@@ -1108,12 +1122,14 @@ document.addEventListener(
                 );
 
             },
-            2250
+            1450
           );
 
 
 
-          /* FOCUS DESPUÉS DE TERMINAR EL MOVIMIENTO */
+          /* ===============================================
+             FOCUS DESPUÉS DE TERMINAR EL MOVIMIENTO
+             =============================================== */
 
           scheduleInvitation(
             () => {
@@ -1124,7 +1140,7 @@ document.addEventListener(
                 });
 
             },
-            2500
+            1800
           );
 
 
