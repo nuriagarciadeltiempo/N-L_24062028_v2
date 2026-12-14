@@ -365,11 +365,6 @@ h3 {
 
 /* =========================================================
    SOBRE
-
-   IMPORTANTÍSIMO:
-   hidden = display:none.
-
-   Así nunca pueden verse dos imágenes simultáneamente.
    ========================================================= */
 
 .envelope-photo-stage {
@@ -385,11 +380,13 @@ h3 {
 
   opacity: 1;
 
-  transform: none;
+  transform:
+    translateY(0)
+    scale(1);
 
   transition:
-    opacity .20s ease,
-    transform .20s ease;
+    opacity .42s ease,
+    transform .60s cubic-bezier(.22,.8,.36,1);
 
   will-change:
     opacity,
@@ -419,15 +416,9 @@ h3 {
 
   pointer-events: none;
 
-  transform: none;
-
   filter: none;
 }
 
-
-/*
-  Esto gana incluso al img { display:block } global.
-*/
 
 .envelope-frame[hidden] {
   display: none !important;
@@ -436,19 +427,55 @@ h3 {
 
 
 /* =========================================================
-   EL SOBRE DESAPARECE
-
-   Primero desaparece TODO el PNG.
-   La invitación final todavía NO está visible.
+   MOVIMIENTO DE LA INVITACIÓN SALIENDO DEL SOBRE
    ========================================================= */
 
-.invitation-gate.is-envelope-gone
+/*
+  Cuando aparece sobre_tarjeta_LN.png hacemos
+  un movimiento muy ligero para evitar el efecto
+  "foto estática que aparece de golpe".
+*/
+
+.invitation-gate.is-card-preview
+.envelope-photo-stage {
+  transform:
+    translateY(-6px)
+    scale(1.01);
+}
+
+
+/*
+  Después la composición completa sube un poco más.
+  Visualmente da la sensación de que la tarjeta
+  está terminando de salir del sobre.
+*/
+
+.invitation-gate.is-card-lifted
+.envelope-photo-stage {
+  transform:
+    translateY(-26px)
+    scale(1.028);
+}
+
+
+
+/* =========================================================
+   HANDOFF
+
+   IMPORTANTE:
+   el sobre se desvanece AL MISMO TIEMPO que aparece
+   la invitación HTML.
+
+   Ya no existe un espacio en blanco entre ambas.
+   ========================================================= */
+
+.invitation-gate.is-card-handoff
 .envelope-photo-stage {
   opacity: 0;
 
   transform:
-    translateY(-1%)
-    scale(1.005);
+    translateY(-46px)
+    scale(1.045);
 
   pointer-events: none;
 }
@@ -456,8 +483,8 @@ h3 {
 
 
 /*
-  Cuando ya mostramos la invitación final,
-  directamente quitamos el escenario del sobre.
+  Al terminar el fundido ya podemos retirar completamente
+  el PNG del sobre.
 */
 
 .invitation-gate.is-open
@@ -550,8 +577,6 @@ h3 {
 
 /* =========================================================
    INVITACIÓN FINAL
-
-   NO aparece hasta que el sobre ha desaparecido.
    ========================================================= */
 
 .invitation-card {
@@ -596,14 +621,13 @@ h3 {
   pointer-events: none;
 
   transform:
-    translate(-50%,-46%)
-    scale(.975);
+    translate(-50%,-44%)
+    scale(.95);
 
   transition:
-    opacity .32s ease,
-    visibility .32s ease,
-    transform .38s
-    cubic-bezier(.2,.8,.2,1);
+    opacity .42s ease,
+    visibility .42s ease,
+    transform .52s cubic-bezier(.2,.8,.2,1);
 }
 
 
@@ -624,6 +648,14 @@ h3 {
 }
 
 
+
+/*
+  La tarjeta empieza a aparecer ANTES
+  de que desaparezca por completo sobre_tarjeta_LN.png.
+*/
+
+.invitation-gate.is-card-handoff
+.invitation-card,
 .invitation-gate.is-open
 .invitation-card {
   opacity: 1;
