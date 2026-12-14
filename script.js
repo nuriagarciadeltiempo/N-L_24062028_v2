@@ -7,6 +7,10 @@ document.addEventListener(
       document.body;
 
 
+    const html =
+      document.documentElement;
+
+
     const header =
       document.querySelector(
         ".site-header"
@@ -1028,6 +1032,8 @@ document.addEventListener(
 
 
 
+    /* ESTADO INICIAL */
+
     showEnvelopeFrame(
       "closed"
     );
@@ -1102,7 +1108,9 @@ document.addEventListener(
 
 
 
-          /* SOBRE ABIERTO */
+          /* ===============================================
+             2 · SOBRE ABIERTO
+             =============================================== */
 
           scheduleInvitation(
             () => {
@@ -1117,7 +1125,9 @@ document.addEventListener(
 
 
 
-          /* SOBRE + INVITACIÓN */
+          /* ===============================================
+             3 · SOBRE + INVITACIÓN
+             =============================================== */
 
           scheduleInvitation(
             () => {
@@ -1139,7 +1149,9 @@ document.addEventListener(
 
 
 
-          /* LA TARJETA SUBE */
+          /* ===============================================
+             4 · LA TARJETA SUBE
+             =============================================== */
 
           scheduleInvitation(
             () => {
@@ -1156,7 +1168,9 @@ document.addEventListener(
 
 
 
-          /* HANDOFF */
+          /* ===============================================
+             5 · HANDOFF
+             =============================================== */
 
           scheduleInvitation(
             () => {
@@ -1188,7 +1202,9 @@ document.addEventListener(
 
 
 
-          /* INVITACIÓN FINAL */
+          /* ===============================================
+             6 · INVITACIÓN FINAL
+             =============================================== */
 
           scheduleInvitation(
             () => {
@@ -1205,7 +1221,7 @@ document.addEventListener(
 
 
 
-          /* FOCUS */
+          /* FOCUS AL TERMINAR */
 
           scheduleInvitation(
             () => {
@@ -1223,6 +1239,52 @@ document.addEventListener(
         }
       );
 
+
+    }
+
+
+
+    /* =====================================================
+       DESBLOQUEAR SCROLL
+
+       Safari/iPhone puede conservar el bloqueo aunque
+       eliminemos la clase del body. Por eso limpiamos
+       explícitamente html + body.
+       ===================================================== */
+
+    function unlockPageScroll() {
+
+
+      body
+        .classList
+        .remove(
+          "invitation-locked"
+        );
+
+
+      body.style.overflow = "";
+      body.style.overflowX = "";
+      body.style.overflowY = "";
+
+      body.style.position = "";
+      body.style.top = "";
+      body.style.left = "";
+      body.style.right = "";
+
+      body.style.width = "";
+      body.style.height = "";
+
+      body.style.touchAction = "";
+
+
+      html.style.overflow = "";
+      html.style.overflowX = "";
+      html.style.overflowY = "";
+
+      html.style.position = "";
+      html.style.height = "";
+
+      html.style.touchAction = "";
 
     }
 
@@ -1253,27 +1315,50 @@ document.addEventListener(
             );
 
 
-          body
-            .classList
-            .remove(
-              "invitation-locked"
-            );
+
+          /*
+            IMPORTANTE:
+            desbloqueamos el scroll inmediatamente.
+          */
+
+          unlockPageScroll();
+
 
 
           window.setTimeout(
             () => {
 
+
               invitationGate.hidden =
                 true;
 
 
-              document
-                .querySelector(
-                  "#inici"
-                )
-                ?.scrollIntoView({
-                  block: "start"
-                });
+              /*
+                Dejamos la página en el inicio,
+                pero SIN scrollIntoView para evitar
+                que Safari vuelva a enganchar el viewport.
+              */
+
+              window.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: "auto"
+              });
+
+
+              /*
+                Una segunda limpieza en el siguiente frame
+                ayuda especialmente en Safari móvil.
+              */
+
+              window.requestAnimationFrame(
+                () => {
+
+                  unlockPageScroll();
+
+                }
+              );
+
 
             },
             600
@@ -1326,6 +1411,9 @@ document.addEventListener(
         body.style.overflow =
           "";
 
+        html.style.overflow =
+          "";
+
       }
 
     }
@@ -1358,6 +1446,7 @@ document.addEventListener(
 
       window.scrollTo({
         top: 0,
+        left: 0,
         behavior: "auto"
       });
 
@@ -1408,6 +1497,12 @@ document.addEventListener(
         false;
 
 
+
+      /*
+        Volvemos a bloquear la página mientras
+        mostramos la invitación.
+      */
+
       body
         .classList
         .add(
@@ -1416,6 +1511,10 @@ document.addEventListener(
 
 
       body.style.overflow =
+        "";
+
+
+      html.style.overflow =
         "";
 
 
@@ -1532,10 +1631,22 @@ document.addEventListener(
             );
 
 
-          body.style.overflow =
-            open
-              ? "hidden"
-              : "";
+          /*
+            Bloqueamos el fondo solamente mientras
+            el menú está abierto.
+          */
+
+          if (open) {
+
+            body.style.overflow =
+              "hidden";
+
+          } else {
+
+            unlockPageScroll();
+
+          }
+
 
         }
       );
@@ -1545,12 +1656,31 @@ document.addEventListener(
 
 
 
+    /* =====================================================
+       LINKS DEL MENÚ
+       ===================================================== */
+
     navLinks.forEach(
       link => {
 
         link.addEventListener(
           "click",
-          closeMenu
+          () => {
+
+
+            closeMenu();
+
+
+            /*
+              Nos aseguramos de que Safari pueda
+              seguir haciendo scroll después de
+              navegar a una sección.
+            */
+
+            unlockPageScroll();
+
+
+          }
         );
 
       }
@@ -1559,7 +1689,7 @@ document.addEventListener(
 
 
     /* =====================================================
-       CERRAR MENÚ AL CAMBIAR A ESCRITORIO
+       CERRAR MENÚ AL PASAR A ESCRITORIO
        ===================================================== */
 
     window.addEventListener(
@@ -1571,6 +1701,19 @@ document.addEventListener(
         ) {
 
           closeMenu();
+
+
+          if (
+            !body
+              .classList
+              .contains(
+                "invitation-locked"
+              )
+          ) {
+
+            unlockPageScroll();
+
+          }
 
         }
 
