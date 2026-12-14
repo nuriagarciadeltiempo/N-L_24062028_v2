@@ -364,6 +364,10 @@ h3 {
 
 /* =========================================================
    SOBRE FOTOREALISTA
+
+   IMPORTANTE:
+   Los cambios entre los PNG son rápidos para evitar
+   que se vean dos sobres superpuestos.
    ========================================================= */
 
 .envelope-photo-stage {
@@ -372,11 +376,9 @@ h3 {
   width: min(940px,94vw);
 
   display: flex;
-
   flex-direction: column;
 
   align-items: center;
-
   justify-content: center;
 
   will-change:
@@ -384,8 +386,8 @@ h3 {
     transform;
 
   transition:
-    opacity .9s ease,
-    transform 1.05s
+    opacity .38s ease,
+    transform .55s
     cubic-bezier(.22,.75,.22,1);
 }
 
@@ -412,95 +414,91 @@ h3 {
 
   pointer-events: none;
 
-  will-change:
-    opacity,
-    transform,
-    filter;
+  /*
+    MUY IMPORTANTE:
+    aquí NO hacemos movimientos ni blur al cambiar
+    de una imagen a otra.
+  */
+  transition:
+    opacity .14s ease;
+
+  will-change: opacity;
 }
 
+
+
+/* =========================================================
+   1 · SOBRE CERRADO
+   ========================================================= */
 
 .envelope-frame--closed {
   z-index: 5;
 
   opacity: 1;
 
-  transform:
-    translateY(0)
-    scale(1);
+  transform: none;
 
-  filter: blur(0);
-
-  transition:
-    opacity .85s ease,
-    transform 1s
-    cubic-bezier(.22,.75,.22,1),
-    filter .7s ease;
+  filter: none;
 }
 
 
 .envelope-frame--open {
-  z-index: 4;
+  z-index: 5;
 
   opacity: 0;
 
-  transform:
-    translateY(.5%)
-    scale(.992);
+  transform: none;
 
-  filter: blur(1px);
-
-  transition:
-    opacity .9s ease,
-    transform 1.1s
-    cubic-bezier(.22,.75,.22,1),
-    filter .7s ease;
+  filter: none;
 }
 
 
 .envelope-frame--card {
-  z-index: 6;
+  z-index: 5;
 
   opacity: 0;
 
-  transform:
-    translateY(5%)
-    scale(.985);
+  transform: none;
 
-  filter: blur(1.5px);
-
-  transition:
-    opacity 1.05s ease,
-    transform 1.35s
-    cubic-bezier(.16,.78,.2,1),
-    filter .8s ease;
+  filter: none;
 }
 
 
 
-/* SOBRE ABIERTO */
+/* =========================================================
+   2 · SOBRE ABIERTO
+
+   Cambiamos del cerrado al abierto rápidamente.
+   No dejamos ambos visibles durante un segundo.
+   ========================================================= */
 
 .invitation-gate.is-envelope-open
 .envelope-frame--closed {
   opacity: 0;
-
-  transform:
-    scale(.992);
 }
 
 
 .invitation-gate.is-envelope-open
 .envelope-frame--open {
   opacity: 1;
+}
 
-  transform:
-    scale(1);
 
-  filter: blur(0);
+.invitation-gate.is-envelope-open
+.envelope-frame--card {
+  opacity: 0;
 }
 
 
 
-/* TARJETA APARECIENDO */
+/* =========================================================
+   3 · SOBRE + TARJETA
+
+   Cuando aparece sobre_tarjeta_LN.png,
+   el sobre abierto desaparece AL MISMO TIEMPO.
+
+   Así nunca vemos dos sobres.
+   ========================================================= */
 
 .invitation-gate.is-card-preview
 .envelope-frame--closed {
@@ -510,36 +508,34 @@ h3 {
 
 .invitation-gate.is-card-preview
 .envelope-frame--open {
-  opacity: 1;
-
-  transform:
-    scale(1);
-
-  filter: blur(0);
+  opacity: 0;
 }
 
 
 .invitation-gate.is-card-preview
 .envelope-frame--card {
   opacity: 1;
-
-  transform:
-    translateY(2%)
-    scale(.998);
-
-  filter: blur(0);
 }
 
 
 
-/* NUEVA CAPA YA TAPANDO EL SOBRE ABIERTO */
+/* =========================================================
+   4 · TARJETA ASENTADA
+
+   El paso is-card-settled se mantiene porque forma
+   parte de los tiempos antiguos del JS, pero visualmente
+   seguimos mostrando únicamente sobre_tarjeta_LN.png.
+   ========================================================= */
+
+.invitation-gate.is-card-settled
+.envelope-frame--closed {
+  opacity: 0;
+}
+
 
 .invitation-gate.is-card-settled
 .envelope-frame--open {
   opacity: 0;
-
-  transform:
-    scale(.997);
 }
 
 
@@ -550,7 +546,20 @@ h3 {
 
 
 
-/* TARJETA SUBIENDO */
+/* =========================================================
+   5 · TARJETA SUBIENDO
+
+   Aquí sí podemos mover la imagen, porque ya solo existe
+   UNA imagen visible.
+   ========================================================= */
+
+.invitation-gate.is-card-lifted
+.envelope-frame--closed,
+.invitation-gate.is-card-lifted
+.envelope-frame--open {
+  opacity: 0;
+}
+
 
 .invitation-gate.is-card-lifted
 .envelope-frame--card {
@@ -559,42 +568,57 @@ h3 {
   transform:
     translateY(-5%)
     scale(1.018);
+
+  transition:
+    opacity .14s ease,
+    transform .85s
+    cubic-bezier(.16,.78,.2,1);
 }
 
 
 
-/* PASO A INVITACIÓN COMPLETA */
+/* =========================================================
+   6 · PASO A LA INVITACIÓN COMPLETA
+   ========================================================= */
 
 .invitation-gate.is-open
 .envelope-photo-stage {
   opacity: 0;
 
   transform:
-    translateY(4vh)
-    scale(.965);
+    translateY(3vh)
+    scale(.975);
 
   pointer-events: none;
+
+  transition:
+    opacity .35s ease,
+    transform .5s
+    cubic-bezier(.22,.75,.22,1);
 }
 
 
 .invitation-gate.is-open
 .invitation-card {
-  transition-delay: .18s;
+  transition-delay: .12s;
 }
 
 
 
-/* RESET */
+/* =========================================================
+   RESET
+   ========================================================= */
 
 .invitation-gate.is-resetting
 .envelope-frame,
+
 .invitation-gate.is-resetting
 .envelope-photo-stage,
+
 .invitation-gate.is-resetting
 .invitation-card {
   transition: none !important;
 }
-
 
 
 /* =========================================================
