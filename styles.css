@@ -60,15 +60,24 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-height);
+
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 
 body {
   margin: 0;
+
   overflow-x: hidden;
+  overflow-y: auto;
+
   background: var(--ivory);
+
   color: var(--text);
+
   font-family: var(--font-body);
+
   line-height: 1.65;
 }
 
@@ -128,23 +137,32 @@ h3 {
 
 h2 {
   margin-bottom: 1.3rem;
-  font-size: clamp(2.8rem,6vw,5.3rem);
+
+  font-size:
+    clamp(2.8rem,6vw,5.3rem);
+
   letter-spacing: -.045em;
 }
 
 
 h3 {
   margin-bottom: .7rem;
-  font-size: clamp(1.55rem,3vw,2rem);
+
+  font-size:
+    clamp(1.55rem,3vw,2rem);
 }
 
 
 .eyebrow {
   margin: 0 0 1rem;
-  color: var(--pink-dark);
+
+  color:
+    var(--pink-dark);
+
   font-size: .78rem;
   font-weight: 600;
   letter-spacing: .23em;
+
   text-transform: uppercase;
 }
 
@@ -155,23 +173,29 @@ h3 {
 
 
 .lead {
-  color: var(--muted);
-  font-size: clamp(1.08rem,2vw,1.25rem);
+  color:
+    var(--muted);
+
+  font-size:
+    clamp(1.08rem,2vw,1.25rem);
 }
 
 
 .light-title {
-  color: var(--ivory);
+  color:
+    var(--ivory);
 }
 
 
 .light-copy {
-  color: rgba(250,247,242,.78);
+  color:
+    rgba(250,247,242,.78);
 }
 
 
 .muted-copy {
-  color: var(--muted);
+  color:
+    var(--muted);
 }
 
 
@@ -182,18 +206,24 @@ h3 {
 
 .button {
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
   min-height: 52px;
 
-  padding: .85rem 1.6rem;
+  padding:
+    .85rem 1.6rem;
 
-  border: 1px solid var(--navy);
+  border:
+    1px solid
+    var(--navy);
+
   border-radius: 999px;
 
   font-size: .72rem;
   font-weight: 600;
+
   letter-spacing: .13em;
 
   text-decoration: none;
@@ -207,36 +237,46 @@ h3 {
 
 
 .button:hover {
-  transform: translateY(-2px);
+  transform:
+    translateY(-2px);
 }
 
 
 .button--primary {
-  background: var(--navy);
-  color: var(--ivory);
+  background:
+    var(--navy);
+
+  color:
+    var(--ivory);
 }
 
 
 .button--primary:hover {
-  background: var(--navy-dark);
+  background:
+    var(--navy-dark);
 }
 
 
 .button--large {
   min-height: 58px;
-  padding-inline: 2rem;
+
+  padding-inline:
+    2rem;
 }
 
 
 .button:disabled {
   cursor: default;
+
   opacity: .58;
+
   transform: none;
 }
 
 
 .text-link {
-  text-underline-offset: 4px;
+  text-underline-offset:
+    4px;
 }
 
 
@@ -247,14 +287,19 @@ h3 {
 
 .language-switch {
   display: inline-flex;
+
   align-items: center;
 
   padding: 3px;
 
-  border: 1px solid rgba(31,42,68,.14);
+  border:
+    1px solid
+    rgba(31,42,68,.14);
+
   border-radius: 999px;
 
-  background: rgba(255,253,248,.82);
+  background:
+    rgba(255,253,248,.82);
 }
 
 
@@ -264,14 +309,17 @@ h3 {
 
   min-width: 44px;
 
-  padding: .4rem .62rem;
+  padding:
+    .4rem .62rem;
 
   border: 0;
   border-radius: 999px;
 
-  background: transparent;
+  background:
+    transparent;
 
-  color: rgba(31,42,68,.43);
+  color:
+    rgba(31,42,68,.43);
 
   cursor: pointer;
 
@@ -286,8 +334,11 @@ h3 {
 
 
 .language-switch button.is-active {
-  background: var(--navy);
-  color: var(--ivory);
+  background:
+    var(--navy);
+
+  color:
+    var(--ivory);
 }
 
 
@@ -319,9 +370,11 @@ h3 {
 
   overflow: hidden;
 
-  padding: 1.5rem;
+  padding:
+    1.5rem;
 
-  background: var(--ivory);
+  background:
+    var(--ivory);
 
   isolation: isolate;
 
@@ -331,9 +384,26 @@ h3 {
 }
 
 
+/*
+  MUY IMPORTANTE
+
+  Cuando JS pone hidden en la invitación,
+  desaparece físicamente y NO puede bloquear
+  clics, gestos o scroll en iPhone.
+*/
+
+.invitation-gate[hidden] {
+  display: none !important;
+
+  pointer-events: none !important;
+}
+
+
 .invitation-gate.is-leaving {
   opacity: 0;
+
   visibility: hidden;
+
   pointer-events: none;
 }
 
@@ -346,6 +416,7 @@ h3 {
   inset: 0;
 
   background:
+
     repeating-linear-gradient(
       0deg,
       rgba(31,42,68,.01) 0 1px,
@@ -370,9 +441,11 @@ h3 {
 .envelope-photo-stage {
   position: relative;
 
-  width: min(940px,94vw);
+  width:
+    min(940px,94vw);
 
   display: flex;
+
   flex-direction: column;
 
   align-items: center;
@@ -399,7 +472,8 @@ h3 {
 
   width: 100%;
 
-  aspect-ratio: 2 / 1;
+  aspect-ratio:
+    2 / 1;
 }
 
 
@@ -494,9 +568,11 @@ h3 {
   padding: 0;
 
   border: 0;
+
   border-radius: 50%;
 
-  background: transparent;
+  background:
+    transparent;
 
   cursor: pointer;
 }
@@ -537,6 +613,7 @@ h3 {
   height: 1px;
 
   padding: 0;
+
   margin: -1px;
 
   overflow: hidden;
@@ -626,6 +703,7 @@ h3 {
 
 .invitation-gate.is-card-handoff
 .invitation-card,
+
 .invitation-gate.is-open
 .invitation-card {
   opacity: 1;
@@ -647,7 +725,8 @@ h3 {
 
   place-items: center;
 
-  padding: 1.5rem;
+  padding:
+    1.5rem;
 
   background:
     #F8F5EE;
@@ -680,7 +759,8 @@ h3 {
 
 
 .invitation-kicker {
-  margin-bottom: .65rem;
+  margin-bottom:
+    .65rem;
 
   color:
     var(--olive-dark);
@@ -696,29 +776,34 @@ h3 {
 
 
 .invitation-card h1 {
-  margin-bottom: .6rem;
+  margin-bottom:
+    .6rem;
 
   font-size:
     clamp(2.8rem,5vw,4.7rem);
 
-  letter-spacing: -.04em;
+  letter-spacing:
+    -.04em;
 }
 
 
 .invitation-card h1 em {
-  color: var(--gold);
+  color:
+    var(--gold);
 
   font-weight: 500;
 }
 
 
 .invitation-date {
-  margin-bottom: .9rem;
+  margin-bottom:
+    .9rem;
 
   font-family:
     var(--font-display);
 
-  font-size: 1.15rem;
+  font-size:
+    1.15rem;
 }
 
 
@@ -736,22 +821,26 @@ h3 {
 
 
 .invitation-place {
-  margin-bottom: .25rem;
+  margin-bottom:
+    .25rem;
 
   font-family:
     var(--font-display);
 
-  font-size: 1.2rem;
+  font-size:
+    1.2rem;
 }
 
 
 .invitation-address {
-  margin-bottom: 1.6rem;
+  margin-bottom:
+    1.6rem;
 
   color:
     var(--muted);
 
-  font-size: .86rem;
+  font-size:
+    .86rem;
 }
 
 
@@ -765,7 +854,8 @@ h3 {
 
 .invitation-gate.is-resetting
 .invitation-card {
-  transition: none !important;
+  transition:
+    none !important;
 }
 
 
@@ -840,13 +930,15 @@ h3 {
   height: 70px;
 
   display: grid;
+
   place-items: center;
 
   padding: 0;
 
   border: 0;
 
-  background: transparent;
+  background:
+    transparent;
 
   cursor: pointer;
 }
@@ -854,6 +946,7 @@ h3 {
 
 .brand-logo-svg {
   width: 88px;
+
   height: auto;
 
   overflow: visible;
@@ -874,10 +967,13 @@ h3 {
 .brand-heart {
   fill: none;
 
-  stroke: #C9A24D;
+  stroke:
+    #C9A24D;
 
   stroke-width: 2.2;
+
   stroke-linecap: round;
+
   stroke-linejoin: round;
 }
 
@@ -890,6 +986,7 @@ h3 {
     var(--font-script);
 
   font-style: italic;
+
   font-weight: 500;
 
   text-anchor: middle;
@@ -916,7 +1013,9 @@ h3 {
     var(--font-body);
 
   font-size: 8px;
+
   font-weight: 600;
+
   letter-spacing: 2px;
 
   text-anchor: middle;
@@ -954,10 +1053,13 @@ h3 {
     var(--navy);
 
   font-size: .68rem;
+
   font-weight: 600;
+
   letter-spacing: .13em;
 
   text-decoration: none;
+
   text-transform: uppercase;
 }
 
@@ -968,7 +1070,9 @@ h3 {
   position: absolute;
 
   right: 50%;
+
   bottom: -.45rem;
+
   left: 50%;
 
   height: 1px;
@@ -1025,11 +1129,13 @@ h3 {
 
   border: 0;
 
-  background: transparent;
+  background:
+    transparent;
 
   cursor: pointer;
 
-  touch-action: manipulation;
+  touch-action:
+    manipulation;
 }
 
 
@@ -1039,7 +1145,8 @@ h3 {
   width: 24px;
   height: 1.5px;
 
-  margin: 6px auto;
+  margin:
+    6px auto;
 
   background:
     var(--navy);
@@ -1075,7 +1182,8 @@ h3 {
    ========================================================= */
 
 main {
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: visible;
 }
 
 
@@ -1093,26 +1201,31 @@ main {
       var(--max-width)
     );
 
-  margin-inline: auto;
+  margin-inline:
+    auto;
 }
 
 
 .narrow {
   max-width: 760px;
 
-  margin-inline: auto;
+  margin-inline:
+    auto;
 
-  text-align: center;
+  text-align:
+    center;
 }
 
 
 .section-heading {
-  margin-bottom: 3.5rem;
+  margin-bottom:
+    3.5rem;
 }
 
 
 .section-heading p:last-child {
-  max-width: 680px;
+  max-width:
+    680px;
 
   color:
     var(--muted);
@@ -1142,7 +1255,8 @@ main {
   gap:
     clamp(2.5rem,7vw,7rem);
 
-  align-items: center;
+  align-items:
+    center;
 }
 
 
@@ -1176,7 +1290,8 @@ main {
    ========================================================= */
 
 .hero {
-  min-height: 100svh;
+  min-height:
+    100svh;
 
   display: grid;
 
@@ -1193,7 +1308,8 @@ main {
   width:
     min(1250px,100%);
 
-  margin-inline: auto;
+  margin-inline:
+    auto;
 
   display: grid;
 
@@ -1203,28 +1319,35 @@ main {
   gap:
     clamp(2rem,6vw,6rem);
 
-  align-items: center;
+  align-items:
+    center;
 }
 
 
 .hero-title {
-  margin-bottom: .45rem;
+  margin-bottom:
+    .45rem;
 
   font-size:
     clamp(4rem,9vw,7.5rem);
 
-  letter-spacing: -.055em;
+  letter-spacing:
+    -.055em;
 }
 
 
 .hero-title em {
-  color: var(--gold);
-  font-weight: 500;
+  color:
+    var(--gold);
+
+  font-weight:
+    500;
 }
 
 
 .hero-subtitle {
-  margin-bottom: .5rem;
+  margin-bottom:
+    .5rem;
 
   font-family:
     var(--font-display);
@@ -1232,7 +1355,8 @@ main {
   font-size:
     clamp(1.25rem,2.4vw,1.8rem);
 
-  font-style: italic;
+  font-style:
+    italic;
 }
 
 
@@ -1240,13 +1364,17 @@ main {
   margin-bottom: 0;
 
   font-size: .95rem;
+
   font-weight: 600;
-  letter-spacing: .22em;
+
+  letter-spacing:
+    .22em;
 }
 
 
 .hero-art__frame {
-  padding: 1.1rem;
+  padding:
+    1.1rem;
 
   border:
     1px solid
@@ -1264,9 +1392,11 @@ main {
 .hero-art__frame img {
   width: 100%;
 
-  max-height: 610px;
+  max-height:
+    610px;
 
-  object-fit: contain;
+  object-fit:
+    contain;
 }
 
 
@@ -1305,9 +1435,11 @@ main {
 
 .couple-photo img {
   width: 100%;
+
   height: 100%;
 
-  object-fit: cover;
+  object-fit:
+    cover;
 }
 
 
@@ -1318,7 +1450,8 @@ main {
   height:
     clamp(380px,55vw,650px);
 
-  margin-inline: auto;
+  margin-inline:
+    auto;
 }
 
 
@@ -1336,7 +1469,8 @@ main {
   width:
     min(1180px,100%);
 
-  margin-inline: auto;
+  margin-inline:
+    auto;
 }
 
 
@@ -1347,8 +1481,11 @@ main {
   height:
     clamp(520px,68vw,820px);
 
-  margin-left: auto;
-  margin-right: 6%;
+  margin-left:
+    auto;
+
+  margin-right:
+    6%;
 }
 
 
@@ -1387,12 +1524,14 @@ main {
 
 
 .section-heading--plan {
-  max-width: 680px;
+  max-width:
+    680px;
 
   margin:
     0 auto 4.5rem;
 
-  text-align: center;
+  text-align:
+    center;
 }
 
 
@@ -1402,7 +1541,8 @@ main {
   width:
     min(980px,100%);
 
-  margin-inline: auto;
+  margin-inline:
+    auto;
 }
 
 
@@ -1412,6 +1552,7 @@ main {
   z-index: 0;
 
   top: 24px;
+
   left: 50%;
 
   width: 180px;
@@ -1433,8 +1574,12 @@ main {
     rgba(122,136,100,.12);
 
   stroke-width: 24;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+
+  stroke-linecap:
+    round;
+
+  stroke-linejoin:
+    round;
 }
 
 
@@ -1444,10 +1589,14 @@ main {
   stroke:
     rgba(122,136,100,.68);
 
-  stroke-width: 7;
+  stroke-width:
+    7;
 
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke-linecap:
+    round;
+
+  stroke-linejoin:
+    round;
 }
 
 
@@ -1463,7 +1612,8 @@ main {
   grid-template-columns:
     1fr 110px 1fr;
 
-  align-items: center;
+  align-items:
+    center;
 }
 
 
@@ -1480,7 +1630,8 @@ main {
   grid-column: 2;
   grid-row: 1;
 
-  justify-self: center;
+  justify-self:
+    center;
 
   width: 52px;
   height: 52px;
@@ -1494,7 +1645,8 @@ main {
   width: 100%;
   height: 100%;
 
-  overflow: visible;
+  overflow:
+    visible;
 
   filter:
     drop-shadow(
@@ -1505,29 +1657,36 @@ main {
 
 
 .timeline-daisy ellipse {
-  fill: #FFFDF8;
+  fill:
+    #FFFDF8;
 
   stroke:
     rgba(122,136,100,.42);
 
-  stroke-width: 1.1;
+  stroke-width:
+    1.1;
 }
 
 
 .timeline-daisy__centre {
-  fill: #D5AE56;
+  fill:
+    #D5AE56;
 
   stroke:
     rgba(166,126,40,.35);
 
-  stroke-width: 1;
+  stroke-width:
+    1;
 }
 
 
 .timeline-flower::before,
 .timeline-flower::after {
-  display: none !important;
-  content: none !important;
+  display:
+    none !important;
+
+  content:
+    none !important;
 }
 
 
@@ -1571,13 +1730,17 @@ main {
   grid-column: 1;
   grid-row: 1;
 
-  max-width: 330px;
+  max-width:
+    330px;
 
-  justify-self: end;
+  justify-self:
+    end;
 
-  padding-right: 1.4rem;
+  padding-right:
+    1.4rem;
 
-  text-align: right;
+  text-align:
+    right;
 }
 
 
@@ -1585,17 +1748,23 @@ main {
 .timeline-stop__copy {
   grid-column: 3;
 
-  justify-self: start;
+  justify-self:
+    start;
 
-  padding-right: 0;
-  padding-left: 1.4rem;
+  padding-right:
+    0;
 
-  text-align: left;
+  padding-left:
+    1.4rem;
+
+  text-align:
+    left;
 }
 
 
 .timeline-stop__copy h3 {
-  margin-bottom: .42rem;
+  margin-bottom:
+    .42rem;
 
   color:
     var(--pink-dark);
@@ -1606,8 +1775,11 @@ main {
   font-size:
     clamp(2.1rem,4vw,3.15rem);
 
-  font-style: italic;
-  font-weight: 500;
+  font-style:
+    italic;
+
+  font-weight:
+    500;
 }
 
 
@@ -1620,17 +1792,23 @@ main {
 
 
 .timeline-note--journey {
-  margin-top: 3rem;
+  margin-top:
+    3rem;
 
-  text-align: center;
+  text-align:
+    center;
 
   color:
     var(--olive-dark);
 
-  font-size: .75rem;
-  letter-spacing: .12em;
+  font-size:
+    .75rem;
 
-  text-transform: uppercase;
+  letter-spacing:
+    .12em;
+
+  text-transform:
+    uppercase;
 }
 
 
@@ -1647,9 +1825,12 @@ main {
 
 .section-photo {
   width: 100%;
-  height: 520px;
 
-  object-fit: cover;
+  height:
+    520px;
+
+  object-fit:
+    cover;
 
   box-shadow:
     0 22px 55px
@@ -1660,13 +1841,17 @@ main {
 .button-row {
   display: flex;
 
-  flex-wrap: wrap;
+  flex-wrap:
+    wrap;
 
-  align-items: center;
+  align-items:
+    center;
 
-  gap: 1.2rem;
+  gap:
+    1.2rem;
 
-  margin-top: 2rem;
+  margin-top:
+    2rem;
 }
 
 
@@ -1691,16 +1876,23 @@ main {
 
 
 .gift-note {
-  margin-top: 2rem;
+  margin-top:
+    2rem;
 
   color:
     var(--gold);
 
-  font-size: .78rem;
-  font-weight: 600;
-  letter-spacing: .13em;
+  font-size:
+    .78rem;
 
-  text-transform: uppercase;
+  font-weight:
+    600;
+
+  letter-spacing:
+    .13em;
+
+  text-transform:
+    uppercase;
 }
 
 
@@ -1729,20 +1921,24 @@ main {
   padding:
     1.5rem 3rem 1.5rem 0;
 
-  list-style: none;
+  list-style:
+    none;
 
-  cursor: pointer;
+  cursor:
+    pointer;
 
   font-family:
     var(--font-display);
 
-  font-size: 1.4rem;
+  font-size:
+    1.4rem;
 }
 
 
 .faq-item
 summary::-webkit-details-marker {
-  display: none;
+  display:
+    none;
 }
 
 
@@ -1752,6 +1948,7 @@ summary::-webkit-details-marker {
   position: absolute;
 
   right: .2rem;
+
   top: 50%;
 
   transform:
@@ -1760,7 +1957,8 @@ summary::-webkit-details-marker {
   color:
     var(--pink-dark);
 
-  font-size: 1.5rem;
+  font-size:
+    1.5rem;
 }
 
 
@@ -1771,9 +1969,11 @@ summary::after {
 
 
 .faq-item p {
-  max-width: 760px;
+  max-width:
+    760px;
 
-  margin-bottom: 0;
+  margin-bottom:
+    0;
 
   padding:
     0 0 1.5rem;
@@ -1800,11 +2000,14 @@ summary::after {
   width:
     min(1400px,100%);
 
-  min-height: 760px;
+  min-height:
+    760px;
 
-  margin-inline: auto;
+  margin-inline:
+    auto;
 
-  display: grid;
+  display:
+    grid;
 
   grid-template-columns:
     1.05fr .95fr;
@@ -1812,26 +2015,36 @@ summary::after {
 
 
 .couple-photo--closing {
-  width: 100%;
+  width:
+    100%;
 
-  min-height: 760px;
+  min-height:
+    760px;
 
-  box-shadow: none;
+  box-shadow:
+    none;
 }
 
 
 .closing-copy {
-  display: flex;
-  flex-direction: column;
+  display:
+    flex;
 
-  align-items: center;
-  justify-content: center;
+  flex-direction:
+    column;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
 
   padding:
     clamp(4rem,7vw,7rem)
     clamp(2rem,6vw,6rem);
 
-  text-align: center;
+  text-align:
+    center;
 }
 
 
@@ -1845,7 +2058,8 @@ summary::after {
   font-family:
     var(--font-display);
 
-  font-style: italic;
+  font-style:
+    italic;
 }
 
 
@@ -1855,14 +2069,17 @@ summary::after {
    ========================================================= */
 
 .countdown {
-  display: grid;
+  display:
+    grid;
 
   grid-template-columns:
     repeat(4,1fr);
 
-  width: 100%;
+  width:
+    100%;
 
-  max-width: 520px;
+  max-width:
+    520px;
 
   margin:
     0 auto 2.2rem;
@@ -1885,17 +2102,20 @@ summary::after {
     1px solid
     var(--line);
 
-  text-align: center;
+  text-align:
+    center;
 }
 
 
 .countdown div:last-child {
-  border-right: 0;
+  border-right:
+    0;
 }
 
 
 .countdown strong {
-  display: block;
+  display:
+    block;
 
   font-family:
     var(--font-display);
@@ -1903,22 +2123,29 @@ summary::after {
   font-size:
     clamp(1.9rem,4vw,2.7rem);
 
-  font-weight: 500;
+  font-weight:
+    500;
 }
 
 
 .countdown span {
-  display: block;
+  display:
+    block;
 
-  margin-top: .3rem;
+  margin-top:
+    .3rem;
 
   color:
     var(--muted);
 
-  font-size: .58rem;
-  letter-spacing: .13em;
+  font-size:
+    .58rem;
 
-  text-transform: uppercase;
+  letter-spacing:
+    .13em;
+
+  text-transform:
+    uppercase;
 }
 
 
@@ -1938,34 +2165,43 @@ summary::after {
   background:
     var(--ivory);
 
-  text-align: center;
+  text-align:
+    center;
 }
 
 
 .footer-invitation-link {
-  appearance: none;
-  -webkit-appearance: none;
+  appearance:
+    none;
+
+  -webkit-appearance:
+    none;
 
   border: 0;
 
-  background: transparent;
+  background:
+    transparent;
 
   color:
     var(--navy);
 
-  cursor: pointer;
+  cursor:
+    pointer;
 
   font-family:
     var(--font-display);
 
-  font-size: 1rem;
+  font-size:
+    1rem;
 
-  font-style: italic;
+  font-style:
+    italic;
 }
 
 
 .footer-envelope-icon {
-  margin-right: .5rem;
+  margin-right:
+    .5rem;
 
   color:
     var(--gold);
@@ -1979,8 +2215,11 @@ summary::after {
   color:
     var(--muted);
 
-  font-size: .74rem;
-  letter-spacing: .07em;
+  font-size:
+    .74rem;
+
+  letter-spacing:
+    .07em;
 }
 
 
@@ -1992,7 +2231,8 @@ summary::after {
 @media(max-width:980px) {
 
   :root {
-    --header-height: 76px;
+    --header-height:
+      76px;
   }
 
 
@@ -2003,29 +2243,40 @@ summary::after {
 
 
   .menu-toggle {
-    display: block;
+    display:
+      block;
   }
 
 
   /*
     MENU MÓVIL
 
-    Lo hacemos absolute respecto al header.
-    Esto evita problemas de Safari/iPhone con
-    position: fixed + backdrop-filter.
+    Absolute respecto al header para evitar
+    problemas de Safari/iPhone con fixed +
+    backdrop-filter.
   */
 
   .main-nav {
-    position: absolute;
+    position:
+      absolute;
 
-    z-index: 1100;
+    z-index:
+      1100;
 
-    top: 100%;
-    right: 0;
-    left: 0;
-    bottom: auto;
+    top:
+      100%;
 
-    width: 100vw;
+    right:
+      0;
+
+    left:
+      0;
+
+    bottom:
+      auto;
+
+    width:
+      100vw;
 
     min-height:
       calc(100dvh - var(--header-height));
@@ -2034,17 +2285,23 @@ summary::after {
       2rem 1.5rem
       max(3rem,env(safe-area-inset-bottom));
 
-    transform: none;
+    transform:
+      none;
 
-    flex-direction: column;
+    flex-direction:
+      column;
 
-    justify-content: center;
+    justify-content:
+      center;
 
-    gap: 1.5rem;
+    gap:
+      1.5rem;
 
-    overflow-y: auto;
+    overflow-y:
+      auto;
 
-    overscroll-behavior: contain;
+    overscroll-behavior:
+      contain;
 
     background:
       rgba(250,247,242,.995);
@@ -2057,11 +2314,14 @@ summary::after {
       0 18px 45px
       rgba(31,42,68,.10);
 
-    opacity: 0;
+    opacity:
+      0;
 
-    visibility: hidden;
+    visibility:
+      hidden;
 
-    pointer-events: none;
+    pointer-events:
+      none;
 
     transition:
       opacity .25s ease,
@@ -2070,11 +2330,14 @@ summary::after {
 
 
   .main-nav.is-open {
-    opacity: 1;
+    opacity:
+      1;
 
-    visibility: visible;
+    visibility:
+      visible;
 
-    pointer-events: auto;
+    pointer-events:
+      auto;
   }
 
 
@@ -2082,36 +2345,46 @@ summary::after {
     font-family:
       var(--font-display);
 
-    font-size: 1.65rem;
+    font-size:
+      1.65rem;
 
-    font-weight: 500;
+    font-weight:
+      500;
 
-    letter-spacing: 0;
+    letter-spacing:
+      0;
 
-    text-transform: none;
+    text-transform:
+      none;
   }
 
 
   .hero-grid,
   .split,
   .closing-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns:
+      1fr;
   }
 
 
   .hero-copy {
-    text-align: center;
+    text-align:
+      center;
   }
 
 
   .section-photo {
-    height: 440px;
+    height:
+      440px;
   }
 
 
   .couple-photo--closing {
-    min-height: 620px;
-    height: 70vw;
+    min-height:
+      620px;
+
+    height:
+      70vw;
   }
 
 }
@@ -2125,44 +2398,61 @@ summary::after {
 @media(max-width:700px) {
 
   .timeline-route {
-    left: 27px;
+    left:
+      27px;
 
-    width: 72px;
+    width:
+      72px;
   }
 
 
   .timeline-stop {
-    min-height: 175px;
+    min-height:
+      175px;
 
     grid-template-columns:
       56px 1fr;
 
-    gap: 1rem;
+    gap:
+      1rem;
   }
 
 
   .timeline-flower {
-    grid-column: 1;
-    grid-row: 1;
+    grid-column:
+      1;
 
-    width: 44px;
-    height: 44px;
+    grid-row:
+      1;
+
+    width:
+      44px;
+
+    height:
+      44px;
   }
 
 
   .timeline-stop__copy,
   .timeline-stop:nth-of-type(even)
   .timeline-stop__copy {
-    grid-column: 2;
-    grid-row: 1;
+    grid-column:
+      2;
 
-    max-width: none;
+    grid-row:
+      1;
 
-    justify-self: stretch;
+    max-width:
+      none;
 
-    padding: 0;
+    justify-self:
+      stretch;
 
-    text-align: left;
+    padding:
+      0;
+
+    text-align:
+      left;
   }
 
 }
@@ -2182,7 +2472,8 @@ summary::after {
 
 
   .section {
-    padding-inline: 1.2rem;
+    padding-inline:
+      1.2rem;
   }
 
 
@@ -2193,29 +2484,38 @@ summary::after {
 
 
   .brand {
-    width: 70px;
-    height: 58px;
+    width:
+      70px;
+
+    height:
+      58px;
   }
 
 
   .brand-logo-svg {
-    width: 68px;
+    width:
+      68px;
   }
 
 
   .language-switch button {
-    min-width: 39px;
+    min-width:
+      39px;
 
     padding:
       .34rem .44rem;
 
-    font-size: .56rem;
+    font-size:
+      .56rem;
   }
 
 
   .language-switch--gate {
-    top: 16px;
-    right: 16px;
+    top:
+      16px;
+
+    right:
+      16px;
   }
 
 
@@ -2225,34 +2525,38 @@ summary::after {
      ======================================================= */
 
   .envelope-photo-stage {
-    width: 96vw;
+    width:
+      96vw;
   }
 
 
   .envelope-photo-stack {
-    aspect-ratio: 2 / 1;
+    aspect-ratio:
+      2 / 1;
   }
 
 
   .envelope-click-target {
-    width: 32%;
-    height: 42%;
+    width:
+      32%;
+
+    height:
+      42%;
   }
 
 
   .open-hint {
-    margin-top: .2rem;
+    margin-top:
+      .2rem;
 
-    font-size: 1rem;
+    font-size:
+      1rem;
   }
 
 
 
   /* =======================================================
      INVITACIÓN FINAL
-
-     IMPORTANTE:
-     acuarela y texto son dos bloques separados.
      ======================================================= */
 
   .invitation-card {
@@ -2262,33 +2566,44 @@ summary::after {
     max-height:
       calc(100dvh - 1rem);
 
-    display: block;
+    display:
+      block;
 
-    grid-template-columns: none;
+    grid-template-columns:
+      none;
 
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow-x:
+      hidden;
 
-    overscroll-behavior: contain;
+    overflow-y:
+      auto;
 
-    -webkit-overflow-scrolling: touch;
+    overscroll-behavior:
+      contain;
+
+    -webkit-overflow-scrolling:
+      touch;
   }
 
 
   .invitation-card__art {
-    width: 100%;
+    width:
+      100%;
 
     height:
       min(50dvh,455px);
 
-    min-height: 300px;
+    min-height:
+      300px;
 
-    display: block;
+    display:
+      block;
 
     padding:
       .65rem .65rem 0;
 
-    overflow: hidden;
+    overflow:
+      hidden;
 
     background:
       #F8F5EE;
@@ -2296,24 +2611,35 @@ summary::after {
 
 
   .invitation-card__art img {
-    width: 100%;
-    height: 100%;
+    width:
+      100%;
 
-    max-height: none;
+    height:
+      100%;
 
-    object-fit: contain;
-    object-position: center;
+    max-height:
+      none;
+
+    object-fit:
+      contain;
+
+    object-position:
+      center;
   }
 
 
   .invitation-card__copy {
-    position: relative;
+    position:
+      relative;
 
-    z-index: 10;
+    z-index:
+      10;
 
-    width: 100%;
+    width:
+      100%;
 
-    margin: 0;
+    margin:
+      0;
 
     padding:
       1.45rem 1.2rem
@@ -2329,12 +2655,14 @@ summary::after {
 
 
   .invitation-kicker {
-    margin-bottom: .45rem;
+    margin-bottom:
+      .45rem;
   }
 
 
   .invitation-card h1 {
-    margin-bottom: .45rem;
+    margin-bottom:
+      .45rem;
 
     font-size:
       clamp(2.35rem,12vw,3.2rem);
@@ -2342,7 +2670,8 @@ summary::after {
 
 
   .invitation-date {
-    margin-bottom: .7rem;
+    margin-bottom:
+      .7rem;
   }
 
 
@@ -2353,7 +2682,8 @@ summary::after {
 
 
   .invitation-address {
-    margin-bottom: 1.3rem;
+    margin-bottom:
+      1.3rem;
   }
 
 
@@ -2363,7 +2693,8 @@ summary::after {
      ======================================================= */
 
   .hero {
-    min-height: auto;
+    min-height:
+      auto;
 
     padding:
       calc(var(--header-height) + 2.8rem)
@@ -2373,12 +2704,14 @@ summary::after {
 
 
   .hero-grid {
-    gap: 2.4rem;
+    gap:
+      2.4rem;
   }
 
 
   .hero-copy {
-    text-align: center;
+    text-align:
+      center;
   }
 
 
@@ -2389,26 +2722,32 @@ summary::after {
 
 
   .hero-date {
-    margin-bottom: 0;
+    margin-bottom:
+      0;
   }
 
 
   .hero-art {
-    width: 100%;
+    width:
+      100%;
   }
 
 
   .hero-art__frame {
-    padding: .65rem;
+    padding:
+      .65rem;
   }
 
 
   .hero-art__frame img {
-    width: 100%;
+    width:
+      100%;
 
-    max-height: none;
+    max-height:
+      none;
 
-    object-fit: contain;
+    object-fit:
+      contain;
   }
 
 
@@ -2418,39 +2757,50 @@ summary::after {
      ======================================================= */
 
   .couple-photo--one {
-    height: 68vw;
+    height:
+      68vw;
 
-    min-height: 330px;
+    min-height:
+      330px;
   }
 
 
   .couple-photo--two {
-    width: 100%;
+    width:
+      100%;
 
-    height: 125vw;
+    height:
+      125vw;
 
-    min-height: 470px;
+    min-height:
+      470px;
 
-    margin: 0;
+    margin:
+      0;
   }
 
 
   .couple-photo--closing {
-    min-height: 500px;
+    min-height:
+      500px;
 
-    height: 125vw;
+    height:
+      125vw;
   }
 
 
   .section-photo {
-    height: 350px;
+    height:
+      350px;
   }
 
 
   .button-row {
-    flex-direction: column;
+    flex-direction:
+      column;
 
-    align-items: flex-start;
+    align-items:
+      flex-start;
   }
 
 
@@ -2461,7 +2811,8 @@ summary::after {
 
 
   .countdown strong {
-    font-size: 1.7rem;
+    font-size:
+      1.7rem;
   }
 
 }
@@ -2475,7 +2826,8 @@ summary::after {
 @media(prefers-reduced-motion:reduce) {
 
   html {
-    scroll-behavior: auto;
+    scroll-behavior:
+      auto;
   }
 
 
@@ -2491,9 +2843,11 @@ summary::after {
 
 
   .js .reveal {
-    opacity: 1;
+    opacity:
+      1;
 
-    transform: none;
+    transform:
+      none;
   }
 
 }
