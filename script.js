@@ -96,10 +96,6 @@ document.addEventListener(
           "Ens casem!",
 
 
-        "hero.details":
-          "Descobriu els detalls",
-
-
         "us.eyebrow":
           "Nosaltres",
 
@@ -400,10 +396,6 @@ document.addEventListener(
 
         "hero.subtitle":
           "¡Nos casamos!",
-
-
-        "hero.details":
-          "Descubrid los detalles",
 
 
         "us.eyebrow":
@@ -1036,10 +1028,6 @@ document.addEventListener(
 
 
 
-    /*
-      Estado inicial.
-    */
-
     showEnvelopeFrame(
       "closed"
     );
@@ -1048,26 +1036,6 @@ document.addEventListener(
 
     /* =====================================================
        ABRIR INVITACIÓN
-
-       0 ms
-       Sobre cerrado.
-
-       90 ms
-       Sobre abierto.
-
-       300 ms
-       Sobre abierto + invitación.
-
-       760 ms
-       La composición empieza a subir.
-
-       1220 ms
-       Crossfade:
-       el sobre desaparece mientras aparece
-       la invitación final.
-
-       1680 ms
-       Invitación final completamente sola.
        ===================================================== */
 
     if (
@@ -1134,9 +1102,7 @@ document.addEventListener(
 
 
 
-          /* ===============================================
-             2 · SOBRE ABIERTO
-             =============================================== */
+          /* SOBRE ABIERTO */
 
           scheduleInvitation(
             () => {
@@ -1151,12 +1117,7 @@ document.addEventListener(
 
 
 
-          /* ===============================================
-             3 · SOBRE + INVITACIÓN
-
-             La imagen de sobre_tarjeta_LN.png
-             aparece rápidamente después del sobre abierto.
-             =============================================== */
+          /* SOBRE + INVITACIÓN */
 
           scheduleInvitation(
             () => {
@@ -1178,12 +1139,7 @@ document.addEventListener(
 
 
 
-          /* ===============================================
-             4 · LA TARJETA "SUBE"
-
-             Seguimos mostrando sobre_tarjeta_LN.png,
-             pero movemos ligeramente la composición.
-             =============================================== */
+          /* LA TARJETA SUBE */
 
           scheduleInvitation(
             () => {
@@ -1200,17 +1156,7 @@ document.addEventListener(
 
 
 
-          /* ===============================================
-             5 · HANDOFF
-
-             Aquí ocurre el cambio clave:
-
-             el PNG del sobre empieza a desaparecer
-             AL MISMO TIEMPO que empieza a aparecer
-             la invitación HTML.
-
-             Nunca quedan las dos invisibles.
-             =============================================== */
+          /* HANDOFF */
 
           scheduleInvitation(
             () => {
@@ -1242,12 +1188,7 @@ document.addEventListener(
 
 
 
-          /* ===============================================
-             6 · INVITACIÓN FINAL
-
-             El fundido ya ha terminado.
-             Quitamos completamente el escenario del sobre.
-             =============================================== */
+          /* INVITACIÓN FINAL */
 
           scheduleInvitation(
             () => {
@@ -1264,7 +1205,7 @@ document.addEventListener(
 
 
 
-          /* FOCUS AL TERMINAR */
+          /* FOCUS */
 
           scheduleInvitation(
             () => {
@@ -1611,6 +1552,27 @@ document.addEventListener(
           "click",
           closeMenu
         );
+
+      }
+    );
+
+
+
+    /* =====================================================
+       CERRAR MENÚ AL CAMBIAR A ESCRITORIO
+       ===================================================== */
+
+    window.addEventListener(
+      "resize",
+      () => {
+
+        if (
+          window.innerWidth > 980
+        ) {
+
+          closeMenu();
+
+        }
 
       }
     );
