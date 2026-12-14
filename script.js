@@ -976,112 +976,123 @@ document.addEventListener(
 
 
     /* =====================================================
-       OBRIR SOBRE FOTOREALISTA
-       ===================================================== */
+   OBRIR SOBRE FOTOREALISTA
+   ===================================================== */
 
-    if (
-      invitationGate &&
-      openInvitation &&
-      invitationCard
-    ) {
+if (
+  invitationGate &&
+  openInvitation &&
+  invitationCard
+) {
 
-      openInvitation.addEventListener(
-        "click",
+  openInvitation.addEventListener(
+    "click",
+    () => {
+
+      if (
+        invitationGate
+          .classList
+          .contains("is-opening")
+      ) {
+        return;
+      }
+
+
+      invitationGate
+        .classList
+        .add("is-opening");
+
+
+      openInvitation.disabled = true;
+
+
+      /* ===============================================
+         1 · SOBRE CERRADO -> SOBRE ABIERTO
+         =============================================== */
+
+      window.setTimeout(
         () => {
-
-
-          if (
-            invitationGate
-              .classList
-              .contains(
-                "is-opening"
-              )
-          ) {
-
-            return;
-
-          }
-
 
           invitationGate
             .classList
-            .add(
-              "is-opening"
+            .add("is-envelope-open");
+
+        },
+        150
+      );
+
+
+      /* ===============================================
+         2 · DEJAMOS VER EL SOBRE ABIERTO
+
+         Ahora permanece claramente visible antes
+         de empezar a sacar la tarjeta.
+         =============================================== */
+
+      window.setTimeout(
+        () => {
+
+          invitationGate
+            .classList
+            .remove("is-envelope-open");
+
+          invitationGate
+            .classList
+            .add("is-card-preview");
+
+        },
+        1800
+      );
+
+
+      /* ===============================================
+         3 · LA TARJETA QUEDA ASOMANDO
+         =============================================== */
+
+      window.setTimeout(
+        () => {
+
+          invitationGate
+            .classList
+            .add("is-card-lifted");
+
+        },
+        2600
+      );
+
+
+      /* ===============================================
+         4 · APARECE NUESTRA INVITACIÓN COMPLETA
+         =============================================== */
+
+      window.setTimeout(
+        () => {
+
+          invitationGate
+            .classList
+            .add("is-open");
+
+
+          invitationCard
+            .setAttribute(
+              "aria-hidden",
+              "false"
             );
 
 
-          openInvitation.disabled =
-            true;
+          enterSite
+            ?.focus({
+              preventScroll: true
+            });
 
-
-
-          /* PAS 1: SOBRE OBERT */
-
-          window.setTimeout(
-            () => {
-
-              invitationGate
-                .classList
-                .add(
-                  "is-envelope-open"
-                );
-
-            },
-            120
-          );
-
-
-
-          /* PAS 2: TARGETA ASOMANT */
-
-          window.setTimeout(
-            () => {
-
-              invitationGate
-                .classList
-                .add(
-                  "is-card-preview"
-                );
-
-            },
-            950
-          );
-
-
-
-          /* PAS 3: INVITACIÓ COMPLETA */
-
-          window.setTimeout(
-            () => {
-
-              invitationGate
-                .classList
-                .add(
-                  "is-open"
-                );
-
-
-              invitationCard
-                .setAttribute(
-                  "aria-hidden",
-                  "false"
-                );
-
-
-              enterSite
-                ?.focus({
-                  preventScroll: true
-                });
-
-            },
-            2150
-          );
-
-
-        }
+        },
+        3900
       );
 
     }
+  );
+
+}
 
 
 
@@ -1223,6 +1234,7 @@ document.addEventListener(
           "is-opening",
           "is-envelope-open",
           "is-card-preview",
+          "is-card-lifted",
           "is-open"
         );
 
