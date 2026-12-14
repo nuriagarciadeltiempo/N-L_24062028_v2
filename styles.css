@@ -194,11 +194,14 @@ h3 {
   color:
     var(--pink-dark);
 
-  font-size: .78rem;
+  font-size:
+    .78rem;
 
-  font-weight: 600;
+  font-weight:
+    600;
 
-  letter-spacing: .23em;
+  letter-spacing:
+    .23em;
 
   text-transform:
     uppercase;
@@ -363,7 +366,7 @@ h3 {
 
 
 /* =========================================================
-   SELECTOR DE IDIOMA
+   IDIOMA
    ========================================================= */
 
 .language-switch {
@@ -385,11 +388,7 @@ h3 {
     999px;
 
   background:
-    rgba(255,253,248,.78);
-
-  box-shadow:
-    0 4px 16px
-    rgba(31,42,68,.03);
+    rgba(255,253,248,.8);
 
 }
 
@@ -411,8 +410,6 @@ h3 {
   border-radius:
     999px;
 
-  outline: 0;
-
   background:
     transparent;
 
@@ -430,18 +427,6 @@ h3 {
 
   letter-spacing:
     .08em;
-
-  transition:
-    color .2s ease,
-    background .2s ease;
-
-}
-
-
-.language-switch button:hover {
-
-  color:
-    var(--navy);
 
 }
 
@@ -476,7 +461,7 @@ h3 {
 
 
 /* =========================================================
-   INVITACIÓ · FONS
+   INVITACIÓ
    ========================================================= */
 
 .invitation-gate {
@@ -545,12 +530,6 @@ h3 {
       transparent 1px 5px
     ),
 
-    repeating-linear-gradient(
-      90deg,
-      rgba(122,136,100,.012) 0 1px,
-      transparent 1px 7px
-    ),
-
     radial-gradient(
       circle at 50% 40%,
       rgba(255,255,255,.55),
@@ -587,10 +566,14 @@ h3 {
   justify-content:
     center;
 
+  will-change:
+    opacity,
+    transform;
+
   transition:
-    opacity .7s ease,
-    transform .85s
-    cubic-bezier(.2,.8,.2,1);
+    opacity .9s ease,
+    transform 1.05s
+    cubic-bezier(.22,.75,.22,1);
 
 }
 
@@ -632,18 +615,13 @@ h3 {
   pointer-events:
     none;
 
-  transition:
-    opacity .55s ease,
-    transform .9s
-    cubic-bezier(.2,.75,.2,1);
+  will-change:
+    opacity,
+    transform,
+    filter;
 
 }
 
-
-
-/* =========================================================
-   ESTADO INICIAL · SOBRE CERRADO
-   ========================================================= */
 
 .envelope-frame--closed {
 
@@ -654,7 +632,17 @@ h3 {
     1;
 
   transform:
+    translateY(0)
     scale(1);
+
+  filter:
+    blur(0);
+
+  transition:
+    opacity .85s ease,
+    transform 1s
+    cubic-bezier(.22,.75,.22,1),
+    filter .7s ease;
 
 }
 
@@ -668,7 +656,17 @@ h3 {
     0;
 
   transform:
-    scale(.99);
+    translateY(.5%)
+    scale(.992);
+
+  filter:
+    blur(1px);
+
+  transition:
+    opacity .9s ease,
+    transform 1.1s
+    cubic-bezier(.22,.75,.22,1),
+    filter .7s ease;
 
 }
 
@@ -682,21 +680,23 @@ h3 {
     0;
 
   transform:
-    translateY(7%)
-    scale(.99);
+    translateY(5%)
+    scale(.985);
+
+  filter:
+    blur(1.5px);
 
   transition:
-    opacity .6s ease,
-    transform 1.15s
-    cubic-bezier(.18,.78,.22,1);
+    opacity 1.05s ease,
+    transform 1.35s
+    cubic-bezier(.16,.78,.2,1),
+    filter .8s ease;
 
 }
 
 
 
-/* =========================================================
-   FASE 1 · SOBRE ABIERTO
-   ========================================================= */
+/* SOBRE ABIERTO */
 
 .invitation-gate.is-envelope-open
 .envelope-frame--closed {
@@ -705,7 +705,7 @@ h3 {
     0;
 
   transform:
-    scale(.99);
+    scale(.992);
 
 }
 
@@ -719,13 +719,14 @@ h3 {
   transform:
     scale(1);
 
+  filter:
+    blur(0);
+
 }
 
 
 
-/* =========================================================
-   FASE 2 · TARJETA APARECE DENTRO DEL SOBRE
-   ========================================================= */
+/* TARJETA APARECIENDO */
 
 .invitation-gate.is-card-preview
 .envelope-frame--closed {
@@ -740,10 +741,13 @@ h3 {
 .envelope-frame--open {
 
   opacity:
-    0;
+    1;
 
   transform:
-    scale(.995);
+    scale(1);
+
+  filter:
+    blur(0);
 
 }
 
@@ -755,16 +759,41 @@ h3 {
     1;
 
   transform:
-    translateY(3%)
-    scale(1);
+    translateY(2%)
+    scale(.998);
+
+  filter:
+    blur(0);
 
 }
 
 
 
-/* =========================================================
-   FASE 3 · TARJETA SUBE
-   ========================================================= */
+/* NUEVA CAPA YA TAPANDO EL SOBRE ABIERTO */
+
+.invitation-gate.is-card-settled
+.envelope-frame--open {
+
+  opacity:
+    0;
+
+  transform:
+    scale(.997);
+
+}
+
+
+.invitation-gate.is-card-settled
+.envelope-frame--card {
+
+  opacity:
+    1;
+
+}
+
+
+
+/* TARJETA SUBIENDO */
 
 .invitation-gate.is-card-lifted
 .envelope-frame--card {
@@ -774,15 +803,13 @@ h3 {
 
   transform:
     translateY(-5%)
-    scale(1.025);
+    scale(1.018);
 
 }
 
 
 
-/* =========================================================
-   FASE 4 · DESAPARECE SOBRE
-   ========================================================= */
+/* PASO A INVITACIÓN COMPLETA */
 
 .invitation-gate.is-open
 .envelope-photo-stage {
@@ -791,8 +818,8 @@ h3 {
     0;
 
   transform:
-    translateY(8vh)
-    scale(.94);
+    translateY(4vh)
+    scale(.965);
 
   pointer-events:
     none;
@@ -800,9 +827,36 @@ h3 {
 }
 
 
+.invitation-gate.is-open
+.invitation-card {
+
+  transition-delay:
+    .18s;
+
+}
+
+
+
+/* RESET */
+
+.invitation-gate.is-resetting
+.envelope-frame,
+
+.invitation-gate.is-resetting
+.envelope-photo-stage,
+
+.invitation-gate.is-resetting
+.invitation-card {
+
+  transition:
+    none !important;
+
+}
+
+
 
 /* =========================================================
-   ZONA CLICABLE DE LOS CORAZONES
+   CLICK SOBRE CORAZONES
    ========================================================= */
 
 .envelope-click-target {
@@ -834,11 +888,9 @@ h3 {
   transform:
     translate(-50%,-50%);
 
-  padding:
-    0;
+  padding: 0;
 
-  border:
-    0;
+  border: 0;
 
   border-radius:
     50%;
@@ -851,48 +903,6 @@ h3 {
 
 }
 
-
-.envelope-click-target::after {
-
-  content:
-    "";
-
-  position:
-    absolute;
-
-  inset:
-    20%;
-
-  border-radius:
-    50%;
-
-  transition:
-    background .25s ease,
-    box-shadow .25s ease,
-    transform .25s ease;
-
-}
-
-
-.envelope-click-target:hover::after {
-
-  transform:
-    scale(1.08);
-
-  background:
-    rgba(255,255,255,.02);
-
-  box-shadow:
-    0 0 38px
-    rgba(250,238,215,.15);
-
-}
-
-
-
-/* =========================================================
-   TEXTO BAJO SOBRE
-   ========================================================= */
 
 .open-hint {
 
@@ -928,30 +938,18 @@ h3 {
 }
 
 
-
-/* =========================================================
-   ACCESIBILIDAD
-   ========================================================= */
-
 .sr-only {
 
   position:
     absolute;
 
-  width:
-    1px;
+  width: 1px;
+  height: 1px;
 
-  height:
-    1px;
+  padding: 0;
+  margin: -1px;
 
-  padding:
-    0;
-
-  margin:
-    -1px;
-
-  overflow:
-    hidden;
+  overflow: hidden;
 
   clip:
     rect(0,0,0,0);
@@ -959,15 +957,14 @@ h3 {
   white-space:
     nowrap;
 
-  border:
-    0;
+  border: 0;
 
 }
 
 
 
 /* =========================================================
-   INVITACIÓ COMPLETA
+   INVITACIÓN COMPLETA
    ========================================================= */
 
 .invitation-card {
@@ -1006,9 +1003,6 @@ h3 {
     1px solid
     rgba(201,162,77,.35);
 
-  border-radius:
-    3px;
-
   background:
     var(--paper);
 
@@ -1016,8 +1010,7 @@ h3 {
     0 32px 90px
     rgba(31,42,68,.20);
 
-  opacity:
-    0;
+  opacity: 0;
 
   visibility:
     hidden;
@@ -1037,8 +1030,7 @@ h3 {
 
 .invitation-card::before {
 
-  content:
-    "";
+  content: "";
 
   position:
     absolute;
@@ -1062,8 +1054,7 @@ h3 {
 .invitation-gate.is-open
 .invitation-card {
 
-  opacity:
-    1;
+  opacity: 1;
 
   visibility:
     visible;
@@ -1114,9 +1105,6 @@ h3 {
 
 .invitation-card__copy {
 
-  position:
-    relative;
-
   display:
     flex;
 
@@ -1134,19 +1122,6 @@ h3 {
 
   text-align:
     center;
-
-}
-
-
-/*
-  Por si todavía queda accidentalmente
-  el antiguo logo en el HTML.
-*/
-
-.invitation-wordmark {
-
-  display:
-    none !important;
 
 }
 
@@ -1271,14 +1246,10 @@ h3 {
   z-index:
     1000;
 
-  top:
-    0;
+  top: 0;
+  left: 0;
 
-  left:
-    0;
-
-  width:
-    100%;
+  width: 100%;
 
   height:
     var(--header-height);
@@ -1306,10 +1277,6 @@ h3 {
   backdrop-filter:
     blur(12px);
 
-  transition:
-    height .25s ease,
-    box-shadow .25s ease;
-
 }
 
 
@@ -1318,16 +1285,12 @@ h3 {
   height:
     72px;
 
-  box-shadow:
-    0 1px 0
-    var(--line);
-
 }
 
 
 
 /* =========================================================
-   LOGO / WORDMARK HEADER
+   LOGO OFICIAL
    ========================================================= */
 
 .brand {
@@ -1344,11 +1307,21 @@ h3 {
   z-index:
     1200;
 
-  padding:
-    0;
+  width:
+    92px;
 
-  border:
-    0;
+  height:
+    70px;
+
+  display:
+    grid;
+
+  place-items:
+    center;
+
+  padding: 0;
+
+  border: 0;
 
   background:
     transparent;
@@ -1359,25 +1332,16 @@ h3 {
 }
 
 
-.brand-wordmark {
+.brand-logo-svg {
 
-  display:
-    flex;
+  width:
+    88px;
 
-  flex-direction:
-    column;
+  height:
+    auto;
 
-  align-items:
-    center;
-
-  justify-content:
-    center;
-
-  min-width:
-    74px;
-
-  color:
-    var(--navy);
+  overflow:
+    visible;
 
   transition:
     transform .2s ease;
@@ -1386,21 +1350,42 @@ h3 {
 
 
 .brand:hover
-.brand-wordmark {
+.brand-logo-svg {
 
   transform:
-    translateY(-1px);
+    scale(1.025)
+    rotate(-1deg);
 
 }
 
 
-.brand-wordmark strong {
+.brand-heart {
+
+  fill:
+    none;
+
+  stroke:
+    #C9A24D;
+
+  stroke-width:
+    2.2;
+
+  stroke-linecap:
+    round;
+
+  stroke-linejoin:
+    round;
+
+}
+
+
+.brand-initial {
+
+  fill:
+    var(--navy);
 
   font-family:
     var(--font-script);
-
-  font-size:
-    1.4rem;
 
   font-style:
     italic;
@@ -1408,46 +1393,57 @@ h3 {
   font-weight:
     500;
 
-  line-height:
-    1;
+  text-anchor:
+    middle;
+
+  dominant-baseline:
+    middle;
 
 }
 
 
-.brand-wordmark strong em {
-
-  color:
-    var(--gold);
+.brand-initial--l {
 
   font-size:
-    .75em;
+    34px;
 
 }
 
 
-.brand-wordmark small {
+.brand-initial--n {
 
-  margin-top:
-    .25rem;
+  font-size:
+    25px;
 
-  color:
+}
+
+
+.brand-logo-date {
+
+  fill:
     var(--olive-dark);
 
+  font-family:
+    var(--font-body);
+
   font-size:
-    .42rem;
+    8px;
 
   font-weight:
     600;
 
   letter-spacing:
-    .12em;
+    2px;
+
+  text-anchor:
+    middle;
 
 }
 
 
 
 /* =========================================================
-   NAVEGACIÓ
+   NAV
    ========================================================= */
 
 .main-nav {
@@ -1504,8 +1500,7 @@ h3 {
 
 .main-nav a::after {
 
-  content:
-    "";
+  content: "";
 
   position:
     absolute;
@@ -1534,11 +1529,8 @@ h3 {
 
 .main-nav a:hover::after {
 
-  right:
-    0;
-
-  left:
-    0;
+  left: 0;
+  right: 0;
 
 }
 
@@ -1568,19 +1560,14 @@ h3 {
 
 
 /* =========================================================
-   MENÚ MÒBIL
+   MENU MÒBIL
    ========================================================= */
 
 .menu-toggle {
 
-  display:
-    none;
+  display: none;
 
-  appearance:
-    none;
-
-  -webkit-appearance:
-    none;
+  appearance: none;
 
   width:
     42px;
@@ -1591,8 +1578,7 @@ h3 {
   padding:
     7px;
 
-  border:
-    0;
+  border: 0;
 
   background:
     transparent;
@@ -1620,15 +1606,10 @@ h3 {
   background:
     var(--navy);
 
-  transition:
-    transform .25s ease,
-    opacity .25s ease;
-
 }
 
 
-.menu-toggle.is-open
-span:nth-child(1) {
+.menu-toggle.is-open span:nth-child(1) {
 
   transform:
     translateY(7.5px)
@@ -1637,16 +1618,14 @@ span:nth-child(1) {
 }
 
 
-.menu-toggle.is-open
-span:nth-child(2) {
+.menu-toggle.is-open span:nth-child(2) {
 
   opacity: 0;
 
 }
 
 
-.menu-toggle.is-open
-span:nth-child(3) {
+.menu-toggle.is-open span:nth-child(3) {
 
   transform:
     translateY(-7.5px)
@@ -1657,7 +1636,7 @@ span:nth-child(3) {
 
 
 /* =========================================================
-   ESTRUCTURA GENERAL
+   GENERAL
    ========================================================= */
 
 main {
@@ -1759,11 +1738,9 @@ main {
    REVEAL
    ========================================================= */
 
-.js
-.reveal {
+.js .reveal {
 
-  opacity:
-    0;
+  opacity: 0;
 
   transform:
     translateY(24px);
@@ -1775,14 +1752,11 @@ main {
 }
 
 
-.js
-.reveal.is-visible {
+.js .reveal.is-visible {
 
-  opacity:
-    1;
+  opacity: 1;
 
-  transform:
-    none;
+  transform: none;
 
 }
 
@@ -1807,9 +1781,6 @@ main {
     calc(var(--header-height) + 4rem)
     clamp(1.5rem,5vw,4rem)
     4rem;
-
-  background:
-    var(--ivory);
 
 }
 
@@ -1864,14 +1835,8 @@ main {
 
 .hero-subtitle {
 
-  margin-bottom:
-    .5rem;
-
   font-family:
     var(--font-display);
-
-  font-size:
-    clamp(1.25rem,2.4vw,1.8rem);
 
   font-style:
     italic;
@@ -1883,9 +1848,6 @@ main {
 
   margin-bottom:
     2rem;
-
-  font-size:
-    .95rem;
 
   font-weight:
     600;
@@ -1903,7 +1865,7 @@ main {
 
   border:
     1px solid
-    rgba(201,162,77,.30);
+    rgba(201,162,77,.3);
 
   background:
     var(--paper);
@@ -1931,31 +1893,14 @@ main {
 
 
 /* =========================================================
-   FOTOS PARELLA
+   FOTOS
    ========================================================= */
 
 .couple-break {
 
-  position:
-    relative;
-
   padding:
     clamp(2.5rem,6vw,5.5rem)
     24px;
-
-  background:
-    var(--ivory);
-
-}
-
-
-.couple-break--wide {
-
-  padding-top:
-    clamp(3rem,7vw,6rem);
-
-  padding-bottom:
-    clamp(3rem,7vw,6rem);
 
 }
 
@@ -1968,20 +1913,14 @@ main {
   overflow:
     hidden;
 
-  margin:
-    0;
+  margin: 0;
 
   background:
-
-    linear-gradient(
-      135deg,
-      #EEE8DE,
-      #F8F5EF
-    );
+    #F3EEE6;
 
   box-shadow:
     0 24px 60px
-    rgba(31,42,68,.10);
+    rgba(31,42,68,.1);
 
 }
 
@@ -2014,24 +1953,11 @@ main {
 }
 
 
-.couple-photo--one img {
-
-  object-position:
-    center center;
-
-}
-
-
 .couple-break--editorial {
 
-  overflow:
-    hidden;
-
-  padding-top:
-    clamp(5rem,9vw,8rem);
-
-  padding-bottom:
-    clamp(5rem,9vw,8rem);
+  padding:
+    clamp(5rem,9vw,8rem)
+    24px;
 
   background:
     var(--paper);
@@ -2067,30 +1993,6 @@ main {
 }
 
 
-.couple-photo--two::before {
-
-  content:
-    "";
-
-  position:
-    absolute;
-
-  z-index:
-    2;
-
-  inset:
-    14px;
-
-  border:
-    1px solid
-    rgba(255,255,255,.58);
-
-  pointer-events:
-    none;
-
-}
-
-
 .couple-photo__placeholder {
 
   position:
@@ -2105,48 +2007,8 @@ main {
   place-items:
     center;
 
-  align-content:
-    center;
-
   text-align:
     center;
-
-}
-
-
-.couple-photo__placeholder span {
-
-  color:
-    var(--gold);
-
-  font-family:
-    var(--font-script);
-
-  font-size:
-    3.2rem;
-
-}
-
-
-.couple-photo__placeholder p {
-
-  margin:
-    .5rem 0 0;
-
-  color:
-    var(--muted);
-
-  font-size:
-    .7rem;
-
-  font-weight:
-    600;
-
-  letter-spacing:
-    .15em;
-
-  text-transform:
-    uppercase;
 
 }
 
@@ -2162,7 +2024,7 @@ main {
 
 
 /* =========================================================
-   EL PLA
+   TIMELINE
    ========================================================= */
 
 .section--plan {
@@ -2175,92 +2037,6 @@ main {
 
   background:
     #FBF8F3;
-
-}
-
-
-.section--plan::before {
-
-  content:
-    "";
-
-  position:
-    absolute;
-
-  top:
-    7%;
-
-  left:
-    -55px;
-
-  width:
-    180px;
-
-  height:
-    240px;
-
-  background:
-    url("assets/images/olive-branch.svg")
-    center / contain
-    no-repeat;
-
-  opacity:
-    .13;
-
-  transform:
-    rotate(-18deg);
-
-  pointer-events:
-    none;
-
-}
-
-
-.section--plan::after {
-
-  content:
-    "";
-
-  position:
-    absolute;
-
-  right:
-    -45px;
-
-  bottom:
-    6%;
-
-  width:
-    180px;
-
-  height:
-    200px;
-
-  background:
-    url("assets/images/daisies.svg")
-    center / contain
-    no-repeat;
-
-  opacity:
-    .11;
-
-  transform:
-    rotate(13deg);
-
-  pointer-events:
-    none;
-
-}
-
-
-.section--plan
-.section-inner {
-
-  position:
-    relative;
-
-  z-index:
-    2;
 
 }
 
@@ -2279,19 +2055,6 @@ main {
 }
 
 
-.section-heading--plan p:last-child {
-
-  margin-inline:
-    auto;
-
-}
-
-
-
-/* =========================================================
-   TIMELINE · ENREDADERA
-   ========================================================= */
-
 .timeline-journey {
 
   position:
@@ -2302,9 +2065,6 @@ main {
 
   margin-inline:
     auto;
-
-  padding:
-    1rem 0;
 
 }
 
@@ -2318,9 +2078,6 @@ main {
     0;
 
   top:
-    24px;
-
-  bottom:
     24px;
 
   left:
@@ -2355,9 +2112,6 @@ main {
   stroke-linecap:
     round;
 
-  stroke-linejoin:
-    round;
-
 }
 
 
@@ -2373,9 +2127,6 @@ main {
     7;
 
   stroke-linecap:
-    round;
-
-  stroke-linejoin:
     round;
 
 }
@@ -2405,9 +2156,7 @@ main {
 
 
 
-/* =========================================================
-   MARGARITAS DEL TIMELINE
-   ========================================================= */
+/* MARGARITAS */
 
 .timeline-flower {
 
@@ -2432,12 +2181,6 @@ main {
   height:
     58px;
 
-  display:
-    grid;
-
-  place-items:
-    center;
-
   transform:
     rotate(-7deg);
 
@@ -2455,12 +2198,6 @@ main {
   overflow:
     visible;
 
-  filter:
-    drop-shadow(
-      0 3px 4px
-      rgba(31,42,68,.06)
-    );
-
 }
 
 
@@ -2470,7 +2207,7 @@ main {
     #FFFDF8;
 
   stroke:
-    rgba(122,136,100,.42);
+    rgba(122,136,100,.4);
 
   stroke-width:
     1.1;
@@ -2492,13 +2229,9 @@ main {
 }
 
 
-
-/* TALLO DE LA FLOR */
-
 .timeline-flower::before {
 
-  content:
-    "";
+  content: "";
 
   position:
     absolute;
@@ -2525,28 +2258,18 @@ main {
     translateX(-50%)
     rotate(8deg);
 
-  transform-origin:
-    top;
-
   opacity:
     .72;
 
 }
 
 
-
-/* PEQUEÑA HOJA */
-
 .timeline-flower::after {
 
-  content:
-    "";
+  content: "";
 
   position:
     absolute;
-
-  z-index:
-    -1;
 
   left:
     calc(50% + 5px);
@@ -2571,9 +2294,6 @@ main {
 
 }
 
-
-
-/* VARIACIONES PARA QUE PAREZCAN ORGÁNICAS */
 
 .timeline-stop:nth-of-type(2)
 .timeline-flower {
@@ -2615,9 +2335,7 @@ main {
 
 
 
-/* =========================================================
-   TEXTOS DEL TIMELINE
-   ========================================================= */
+/* TIMELINE TEXT */
 
 .timeline-stop__copy {
 
@@ -2688,8 +2406,7 @@ main {
 
 .timeline-stop__copy p {
 
-  margin:
-    0;
+  margin: 0;
 
   color:
     var(--muted);
@@ -2697,33 +2414,25 @@ main {
 }
 
 
-.timeline-note {
+.timeline-note--journey {
+
+  margin-top:
+    3rem;
+
+  text-align:
+    center;
 
   color:
     var(--olive-dark);
 
   font-size:
-    .74rem;
-
-  font-weight:
-    600;
+    .75rem;
 
   letter-spacing:
-    .13em;
+    .12em;
 
   text-transform:
     uppercase;
-
-}
-
-
-.timeline-note--journey {
-
-  margin:
-    3.2rem 0 0;
-
-  text-align:
-    center;
 
 }
 
@@ -2752,12 +2461,9 @@ main {
   object-fit:
     cover;
 
-  object-position:
-    center;
-
   box-shadow:
     0 22px 55px
-    rgba(31,42,68,.10);
+    rgba(31,42,68,.1);
 
 }
 
@@ -2767,14 +2473,14 @@ main {
   display:
     flex;
 
+  gap:
+    1.2rem;
+
   flex-wrap:
     wrap;
 
   align-items:
     center;
-
-  gap:
-    1.2rem;
 
   margin-top:
     2rem;
@@ -2798,27 +2504,13 @@ main {
 }
 
 
-.section--gift h2 {
-
-  color:
-    var(--ivory);
-
-}
-
-
 .gift-note {
-
-  margin-top:
-    2rem;
 
   color:
     var(--gold);
 
   font-size:
     .78rem;
-
-  font-weight:
-    600;
 
   letter-spacing:
     .13em;
@@ -2875,17 +2567,7 @@ main {
 }
 
 
-.faq-item
-summary::-webkit-details-marker {
-
-  display:
-    none;
-
-}
-
-
-.faq-item
-summary::after {
+.faq-item summary::after {
 
   content:
     "+";
@@ -2893,29 +2575,15 @@ summary::after {
   position:
     absolute;
 
-  right:
-    .2rem;
-
-  top:
-    50%;
-
-  transform:
-    translateY(-50%);
+  right: .2rem;
 
   color:
     var(--pink-dark);
 
-  font-family:
-    var(--font-body);
-
-  font-size:
-    1.5rem;
-
 }
 
 
-.faq-item[open]
-summary::after {
+.faq-item[open] summary::after {
 
   content:
     "−";
@@ -2928,11 +2596,8 @@ summary::after {
   max-width:
     760px;
 
-  margin-bottom:
-    0;
-
-  padding:
-    0 0 1.5rem;
+  padding-bottom:
+    1.5rem;
 
   color:
     var(--muted);
@@ -2947,8 +2612,7 @@ summary::after {
 
 .section--closing {
 
-  padding:
-    0;
+  padding: 0;
 
   background:
     #F2F5F5;
@@ -2977,9 +2641,6 @@ summary::after {
 
 
 .couple-photo--closing {
-
-  width:
-    100%;
 
   min-height:
     760px;
@@ -3010,62 +2671,6 @@ summary::after {
 
   text-align:
     center;
-
-}
-
-
-.closing-monogram {
-
-  display:
-    flex;
-
-  flex-direction:
-    column;
-
-  align-items:
-    center;
-
-  margin-bottom:
-    1.2rem;
-
-}
-
-
-.closing-monogram strong {
-
-  font-family:
-    var(--font-script);
-
-  font-size:
-    2rem;
-
-  font-style:
-    italic;
-
-  font-weight:
-    500;
-
-}
-
-
-.closing-monogram strong em {
-
-  color:
-    var(--gold);
-
-}
-
-
-.closing-monogram small {
-
-  color:
-    var(--olive-dark);
-
-  font-size:
-    .52rem;
-
-  letter-spacing:
-    .16em;
 
 }
 
@@ -3137,8 +2742,7 @@ summary::after {
 
 .countdown div:last-child {
 
-  border-right:
-    0;
+  border-right: 0;
 
 }
 
@@ -3174,9 +2778,6 @@ summary::after {
   font-size:
     .58rem;
 
-  letter-spacing:
-    .13em;
-
   text-transform:
     uppercase;
 
@@ -3197,9 +2798,6 @@ summary::after {
     1px solid
     var(--line);
 
-  background:
-    var(--ivory);
-
   text-align:
     center;
 
@@ -3211,23 +2809,7 @@ summary::after {
   appearance:
     none;
 
-  -webkit-appearance:
-    none;
-
-  display:
-    inline-flex;
-
-  align-items:
-    center;
-
-  gap:
-    .7rem;
-
-  padding:
-    0;
-
-  border:
-    0;
+  border: 0;
 
   background:
     transparent;
@@ -3252,28 +2834,25 @@ summary::after {
 
 .footer-envelope-icon {
 
+  margin-right:
+    .5rem;
+
   color:
     var(--gold);
-
-  font-size:
-    1.1rem;
 
 }
 
 
 .site-footer p {
 
-  margin:
-    1rem 0 0;
+  margin-top:
+    1rem;
 
   color:
     var(--muted);
 
   font-size:
     .74rem;
-
-  letter-spacing:
-    .07em;
 
 }
 
@@ -3293,14 +2872,6 @@ summary::after {
   }
 
 
-  .site-header {
-
-    padding:
-      6px 18px;
-
-  }
-
-
   .menu-toggle {
 
     display:
@@ -3313,9 +2884,6 @@ summary::after {
 
     position:
       fixed;
-
-    z-index:
-      1000;
 
     inset:
       0;
@@ -3335,8 +2903,7 @@ summary::after {
     background:
       rgba(250,247,242,.99);
 
-    opacity:
-      0;
+    opacity: 0;
 
     visibility:
       hidden;
@@ -3344,17 +2911,12 @@ summary::after {
     pointer-events:
       none;
 
-    transition:
-      opacity .25s ease,
-      visibility .25s ease;
-
   }
 
 
   .main-nav.is-open {
 
-    opacity:
-      1;
+    opacity: 1;
 
     visibility:
       visible;
@@ -3373,11 +2935,7 @@ summary::after {
     font-size:
       1.65rem;
 
-    font-weight:
-      500;
-
-    letter-spacing:
-      0;
+    letter-spacing: 0;
 
     text-transform:
       none;
@@ -3385,15 +2943,9 @@ summary::after {
   }
 
 
-  .hero {
-
-    min-height:
-      auto;
-
-  }
-
-
-  .hero-grid {
+  .hero-grid,
+  .split,
+  .closing-grid {
 
     grid-template-columns:
       1fr;
@@ -3409,37 +2961,10 @@ summary::after {
   }
 
 
-  .hero-art {
-
-    width:
-      min(650px,100%);
-
-    margin-inline:
-      auto;
-
-  }
-
-
-  .split {
-
-    grid-template-columns:
-      1fr;
-
-  }
-
-
   .section-photo {
 
     height:
       440px;
-
-  }
-
-
-  .closing-grid {
-
-    grid-template-columns:
-      1fr;
 
   }
 
@@ -3460,9 +2985,6 @@ summary::after {
     grid-template-columns:
       .9fr 1.1fr;
 
-    width:
-      calc(100vw - 2rem);
-
   }
 
 }
@@ -3470,7 +2992,7 @@ summary::after {
 
 
 /* =========================================================
-   TIMELINE · MÒBIL
+   TIMELINE MOBILE
    ========================================================= */
 
 @media(max-width:700px) {
@@ -3505,17 +3027,11 @@ summary::after {
     grid-column:
       1;
 
-    grid-row:
-      1;
-
     width:
       46px;
 
     height:
       46px;
-
-    justify-self:
-      center;
 
   }
 
@@ -3531,17 +3047,6 @@ summary::after {
   }
 
 
-  .timeline-flower::after {
-
-    bottom:
-      -10px;
-
-    width:
-      9px;
-
-  }
-
-
   .timeline-stop__copy,
   .timeline-stop:nth-of-type(even)
   .timeline-stop__copy {
@@ -3549,28 +3054,13 @@ summary::after {
     grid-column:
       2;
 
-    grid-row:
-      1;
-
     max-width:
       none;
 
-    justify-self:
-      stretch;
-
-    padding:
-      0;
+    padding: 0;
 
     text-align:
       left;
-
-  }
-
-
-  .timeline-stop__copy h3 {
-
-    font-size:
-      2.2rem;
 
   }
 
@@ -3579,7 +3069,7 @@ summary::after {
 
 
 /* =========================================================
-   MÒBIL
+   MOBILE
    ========================================================= */
 
 @media(max-width:620px) {
@@ -3608,34 +3098,21 @@ summary::after {
   }
 
 
-  .brand-wordmark {
+  .brand {
 
-    min-width:
+    width:
+      70px;
+
+    height:
       58px;
 
   }
 
 
-  .brand-wordmark strong {
+  .brand-logo-svg {
 
-    font-size:
-      1.15rem;
-
-  }
-
-
-  .header-actions {
-
-    gap:
-      .2rem;
-
-  }
-
-
-  .language-switch {
-
-    padding:
-      2px;
+    width:
+      68px;
 
   }
 
@@ -3665,19 +3142,6 @@ summary::after {
   }
 
 
-
-  /* =======================================================
-     SOBRE MÒBIL
-     ======================================================= */
-
-  .invitation-gate {
-
-    padding:
-      1rem;
-
-  }
-
-
   .envelope-photo-stage {
 
     width:
@@ -3686,18 +3150,7 @@ summary::after {
   }
 
 
-  .envelope-photo-stack {
-
-    aspect-ratio:
-      2 / 1;
-
-  }
-
-
   .envelope-click-target {
-
-    top:
-      54%;
 
     width:
       32%;
@@ -3710,22 +3163,11 @@ summary::after {
 
   .open-hint {
 
-    margin-top:
-      .25rem;
-
-    padding-inline:
-      1rem;
-
     font-size:
       1rem;
 
   }
 
-
-
-  /* =======================================================
-     INVITACIÓ MÒBIL
-     ======================================================= */
 
   .invitation-card {
 
@@ -3746,14 +3188,10 @@ summary::after {
 
   .invitation-card__art {
 
-    min-height:
-      0;
-
     height:
       40vh;
 
-    padding:
-      .6rem;
+    min-height: 0;
 
   }
 
@@ -3765,55 +3203,6 @@ summary::after {
 
   }
 
-
-  .invitation-kicker {
-
-    margin-bottom:
-      .25rem;
-
-    font-size:
-      .62rem;
-
-  }
-
-
-  .invitation-card h1 {
-
-    margin-bottom:
-      .3rem;
-
-    font-size:
-      clamp(2.3rem,13vw,3.4rem);
-
-  }
-
-
-  .invitation-date {
-
-    margin-bottom:
-      .4rem;
-
-  }
-
-
-  .invitation-rule {
-
-    margin:
-      .2rem 0 .6rem;
-
-  }
-
-
-  .invitation-address {
-
-    margin-bottom:
-      .8rem;
-
-  }
-
-
-
-  /* HERO */
 
   .hero {
 
@@ -3829,17 +3218,6 @@ summary::after {
 
     font-size:
       clamp(3.5rem,18vw,5.3rem);
-
-  }
-
-
-
-  /* FOTOS */
-
-  .couple-break {
-
-    padding-inline:
-      1rem;
 
   }
 
@@ -3866,8 +3244,7 @@ summary::after {
     min-height:
       470px;
 
-    margin:
-      0;
+    margin: 0;
 
   }
 
@@ -3882,9 +3259,6 @@ summary::after {
 
   }
 
-
-
-  /* LLOC */
 
   .section-photo {
 
@@ -3905,9 +3279,6 @@ summary::after {
   }
 
 
-
-  /* FINAL */
-
   .closing-copy {
 
     padding:
@@ -3923,20 +3294,12 @@ summary::after {
 
   }
 
-
-  .countdown span {
-
-    font-size:
-      .5rem;
-
-  }
-
 }
 
 
 
 /* =========================================================
-   ACCESSIBILITAT
+   REDUCED MOTION
    ========================================================= */
 
 @media(prefers-reduced-motion:reduce) {
@@ -3964,11 +3327,9 @@ summary::after {
 
   .js .reveal {
 
-    opacity:
-      1;
+    opacity: 1;
 
-    transform:
-      none;
+    transform: none;
 
   }
 
