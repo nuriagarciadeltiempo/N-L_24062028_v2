@@ -430,12 +430,6 @@ h3 {
    MOVIMIENTO DE LA INVITACIÓN SALIENDO DEL SOBRE
    ========================================================= */
 
-/*
-  Cuando aparece sobre_tarjeta_LN.png hacemos
-  un movimiento muy ligero para evitar el efecto
-  "foto estática que aparece de golpe".
-*/
-
 .invitation-gate.is-card-preview
 .envelope-photo-stage {
   transform:
@@ -443,12 +437,6 @@ h3 {
     scale(1.01);
 }
 
-
-/*
-  Después la composición completa sube un poco más.
-  Visualmente da la sensación de que la tarjeta
-  está terminando de salir del sobre.
-*/
 
 .invitation-gate.is-card-lifted
 .envelope-photo-stage {
@@ -461,12 +449,6 @@ h3 {
 
 /* =========================================================
    HANDOFF
-
-   IMPORTANTE:
-   el sobre se desvanece AL MISMO TIEMPO que aparece
-   la invitación HTML.
-
-   Ya no existe un espacio en blanco entre ambas.
    ========================================================= */
 
 .invitation-gate.is-card-handoff
@@ -480,12 +462,6 @@ h3 {
   pointer-events: none;
 }
 
-
-
-/*
-  Al terminar el fundido ya podemos retirar completamente
-  el PNG del sobre.
-*/
 
 .invitation-gate.is-open
 .envelope-photo-stage {
@@ -647,12 +623,6 @@ h3 {
   pointer-events: none;
 }
 
-
-
-/*
-  La tarjeta empieza a aparecer ANTES
-  de que desaparezca por completo sobre_tarjeta_LN.png.
-*/
 
 .invitation-gate.is-card-handoff
 .invitation-card,
@@ -1042,6 +1012,11 @@ h3 {
   display: none;
 
   appearance: none;
+  -webkit-appearance: none;
+
+  position: relative;
+
+  z-index: 1300;
 
   width: 42px;
   height: 42px;
@@ -1053,6 +1028,8 @@ h3 {
   background: transparent;
 
   cursor: pointer;
+
+  touch-action: manipulation;
 }
 
 
@@ -1260,7 +1237,7 @@ main {
 
 
 .hero-date {
-  margin-bottom: 2rem;
+  margin-bottom: 0;
 
   font-size: .95rem;
   font-weight: 600;
@@ -2030,12 +2007,32 @@ summary::after {
   }
 
 
+  /*
+    MENU MÓVIL
+
+    Lo hacemos absolute respecto al header.
+    Esto evita problemas de Safari/iPhone con
+    position: fixed + backdrop-filter.
+  */
+
   .main-nav {
-    position: fixed;
+    position: absolute;
 
-    z-index: 1000;
+    z-index: 1100;
 
-    inset: 0;
+    top: 100%;
+    right: 0;
+    left: 0;
+    bottom: auto;
+
+    width: 100vw;
+
+    min-height:
+      calc(100dvh - var(--header-height));
+
+    padding:
+      2rem 1.5rem
+      max(3rem,env(safe-area-inset-bottom));
 
     transform: none;
 
@@ -2045,8 +2042,20 @@ summary::after {
 
     gap: 1.5rem;
 
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
     background:
-      rgba(250,247,242,.99);
+      rgba(250,247,242,.995);
+
+    border-top:
+      1px solid
+      rgba(31,42,68,.07);
+
+    box-shadow:
+      0 18px 45px
+      rgba(31,42,68,.10);
 
     opacity: 0;
 
@@ -2211,7 +2220,9 @@ summary::after {
 
 
 
-  /* SOBRE */
+  /* =======================================================
+     SOBRE
+     ======================================================= */
 
   .envelope-photo-stage {
     width: 96vw;
@@ -2237,51 +2248,137 @@ summary::after {
 
 
 
-  /* INVITACIÓN FINAL */
+  /* =======================================================
+     INVITACIÓN FINAL
+
+     IMPORTANTE:
+     acuarela y texto son dos bloques separados.
+     ======================================================= */
 
   .invitation-card {
     width:
       calc(100vw - 1rem);
 
     max-height:
-      calc(100vh - 1rem);
+      calc(100dvh - 1rem);
 
-    grid-template-columns:
-      1fr;
+    display: block;
 
+    grid-template-columns: none;
+
+    overflow-x: hidden;
     overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    -webkit-overflow-scrolling: touch;
   }
 
 
   .invitation-card__art {
-    height: 40vh;
+    width: 100%;
 
-    min-height: 0;
+    height:
+      min(50dvh,455px);
 
-    padding: .7rem;
+    min-height: 300px;
+
+    display: block;
+
+    padding:
+      .65rem .65rem 0;
+
+    overflow: hidden;
+
+    background:
+      #F8F5EE;
+  }
+
+
+  .invitation-card__art img {
+    width: 100%;
+    height: 100%;
+
+    max-height: none;
+
+    object-fit: contain;
+    object-position: center;
   }
 
 
   .invitation-card__copy {
+    position: relative;
+
+    z-index: 10;
+
+    width: 100%;
+
+    margin: 0;
+
     padding:
-      1.5rem 1.2rem 1.8rem;
+      1.45rem 1.2rem
+      calc(1.7rem + env(safe-area-inset-bottom));
+
+    background:
+      var(--paper);
+
+    border-top:
+      1px solid
+      rgba(201,162,77,.18);
+  }
+
+
+  .invitation-kicker {
+    margin-bottom: .45rem;
   }
 
 
   .invitation-card h1 {
+    margin-bottom: .45rem;
+
     font-size:
-      clamp(2.3rem,13vw,3.4rem);
+      clamp(2.35rem,12vw,3.2rem);
+  }
+
+
+  .invitation-date {
+    margin-bottom: .7rem;
+  }
+
+
+  .invitation-rule {
+    margin:
+      .15rem 0 .85rem;
+  }
+
+
+  .invitation-address {
+    margin-bottom: 1.3rem;
   }
 
 
 
-  /* HERO */
+  /* =======================================================
+     HERO / PORTADA
+     ======================================================= */
 
   .hero {
+    min-height: auto;
+
     padding:
-      calc(var(--header-height) + 2.5rem)
+      calc(var(--header-height) + 2.8rem)
       1.2rem
-      4rem;
+      2.7rem;
+  }
+
+
+  .hero-grid {
+    gap: 2.4rem;
+  }
+
+
+  .hero-copy {
+    text-align: center;
   }
 
 
@@ -2291,8 +2388,34 @@ summary::after {
   }
 
 
+  .hero-date {
+    margin-bottom: 0;
+  }
 
-  /* FOTOS */
+
+  .hero-art {
+    width: 100%;
+  }
+
+
+  .hero-art__frame {
+    padding: .65rem;
+  }
+
+
+  .hero-art__frame img {
+    width: 100%;
+
+    max-height: none;
+
+    object-fit: contain;
+  }
+
+
+
+  /* =======================================================
+     FOTOS
+     ======================================================= */
 
   .couple-photo--one {
     height: 68vw;
