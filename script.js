@@ -3,10 +3,6 @@ document.addEventListener(
   () => {
 
 
-    /* =====================================================
-       ELEMENTS
-       ===================================================== */
-
     const body =
       document.body;
 
@@ -49,10 +45,6 @@ document.addEventListener(
     const translations = {
 
 
-      /* ===================================================
-         CATALÀ
-         =================================================== */
-
       ca: {
 
 
@@ -61,7 +53,7 @@ document.addEventListener(
 
 
         "gate.open":
-          "Toca el segell per obrir la invitació",
+          "Toca els cors per obrir la invitació",
 
 
         "inv.kicker":
@@ -363,10 +355,6 @@ document.addEventListener(
 
 
 
-      /* ===================================================
-         ESPAÑOL
-         =================================================== */
-
       es: {
 
 
@@ -375,7 +363,7 @@ document.addEventListener(
 
 
         "gate.open":
-          "Toca el sello para abrir la invitación",
+          "Toca los corazones para abrir la invitación",
 
 
         "inv.kicker":
@@ -685,6 +673,7 @@ document.addEventListener(
 
     function getStoredLanguage() {
 
+
       try {
 
         const stored =
@@ -693,23 +682,16 @@ document.addEventListener(
           );
 
 
-        if (
-          stored === "ca" ||
-          stored === "es"
-        ) {
-
-          return stored;
-
-        }
+        return stored === "es"
+          ? "es"
+          : "ca";
 
       } catch (error) {
 
-        /* localStorage no disponible */
+        return "ca";
 
       }
 
-
-      return "ca";
 
     }
 
@@ -718,6 +700,7 @@ document.addEventListener(
     function saveLanguage(
       language
     ) {
+
 
       try {
 
@@ -728,9 +711,10 @@ document.addEventListener(
 
       } catch (error) {
 
-        /* No pasa nada */
+        /* localStorage no disponible */
 
       }
+
 
     }
 
@@ -739,6 +723,7 @@ document.addEventListener(
     function applyLanguage(
       language
     ) {
+
 
       const dictionary =
         translations[language]
@@ -750,14 +735,13 @@ document.addEventListener(
 
 
 
-      /* TEXTOS */
-
       document
         .querySelectorAll(
           "[data-i18n]"
         )
         .forEach(
           element => {
+
 
             const key =
               element.dataset.i18n;
@@ -775,12 +759,11 @@ document.addEventListener(
 
             }
 
+
           }
         );
 
 
-
-      /* ALT DE IMÁGENES */
 
       document
         .querySelectorAll(
@@ -788,6 +771,7 @@ document.addEventListener(
         )
         .forEach(
           element => {
+
 
             const key =
               element.dataset.i18nAlt;
@@ -805,12 +789,11 @@ document.addEventListener(
 
             }
 
+
           }
         );
 
 
-
-      /* ARIA LABELS */
 
       document
         .querySelectorAll(
@@ -819,8 +802,11 @@ document.addEventListener(
         .forEach(
           element => {
 
+
             const key =
-              element.dataset.i18nAriaLabel;
+              element
+                .dataset
+                .i18nAriaLabel;
 
 
             if (
@@ -837,12 +823,11 @@ document.addEventListener(
 
             }
 
+
           }
         );
 
 
-
-      /* BOTÓN ACTIVO */
 
       document
         .querySelectorAll(
@@ -850,6 +835,7 @@ document.addEventListener(
         )
         .forEach(
           button => {
+
 
             const active =
               button.dataset.lang
@@ -869,12 +855,11 @@ document.addEventListener(
               String(active)
             );
 
+
           }
         );
 
 
-
-      /* META DESCRIPTION */
 
       const description =
         document.querySelector(
@@ -898,11 +883,10 @@ document.addEventListener(
         language
       );
 
+
     }
 
 
-
-    /* APLICAR AL CARGAR */
 
     applyLanguage(
       getStoredLanguage()
@@ -910,15 +894,10 @@ document.addEventListener(
 
 
 
-    /*
-     * Click delegado.
-     * Funciona aunque haya dos selectores:
-     * invitación + header.
-     */
-
     document.addEventListener(
       "click",
       event => {
+
 
         const languageButton =
           event.target.closest(
@@ -952,6 +931,7 @@ document.addEventListener(
         applyLanguage(
           language
         );
+
 
       }
     );
@@ -1009,6 +989,7 @@ document.addEventListener(
       invitationCard
     ) {
 
+
       openInvitation.addEventListener(
         "click",
         () => {
@@ -1042,20 +1023,23 @@ document.addEventListener(
           window.setTimeout(
             () => {
 
+
               invitationGate
                 .classList
                 .add(
                   "is-card-rising"
                 );
 
+
             },
-            750
+            700
           );
 
 
 
           window.setTimeout(
             () => {
+
 
               invitationGate
                 .classList
@@ -1076,13 +1060,15 @@ document.addEventListener(
                   preventScroll: true
                 });
 
+
             },
-            2100
+            1900
           );
 
 
         }
       );
+
 
     }
 
@@ -1096,6 +1082,7 @@ document.addEventListener(
       invitationGate &&
       enterSite
     ) {
+
 
       enterSite.addEventListener(
         "click",
@@ -1114,6 +1101,7 @@ document.addEventListener(
             .remove(
               "invitation-locked"
             );
+
 
 
           window.setTimeout(
@@ -1140,6 +1128,7 @@ document.addEventListener(
 
         }
       );
+
 
     }
 
@@ -1257,10 +1246,12 @@ document.addEventListener(
       window.requestAnimationFrame(
         () => {
 
+
           openInvitation
             .focus({
               preventScroll: true
             });
+
 
         }
       );
@@ -1286,7 +1277,7 @@ document.addEventListener(
 
 
     /* =====================================================
-       HEADER AL FER SCROLL
+       HEADER
        ===================================================== */
 
     function updateHeader() {
@@ -1332,6 +1323,7 @@ document.addEventListener(
       nav
     ) {
 
+
       menuToggle.addEventListener(
         "click",
         () => {
@@ -1369,6 +1361,7 @@ document.addEventListener(
         }
       );
 
+
     }
 
 
@@ -1376,10 +1369,12 @@ document.addEventListener(
     navLinks.forEach(
       link => {
 
+
         link.addEventListener(
           "click",
           closeMenu
         );
+
 
       }
     );
@@ -1387,7 +1382,7 @@ document.addEventListener(
 
 
     /* =====================================================
-       FOTOS DE LA SESSIÓ
+       FOTOS
        ===================================================== */
 
     const coupleImages =
@@ -1437,9 +1432,11 @@ document.addEventListener(
           "error",
           () => {
 
+
             setPhotoPlaceholder(
               image
             );
+
 
           }
         );
@@ -1450,9 +1447,11 @@ document.addEventListener(
           image.naturalWidth === 0
         ) {
 
+
           setPhotoPlaceholder(
             image
           );
+
 
         }
 
@@ -1529,10 +1528,12 @@ document.addEventListener(
       revealElements.forEach(
         element => {
 
+
           revealObserver
             .observe(
               element
             );
+
 
         }
       );
@@ -1544,11 +1545,13 @@ document.addEventListener(
       revealElements.forEach(
         element => {
 
+
           element
             .classList
             .add(
               "is-visible"
             );
+
 
         }
       );
