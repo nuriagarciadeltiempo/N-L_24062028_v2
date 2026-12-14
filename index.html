@@ -71,14 +71,20 @@
     href="assets/images/sobre_abierto_LN.png"
   >
 
+  <link
+    rel="preload"
+    as="image"
+    href="assets/images/sobre_tarjeta_LN.png"
+  >
+
 
   <link
     rel="stylesheet"
-    href="styles.css?v=20261214-10"
+    href="styles.css?v=20261214-11"
   >
 
   <script
-    src="script.js?v=20261214-10"
+    src="script.js?v=20261214-11"
     defer
   ></script>
 
@@ -131,7 +137,7 @@
 
 
     <!-- ===================================================
-         ESCENA DEL SOBRE
+         SOBRE FOTOREALISTA
          =================================================== -->
 
     <div
@@ -143,8 +149,6 @@
       <div class="envelope-photo-stack">
 
 
-        <!-- SOBRE CERRADO -->
-
         <img
           class="envelope-frame envelope-frame--closed"
           src="assets/images/sobre_cerrado_LN.png"
@@ -152,8 +156,6 @@
           aria-hidden="true"
         >
 
-
-        <!-- SOBRE ABIERTO -->
 
         <img
           class="envelope-frame envelope-frame--open"
@@ -163,97 +165,13 @@
         >
 
 
-
-        <!-- =================================================
-             LA INVITACIÓN REAL
-
-             Esta misma tarjeta sale del sobre y termina
-             convirtiéndose en la invitación completa.
-             ================================================= -->
-
-        <article
-          class="invitation-card"
-          id="invitation-card"
+        <img
+          class="envelope-frame envelope-frame--card"
+          src="assets/images/sobre_tarjeta_LN.png"
+          alt=""
           aria-hidden="true"
-          inert
         >
 
-
-          <div class="invitation-card__art">
-
-            <img
-              src="assets/images/torre-en-bru-watercolor.png"
-              alt="Aquarel·la de Torre d'en Bru"
-              data-i18n-alt="invitation.art.alt"
-            >
-
-          </div>
-
-
-          <div class="invitation-card__copy">
-
-
-            <p
-              class="invitation-kicker"
-              data-i18n="inv.kicker"
-            >
-              Ens casem
-            </p>
-
-
-            <h1>
-              Luis <em>&</em> Núria
-            </h1>
-
-
-            <p
-              class="invitation-date"
-              data-i18n="inv.date"
-            >
-              24 de juny de 2028
-            </p>
-
-
-            <div class="invitation-rule"></div>
-
-
-            <p class="invitation-place">
-              Casa Rural Torre d'en Bru
-            </p>
-
-
-            <p class="invitation-address">
-              Ctra. Barcelona, s/n
-              <br>
-              08500 Vic, Barcelona
-            </p>
-
-
-            <button
-              class="button button--primary invitation-enter"
-              id="enter-site"
-              type="button"
-            >
-
-              <span data-i18n="inv.enter">
-                Descobriu la celebració
-              </span>
-
-              <span aria-hidden="true">
-                →
-              </span>
-
-            </button>
-
-
-          </div>
-
-
-        </article>
-
-
-
-        <!-- BOTÓN INVISIBLE SOBRE EL SELLO -->
 
         <button
           class="envelope-click-target"
@@ -282,6 +200,92 @@
 
 
     </div>
+
+
+
+    <!-- ===================================================
+         INVITACIÓ COMPLETA
+         =================================================== -->
+
+    <article
+      class="invitation-card"
+      id="invitation-card"
+      aria-hidden="true"
+    >
+
+
+      <div class="invitation-card__art">
+
+        <img
+          src="assets/images/torre-en-bru-watercolor.png"
+          alt="Aquarel·la de Torre d'en Bru"
+          data-i18n-alt="invitation.art.alt"
+        >
+
+      </div>
+
+
+
+      <div class="invitation-card__copy">
+
+
+        <p
+          class="invitation-kicker"
+          data-i18n="inv.kicker"
+        >
+          Ens casem
+        </p>
+
+
+        <h1>
+          Luis <em>&</em> Núria
+        </h1>
+
+
+        <p
+          class="invitation-date"
+          data-i18n="inv.date"
+        >
+          24 de juny de 2028
+        </p>
+
+
+        <div class="invitation-rule"></div>
+
+
+        <p class="invitation-place">
+          Casa Rural Torre d'en Bru
+        </p>
+
+
+        <p class="invitation-address">
+          Ctra. Barcelona, s/n
+          <br>
+          08500 Vic, Barcelona
+        </p>
+
+
+        <button
+          class="button button--primary invitation-enter"
+          id="enter-site"
+          type="button"
+        >
+
+          <span data-i18n="inv.enter">
+            Descobriu la celebració
+          </span>
+
+          <span aria-hidden="true">
+            →
+          </span>
+
+        </button>
+
+
+      </div>
+
+
+    </article>
 
 
   </section>
