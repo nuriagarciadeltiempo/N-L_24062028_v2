@@ -106,7 +106,7 @@ textarea {
 
 
 /* =========================================================
-   TIPOGRAFIA
+   TIPOGRAFÍA
    ========================================================= */
 
 h1,
@@ -303,11 +303,10 @@ h3 {
 
 
 /* =========================================================
-   INVITACIÓ
+   PANTALLA DE INVITACIÓN
    ========================================================= */
 
 .invitation-gate {
-
   position: fixed;
 
   z-index: 5000;
@@ -327,8 +326,8 @@ h3 {
   isolation: isolate;
 
   transition:
-    opacity .7s ease,
-    visibility .7s ease;
+    opacity .6s ease,
+    visibility .6s ease;
 }
 
 
@@ -352,22 +351,25 @@ h3 {
       rgba(31,42,68,.01) 0 1px,
       transparent 1px 5px
     ),
+
     radial-gradient(
       circle at 50% 40%,
       rgba(255,255,255,.55),
       transparent 52%
     ),
+
     var(--ivory);
 }
 
 
 
 /* =========================================================
-   SOBRE FOTOREALISTA
+   SOBRE
 
-   IMPORTANTE:
-   Los cambios entre los PNG son rápidos para evitar
-   que se vean dos sobres superpuestos.
+   IMPORTANTÍSIMO:
+   hidden = display:none.
+
+   Así nunca pueden verse dos imágenes simultáneamente.
    ========================================================= */
 
 .envelope-photo-stage {
@@ -381,14 +383,17 @@ h3 {
   align-items: center;
   justify-content: center;
 
+  opacity: 1;
+
+  transform: none;
+
+  transition:
+    opacity .20s ease,
+    transform .20s ease;
+
   will-change:
     opacity,
     transform;
-
-  transition:
-    opacity .38s ease,
-    transform .55s
-    cubic-bezier(.22,.75,.22,1);
 }
 
 
@@ -414,215 +419,56 @@ h3 {
 
   pointer-events: none;
 
-  /*
-    MUY IMPORTANTE:
-    aquí NO hacemos movimientos ni blur al cambiar
-    de una imagen a otra.
-  */
-  transition:
-    opacity .14s ease;
-
-  will-change: opacity;
-}
-
-
-
-/* =========================================================
-   1 · SOBRE CERRADO
-   ========================================================= */
-
-.envelope-frame--closed {
-  z-index: 5;
-
-  opacity: 1;
-
   transform: none;
 
   filter: none;
 }
 
 
-.envelope-frame--open {
-  z-index: 5;
+/*
+  Esto gana incluso al img { display:block } global.
+*/
 
-  opacity: 0;
-
-  transform: none;
-
-  filter: none;
-}
-
-
-.envelope-frame--card {
-  z-index: 5;
-
-  opacity: 0;
-
-  transform: none;
-
-  filter: none;
+.envelope-frame[hidden] {
+  display: none !important;
 }
 
 
 
 /* =========================================================
-   2 · SOBRE ABIERTO
+   EL SOBRE DESAPARECE
 
-   Cambiamos del cerrado al abierto rápidamente.
-   No dejamos ambos visibles durante un segundo.
+   Primero desaparece TODO el PNG.
+   La invitación final todavía NO está visible.
    ========================================================= */
 
-.invitation-gate.is-envelope-open
-.envelope-frame--closed {
-  opacity: 0;
-}
-
-
-.invitation-gate.is-envelope-open
-.envelope-frame--open {
-  opacity: 1;
-}
-
-
-.invitation-gate.is-envelope-open
-.envelope-frame--card {
-  opacity: 0;
-}
-
-
-
-/* =========================================================
-   3 · SOBRE + TARJETA
-
-   Cuando aparece sobre_tarjeta_LN.png,
-   el sobre abierto desaparece AL MISMO TIEMPO.
-
-   Así nunca vemos dos sobres.
-   ========================================================= */
-
-.invitation-gate.is-card-preview
-.envelope-frame--closed {
-  opacity: 0;
-}
-
-
-.invitation-gate.is-card-preview
-.envelope-frame--open {
-  opacity: 0;
-}
-
-
-.invitation-gate.is-card-preview
-.envelope-frame--card {
-  opacity: 1;
-}
-
-
-
-/* =========================================================
-   4 · TARJETA ASENTADA
-
-   El paso is-card-settled se mantiene porque forma
-   parte de los tiempos antiguos del JS, pero visualmente
-   seguimos mostrando únicamente sobre_tarjeta_LN.png.
-   ========================================================= */
-
-.invitation-gate.is-card-settled
-.envelope-frame--closed {
-  opacity: 0;
-}
-
-
-.invitation-gate.is-card-settled
-.envelope-frame--open {
-  opacity: 0;
-}
-
-
-.invitation-gate.is-card-settled
-.envelope-frame--card {
-  opacity: 1;
-}
-
-
-
-/* =========================================================
-   5 · TARJETA SUBIENDO
-
-   Aquí sí podemos mover la imagen, porque ya solo existe
-   UNA imagen visible.
-   ========================================================= */
-
-.invitation-gate.is-card-lifted
-.envelope-frame--closed,
-.invitation-gate.is-card-lifted
-.envelope-frame--open {
-  opacity: 0;
-}
-
-
-.invitation-gate.is-card-lifted
-.envelope-frame--card {
-  opacity: 1;
-
-  transform:
-    translateY(-5%)
-    scale(1.018);
-
-  transition:
-    opacity .14s ease,
-    transform .85s
-    cubic-bezier(.16,.78,.2,1);
-}
-
-
-
-/* =========================================================
-   6 · PASO A LA INVITACIÓN COMPLETA
-   ========================================================= */
-
-.invitation-gate.is-open
+.invitation-gate.is-envelope-gone
 .envelope-photo-stage {
   opacity: 0;
 
   transform:
-    translateY(3vh)
-    scale(.975);
+    translateY(-1%)
+    scale(1.005);
 
   pointer-events: none;
-
-  transition:
-    opacity .35s ease,
-    transform .5s
-    cubic-bezier(.22,.75,.22,1);
 }
 
+
+
+/*
+  Cuando ya mostramos la invitación final,
+  directamente quitamos el escenario del sobre.
+*/
 
 .invitation-gate.is-open
-.invitation-card {
-  transition-delay: .12s;
+.envelope-photo-stage {
+  display: none;
 }
 
 
 
 /* =========================================================
-   RESET
-   ========================================================= */
-
-.invitation-gate.is-resetting
-.envelope-frame,
-
-.invitation-gate.is-resetting
-.envelope-photo-stage,
-
-.invitation-gate.is-resetting
-.invitation-card {
-  transition: none !important;
-}
-
-
-/* =========================================================
-   CLICK SOBRE CORAZONES
+   BOTÓN INVISIBLE SOBRE LOS CORAZONES
    ========================================================= */
 
 .envelope-click-target {
@@ -671,7 +517,7 @@ h3 {
   text-align: center;
 
   transition:
-    opacity .3s ease;
+    opacity .18s ease;
 }
 
 
@@ -703,7 +549,9 @@ h3 {
 
 
 /* =========================================================
-   INVITACIÓN COMPLETA
+   INVITACIÓN FINAL
+
+   NO aparece hasta que el sobre ha desaparecido.
    ========================================================= */
 
 .invitation-card {
@@ -745,14 +593,16 @@ h3 {
 
   visibility: hidden;
 
+  pointer-events: none;
+
   transform:
-    translate(-50%,-42%)
-    scale(.95);
+    translate(-50%,-46%)
+    scale(.975);
 
   transition:
-    opacity .75s ease,
-    visibility .75s ease,
-    transform .9s
+    opacity .32s ease,
+    visibility .32s ease,
+    transform .38s
     cubic-bezier(.2,.8,.2,1);
 }
 
@@ -779,6 +629,8 @@ h3 {
   opacity: 1;
 
   visibility: visible;
+
+  pointer-events: auto;
 
   transform:
     translate(-50%,-50%)
@@ -898,6 +750,20 @@ h3 {
     var(--muted);
 
   font-size: .86rem;
+}
+
+
+
+/* =========================================================
+   RESET DE LA INVITACIÓN
+   ========================================================= */
+
+.invitation-gate.is-resetting
+.envelope-photo-stage,
+
+.invitation-gate.is-resetting
+.invitation-card {
+  transition: none !important;
 }
 
 
@@ -1652,7 +1518,6 @@ main {
 .timeline-flower::before,
 .timeline-flower::after {
   display: none !important;
-
   content: none !important;
 }
 
@@ -1878,7 +1743,6 @@ summary::-webkit-details-marker {
   position: absolute;
 
   right: .2rem;
-
   top: 50%;
 
   transform:
@@ -2206,7 +2070,6 @@ summary::after {
 
   .couple-photo--closing {
     min-height: 620px;
-
     height: 70vw;
   }
 
@@ -2316,10 +2179,15 @@ summary::after {
 
 
 
-  /* SOBRE E INVITACIÓN */
+  /* SOBRE */
 
   .envelope-photo-stage {
     width: 96vw;
+  }
+
+
+  .envelope-photo-stack {
+    aspect-ratio: 2 / 1;
   }
 
 
@@ -2330,9 +2198,14 @@ summary::after {
 
 
   .open-hint {
+    margin-top: .2rem;
+
     font-size: 1rem;
   }
 
+
+
+  /* INVITACIÓN FINAL */
 
   .invitation-card {
     width:
@@ -2352,12 +2225,20 @@ summary::after {
     height: 40vh;
 
     min-height: 0;
+
+    padding: .7rem;
   }
 
 
   .invitation-card__copy {
     padding:
       1.5rem 1.2rem 1.8rem;
+  }
+
+
+  .invitation-card h1 {
+    font-size:
+      clamp(2.3rem,13vw,3.4rem);
   }
 
 
