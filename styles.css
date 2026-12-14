@@ -5,6 +5,7 @@
 :root {
 
   --pink: #E8B7C8;
+
   --navy: #1F2A44;
   --navy-light: #2C3B5D;
   --navy-dark: #151E33;
@@ -23,7 +24,7 @@
   --muted: #697084;
 
   --line:
-    rgba(31, 42, 68, .14);
+    rgba(31,42,68,.14);
 
   --font-display:
     "Playfair Display",
@@ -39,7 +40,7 @@
     1180px;
 
   --section-space:
-    clamp(5rem, 9vw, 8rem);
+    clamp(5rem,9vw,8rem);
 
   --header-height:
     100px;
@@ -96,8 +97,6 @@ body.invitation-locked {
 }
 
 
-/* Oculta completamente la web mientras el sobre está cerrado */
-
 body.invitation-locked .site-header,
 body.invitation-locked main,
 body.invitation-locked .site-footer {
@@ -139,7 +138,7 @@ textarea {
 
 
 /* =========================================================
-   TIPOGRAFÍA
+   TIPOGRAFIA
    ========================================================= */
 
 h1,
@@ -175,7 +174,7 @@ h2 {
     1.3rem;
 
   font-size:
-    clamp(2.8rem, 6vw, 5.3rem);
+    clamp(2.8rem,6vw,5.3rem);
 
   letter-spacing:
     -.045em;
@@ -189,7 +188,7 @@ h3 {
     .7rem;
 
   font-size:
-    clamp(1.55rem, 3vw, 2rem);
+    clamp(1.55rem,3vw,2rem);
 
 }
 
@@ -233,7 +232,7 @@ h3 {
     var(--muted);
 
   font-size:
-    clamp(1.08rem, 2vw, 1.25rem);
+    clamp(1.08rem,2vw,1.25rem);
 
 }
 
@@ -263,7 +262,7 @@ h3 {
 
 
 /* =========================================================
-   BOTONES
+   BOTONS
    ========================================================= */
 
 .button {
@@ -375,7 +374,111 @@ h3 {
 
 
 /* =========================================================
-   INVITACIÓN DE ENTRADA
+   SELECTOR DE IDIOMA
+   ========================================================= */
+
+.language-switch {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    .38rem;
+
+  color:
+    rgba(31,42,68,.45);
+
+  font-size:
+    .67rem;
+
+  font-weight:
+    600;
+
+  letter-spacing:
+    .12em;
+
+}
+
+
+.language-switch button {
+
+  padding:
+    .25rem
+    .08rem;
+
+  border:
+    0;
+
+  border-bottom:
+    1px solid
+    transparent;
+
+  background:
+    transparent;
+
+  color:
+    rgba(31,42,68,.42);
+
+  cursor:
+    pointer;
+
+  font-size:
+    inherit;
+
+  font-weight:
+    600;
+
+  letter-spacing:
+    inherit;
+
+  transition:
+    color .2s ease,
+    border-color .2s ease;
+
+}
+
+
+.language-switch button:hover {
+
+  color:
+    var(--navy);
+
+}
+
+
+.language-switch button.is-active {
+
+  border-bottom-color:
+    var(--gold);
+
+  color:
+    var(--navy);
+
+}
+
+
+.language-switch--gate {
+
+  position:
+    absolute;
+
+  z-index:
+    50;
+
+  top:
+    26px;
+
+  right:
+    32px;
+
+}
+
+
+/* =========================================================
+   INVITACIÓ
    ========================================================= */
 
 .invitation-gate {
@@ -471,10 +574,10 @@ h3 {
     relative;
 
   width:
-    min(700px, 92vw);
+    min(700px,92vw);
 
   height:
-    min(475px, 66vw);
+    min(475px,66vw);
 
   min-height:
     320px;
@@ -516,7 +619,7 @@ h3 {
 
 
 /* =========================================================
-   PARTE TRASERA
+   PART POSTERIOR
    ========================================================= */
 
 .envelope-back {
@@ -570,7 +673,7 @@ h3 {
 
 
 /* =========================================================
-   TARJETA DENTRO DEL SOBRE
+   TARGETA DINS DEL SOBRE
    ========================================================= */
 
 .envelope-letter-preview {
@@ -743,7 +846,7 @@ h3 {
 
 
 /* =========================================================
-   FRONTALES DEL SOBRE
+   FRONTAL DEL SOBRE
    ========================================================= */
 
 .envelope-front {
@@ -900,7 +1003,7 @@ h3 {
 
 
 /* =========================================================
-   SELLO
+   SEGELL
    ========================================================= */
 
 .wax-seal {
@@ -924,7 +1027,7 @@ h3 {
     84px;
 
   transform:
-    translate(-50%, -5%);
+    translate(-50%,-5%);
 
   display:
     grid;
@@ -1030,7 +1133,7 @@ h3 {
 .wax-seal:hover {
 
   transform:
-    translate(-50%, -5%)
+    translate(-50%,-5%)
     scale(1.045);
 
 }
@@ -1071,7 +1174,7 @@ h3 {
 
 
 /* =========================================================
-   TEXTO ABRIR
+   TEXT OBRIR
    ========================================================= */
 
 .open-hint {
@@ -1116,7 +1219,7 @@ h3 {
 
 
 /* =========================================================
-   ANIMACIÓN DEL SOBRE
+   ANIMACIÓ SOBRE
    ========================================================= */
 
 .invitation-gate.is-opening
@@ -1150,7 +1253,7 @@ h3 {
     0;
 
   transform:
-    translate(-50%, -5%)
+    translate(-50%,-5%)
     scale(.78);
 
   pointer-events:
@@ -1194,7 +1297,7 @@ h3 {
 
 
 /* =========================================================
-   TARJETA ABIERTA
+   INVITACIÓ OBERTA
    ========================================================= */
 
 .invitation-card {
@@ -1250,7 +1353,7 @@ h3 {
     hidden;
 
   transform:
-    translate(-50%, -42%)
+    translate(-50%,-42%)
     scale(.95);
 
   transition:
@@ -1295,7 +1398,7 @@ h3 {
     visible;
 
   transform:
-    translate(-50%, -50%)
+    translate(-50%,-50%)
     scale(1);
 
 }
@@ -1356,7 +1459,7 @@ h3 {
     center;
 
   padding:
-    clamp(2.5rem, 5vw, 4.5rem);
+    clamp(2.5rem,5vw,4.5rem);
 
   text-align:
     center;
@@ -1410,7 +1513,7 @@ h3 {
     .6rem;
 
   font-size:
-    clamp(2.8rem, 5vw, 4.7rem);
+    clamp(2.8rem,5vw,4.7rem);
 
   letter-spacing:
     -.04em;
@@ -1520,8 +1623,8 @@ h3 {
   align-items:
     center;
 
-  justify-content:
-    space-between;
+  gap:
+    2rem;
 
   padding:
     8px
@@ -1533,6 +1636,9 @@ h3 {
   border-bottom:
     1px solid
     rgba(31,42,68,.07);
+
+  -webkit-backdrop-filter:
+    blur(12px);
 
   backdrop-filter:
     blur(12px);
@@ -1556,6 +1662,10 @@ h3 {
 }
 
 
+/* =========================================================
+   LOGO HEADER
+   ========================================================= */
+
 .brand {
 
   display:
@@ -1564,8 +1674,20 @@ h3 {
   align-items:
     center;
 
-  text-decoration:
-    none;
+  flex-shrink:
+    0;
+
+  padding:
+    0;
+
+  border:
+    0;
+
+  background:
+    transparent;
+
+  cursor:
+    pointer;
 
 }
 
@@ -1583,7 +1705,16 @@ h3 {
 
   transition:
     width .25s ease,
-    height .25s ease;
+    height .25s ease,
+    transform .2s ease;
+
+}
+
+
+.brand:hover .brand-logo {
+
+  transform:
+    scale(1.04);
 
 }
 
@@ -1601,7 +1732,7 @@ h3 {
 
 
 /* =========================================================
-   NAVEGACIÓN
+   NAVEGACIÓ
    ========================================================= */
 
 .main-nav {
@@ -1613,7 +1744,10 @@ h3 {
     center;
 
   gap:
-    clamp(.9rem,2vw,1.5rem);
+    clamp(.8rem,1.7vw,1.4rem);
+
+  margin-left:
+    auto;
 
 }
 
@@ -1624,13 +1758,13 @@ h3 {
     relative;
 
   font-size:
-    .72rem;
+    .7rem;
 
   font-weight:
     600;
 
   letter-spacing:
-    .14em;
+    .12em;
 
   text-decoration:
     none;
@@ -1683,7 +1817,34 @@ h3 {
 
 
 /* =========================================================
-   MENÚ MÓVIL
+   ACCIONS HEADER
+   ========================================================= */
+
+.header-actions {
+
+  position:
+    relative;
+
+  z-index:
+    1200;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    .9rem;
+
+  flex-shrink:
+    0;
+
+}
+
+
+/* =========================================================
+   MENÚ MÒBIL
    ========================================================= */
 
 .menu-toggle {
@@ -1695,7 +1856,7 @@ h3 {
     relative;
 
   z-index:
-    1100;
+    1200;
 
   width:
     46px;
@@ -1867,7 +2028,7 @@ main {
 
 
 /* =========================================================
-   ANIMACIONES DE SCROLL
+   ANIMACIONS SCROLL
    ========================================================= */
 
 .js .reveal {
@@ -1990,7 +2151,7 @@ main {
 .hero-date {
 
   margin-bottom:
-    1.8rem;
+    2rem;
 
   font-size:
     .95rem;
@@ -2038,45 +2199,196 @@ main {
 
 
 /* =========================================================
-   COUNTDOWN
+   FOTOS SESSIÓ DE PARELLA
    ========================================================= */
 
-.countdown {
+.couple-break {
 
-  display:
-    grid;
+  position:
+    relative;
 
-  grid-template-columns:
-    repeat(4,1fr);
+  padding:
+    clamp(2.5rem,6vw,5.5rem)
+    24px;
 
-  max-width:
-    520px;
-
-  margin:
-    0
-    0
-    2rem;
-
-  border-top:
-    1px solid
-    var(--line);
-
-  border-bottom:
-    1px solid
-    var(--line);
+  background:
+    var(--ivory);
 
 }
 
 
-.countdown div {
+.couple-break--wide {
+
+  padding-top:
+    clamp(3rem,7vw,6rem);
+
+  padding-bottom:
+    clamp(3rem,7vw,6rem);
+
+}
+
+
+.couple-photo {
+
+  position:
+    relative;
+
+  overflow:
+    hidden;
+
+  margin:
+    0;
+
+  background:
+
+    linear-gradient(
+      135deg,
+      #EEE8DE,
+      #F8F5EF
+    );
+
+  box-shadow:
+    0 24px 60px
+    rgba(31,42,68,.10);
+
+}
+
+
+.couple-photo img {
+
+  width:
+    100%;
+
+  height:
+    100%;
+
+  display:
+    block;
+
+  object-fit:
+    cover;
+
+}
+
+
+.couple-photo--one {
+
+  width:
+    min(1180px,100%);
+
+  height:
+    clamp(380px,55vw,650px);
+
+  margin-inline:
+    auto;
+
+}
+
+
+.couple-photo--one img {
+
+  object-position:
+    center center;
+
+}
+
+
+.couple-break--editorial {
+
+  overflow:
+    hidden;
+
+  padding-top:
+    clamp(5rem,9vw,8rem);
+
+  padding-bottom:
+    clamp(5rem,9vw,8rem);
+
+  background:
+    var(--paper);
+
+}
+
+
+.couple-break__inner {
+
+  width:
+    min(1180px,100%);
+
+  margin-inline:
+    auto;
+
+}
+
+
+.couple-photo--two {
+
+  width:
+    min(720px,72vw);
+
+  height:
+    clamp(520px,68vw,820px);
+
+  margin-left:
+    auto;
+
+  margin-right:
+    6%;
+
+}
+
+
+.couple-photo--two::before {
+
+  content:
+    "";
+
+  position:
+    absolute;
+
+  z-index:
+    2;
+
+  inset:
+    14px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.58);
+
+  pointer-events:
+    none;
+
+}
+
+
+.couple-photo--two img {
+
+  object-position:
+    center center;
+
+}
+
+
+.couple-photo__placeholder {
+
+  position:
+    absolute;
+
+  inset:
+    0;
+
+  display:
+    none;
+
+  place-items:
+    center;
+
+  align-content:
+    center;
 
   padding:
-    .9rem
-    .4rem;
-
-  border-right:
-    1px solid
-    var(--line);
+    2rem;
 
   text-align:
     center;
@@ -2084,53 +2396,48 @@ main {
 }
 
 
-.countdown div:last-child {
+.couple-photo__placeholder span {
 
-  border-right:
-    0;
-
-}
-
-
-.countdown strong {
-
-  display:
-    block;
+  color:
+    var(--gold);
 
   font-family:
     var(--font-display);
 
   font-size:
-    clamp(1.9rem,4vw,2.6rem);
-
-  font-weight:
-    500;
-
-  line-height:
-    1;
+    3.2rem;
 
 }
 
 
-.countdown span {
+.couple-photo__placeholder p {
 
-  display:
-    block;
-
-  margin-top:
-    .25rem;
+  margin:
+    .5rem 0 0;
 
   color:
     var(--muted);
 
   font-size:
-    .6rem;
+    .7rem;
+
+  font-weight:
+    600;
 
   letter-spacing:
-    .13em;
+    .15em;
 
   text-transform:
     uppercase;
+
+}
+
+
+.couple-photo.is-placeholder
+.couple-photo__placeholder {
+
+  display:
+    grid;
 
 }
 
@@ -2227,7 +2534,7 @@ main {
 
 
 /* =========================================================
-   LUGAR
+   LLOC
    ========================================================= */
 
 .section--place {
@@ -2248,6 +2555,13 @@ main {
 
   object-fit:
     cover;
+
+  object-position:
+    center center;
+
+  box-shadow:
+    0 22px 55px
+    rgba(31,42,68,.10);
 
 }
 
@@ -2273,7 +2587,7 @@ main {
 
 
 /* =========================================================
-   REGALO
+   REGAL
    ========================================================= */
 
 .section--gift {
@@ -2431,13 +2745,85 @@ main {
 
 
 /* =========================================================
-   RSVP
+   FINAL · FOTO + COMPTE ENRERE + RSVP
    ========================================================= */
 
-.section--rsvp {
+.section--closing {
+
+  padding:
+    0;
 
   background:
     #F2F5F5;
+
+}
+
+
+.closing-grid {
+
+  width:
+    min(1400px,100%);
+
+  min-height:
+    760px;
+
+  margin-inline:
+    auto;
+
+  display:
+    grid;
+
+  grid-template-columns:
+    1.05fr .95fr;
+
+  align-items:
+    stretch;
+
+}
+
+
+.couple-photo--closing {
+
+  width:
+    100%;
+
+  min-height:
+    760px;
+
+  box-shadow:
+    none;
+
+}
+
+
+.couple-photo--closing img {
+
+  object-position:
+    center center;
+
+}
+
+
+.closing-copy {
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  padding:
+    clamp(4rem,7vw,7rem)
+    clamp(2rem,6vw,6rem);
+
+  text-align:
+    center;
 
 }
 
@@ -2457,6 +2843,129 @@ main {
 
   object-fit:
     contain;
+
+}
+
+
+.countdown-intro {
+
+  margin:
+    2.2rem
+    0
+    .9rem;
+
+  color:
+    var(--olive-dark);
+
+  font-family:
+    var(--font-display);
+
+  font-size:
+    1.1rem;
+
+  font-style:
+    italic;
+
+}
+
+
+/* =========================================================
+   COUNTDOWN
+   ========================================================= */
+
+.countdown {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    repeat(4,1fr);
+
+  width:
+    100%;
+
+  max-width:
+    520px;
+
+  margin:
+    0
+    auto
+    2.2rem;
+
+  border-top:
+    1px solid
+    var(--line);
+
+  border-bottom:
+    1px solid
+    var(--line);
+
+}
+
+
+.countdown div {
+
+  padding:
+    .95rem
+    .4rem;
+
+  border-right:
+    1px solid
+    var(--line);
+
+  text-align:
+    center;
+
+}
+
+
+.countdown div:last-child {
+
+  border-right:
+    0;
+
+}
+
+
+.countdown strong {
+
+  display:
+    block;
+
+  font-family:
+    var(--font-display);
+
+  font-size:
+    clamp(1.9rem,4vw,2.7rem);
+
+  font-weight:
+    500;
+
+  line-height:
+    1;
+
+}
+
+
+.countdown span {
+
+  display:
+    block;
+
+  margin-top:
+    .3rem;
+
+  color:
+    var(--muted);
+
+  font-size:
+    .58rem;
+
+  letter-spacing:
+    .13em;
+
+  text-transform:
+    uppercase;
 
 }
 
@@ -2484,22 +2993,49 @@ main {
 }
 
 
-.footer-text-link {
+.site-footer p {
+
+  margin:
+    1rem 0 0;
+
+  color:
+    var(--muted);
+
+  font-size:
+    .78rem;
+
+  letter-spacing:
+    .08em;
+
+}
+
+
+.footer-invitation-link {
+
+  padding:
+    0;
+
+  border:
+    0;
+
+  border-bottom:
+    1px solid
+    var(--navy);
+
+  background:
+    transparent;
 
   color:
     var(--navy);
 
+  cursor:
+    pointer;
+
+  font-family:
+    var(--font-display);
+
   font-size:
-    1rem;
-
-  font-weight:
-    700;
-
-  text-decoration:
-    underline;
-
-  text-underline-offset:
-    4px;
+    1.05rem;
 
 }
 
@@ -2508,12 +3044,20 @@ main {
    TABLET
    ========================================================= */
 
-@media (max-width:900px) {
+@media(max-width:900px) {
 
   :root {
 
     --header-height:
       78px;
+
+  }
+
+
+  .site-header {
+
+    gap:
+      .8rem;
 
   }
 
@@ -2557,6 +3101,9 @@ main {
     gap:
       1.4rem;
 
+    margin:
+      0;
+
     background:
       rgba(250,247,242,.99);
 
@@ -2565,6 +3112,9 @@ main {
 
     visibility:
       hidden;
+
+    pointer-events:
+      none;
 
     transform:
       translateY(-12px);
@@ -2584,6 +3134,9 @@ main {
 
     visibility:
       visible;
+
+    pointer-events:
+      auto;
 
     transform:
       none;
@@ -2635,14 +3188,6 @@ main {
   }
 
 
-  .countdown {
-
-    margin-inline:
-      auto;
-
-  }
-
-
   .hero-art {
 
     width:
@@ -2665,7 +3210,45 @@ main {
   .section-photo {
 
     height:
-      460px;
+      440px;
+
+  }
+
+
+  .couple-photo--two {
+
+    width:
+      min(650px,85vw);
+
+    margin-inline:
+      auto;
+
+  }
+
+
+  .closing-grid {
+
+    grid-template-columns:
+      1fr;
+
+  }
+
+
+  .couple-photo--closing {
+
+    min-height:
+      620px;
+
+    height:
+      70vw;
+
+  }
+
+
+  .closing-copy {
+
+    min-height:
+      600px;
 
   }
 
@@ -2692,10 +3275,10 @@ main {
 
 
 /* =========================================================
-   MÓVIL
+   MÒBIL
    ========================================================= */
 
-@media (max-width:620px) {
+@media(max-width:620px) {
 
   h2 {
 
@@ -2709,6 +3292,56 @@ main {
 
     padding-inline:
       1.2rem;
+
+  }
+
+
+  .site-header {
+
+    padding:
+      6px
+      14px;
+
+  }
+
+
+  .header-actions {
+
+    gap:
+      .25rem;
+
+  }
+
+
+  .language-switch--header {
+
+    gap:
+      .25rem;
+
+    font-size:
+      .61rem;
+
+  }
+
+
+  .language-switch--gate {
+
+    top:
+      18px;
+
+    right:
+      18px;
+
+  }
+
+
+  /* INVITACIÓ */
+
+
+  .invitation-gate {
+
+    padding:
+      1rem;
 
   }
 
@@ -2796,7 +3429,7 @@ main {
       0;
 
     height:
-      42vh;
+      40vh;
 
     padding:
       .6rem;
@@ -2876,6 +3509,9 @@ main {
   }
 
 
+  /* HERO */
+
+
   .hero {
 
     padding:
@@ -2894,28 +3530,54 @@ main {
   }
 
 
-  .countdown {
+  /* FOTOS */
+
+
+  .couple-break {
+
+    padding-inline:
+      1rem;
+
+  }
+
+
+  .couple-photo--one {
+
+    height:
+      68vw;
+
+    min-height:
+      330px;
+
+  }
+
+
+  .couple-photo--two {
 
     width:
       100%;
 
-  }
+    height:
+      125vw;
 
-
-  .countdown strong {
-
-    font-size:
-      1.65rem;
+    min-height:
+      470px;
 
   }
 
 
-  .countdown span {
+  .couple-photo--closing {
 
-    font-size:
-      .52rem;
+    min-height:
+      500px;
+
+    height:
+      125vw;
 
   }
+
+
+  /* TIMELINE */
 
 
   .timeline-item {
@@ -2937,6 +3599,9 @@ main {
   }
 
 
+  /* LLOC */
+
+
   .section-photo {
 
     height:
@@ -2956,6 +3621,21 @@ main {
   }
 
 
+  /* FINAL */
+
+
+  .closing-copy {
+
+    min-height:
+      auto;
+
+    padding:
+      5rem
+      1.3rem;
+
+  }
+
+
   .rsvp-mark {
 
     width:
@@ -2966,14 +3646,41 @@ main {
 
   }
 
+
+  .countdown {
+
+    width:
+      100%;
+
+  }
+
+
+  .countdown strong {
+
+    font-size:
+      1.7rem;
+
+  }
+
+
+  .countdown span {
+
+    font-size:
+      .5rem;
+
+    letter-spacing:
+      .09em;
+
+  }
+
 }
 
 
 /* =========================================================
-   ACCESIBILIDAD
+   ACCESSIBILITAT
    ========================================================= */
 
-@media (prefers-reduced-motion:reduce) {
+@media(prefers-reduced-motion:reduce) {
 
   html {
 
