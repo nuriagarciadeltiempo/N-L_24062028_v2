@@ -3,6 +3,10 @@ document.addEventListener(
   () => {
 
 
+    /* =====================================================
+       ELEMENTS
+       ===================================================== */
+
     const body =
       document.body;
 
@@ -45,11 +49,15 @@ document.addEventListener(
     const translations = {
 
 
+      /* =========================
+         CATALÀ
+         ========================= */
+
       ca: {
 
 
         "meta.description":
-          "Casament de Núria i Luis · 24 de juny de 2028 · Torre d'en Bru, Vic",
+          "Casament de Luis i Núria · 24 de juny de 2028 · Torre d'en Bru, Vic",
 
 
         "gate.open":
@@ -125,15 +133,15 @@ document.addEventListener(
 
 
         "photo.one.alt":
-          "Núria i Luis durant la seva sessió de parella",
+          "Luis i Núria durant la seva sessió de parella",
 
 
         "photo.two.alt":
-          "Núria i Luis durant la seva sessió de parella",
+          "Luis i Núria durant la seva sessió de parella",
 
 
         "photo.three.alt":
-          "Núria i Luis durant la seva sessió de parella",
+          "Luis i Núria durant la seva sessió de parella",
 
 
         "plan.eyebrow":
@@ -333,7 +341,7 @@ document.addEventListener(
 
 
         "footer.date":
-          "Núria i Luis · 24 de juny de 2028",
+          "Luis i Núria · 24 de juny de 2028",
 
 
         "invitation.art.alt":
@@ -355,11 +363,15 @@ document.addEventListener(
 
 
 
+      /* =========================
+         ESPAÑOL
+         ========================= */
+
       es: {
 
 
         "meta.description":
-          "Boda de Núria y Luis · 24 de junio de 2028 · Torre d'en Bru, Vic",
+          "Boda de Luis y Núria · 24 de junio de 2028 · Torre d'en Bru, Vic",
 
 
         "gate.open":
@@ -435,15 +447,15 @@ document.addEventListener(
 
 
         "photo.one.alt":
-          "Núria y Luis durante su sesión de pareja",
+          "Luis y Núria durante su sesión de pareja",
 
 
         "photo.two.alt":
-          "Núria y Luis durante su sesión de pareja",
+          "Luis y Núria durante su sesión de pareja",
 
 
         "photo.three.alt":
-          "Núria y Luis durante su sesión de pareja",
+          "Luis y Núria durante su sesión de pareja",
 
 
         "plan.eyebrow":
@@ -643,7 +655,7 @@ document.addEventListener(
 
 
         "footer.date":
-          "Núria y Luis · 24 de junio de 2028",
+          "Luis y Núria · 24 de junio de 2028",
 
 
         "invitation.art.alt":
@@ -673,7 +685,6 @@ document.addEventListener(
 
     function getStoredLanguage() {
 
-
       try {
 
         const stored =
@@ -686,12 +697,11 @@ document.addEventListener(
           ? "es"
           : "ca";
 
-      } catch (error) {
+      } catch {
 
         return "ca";
 
       }
-
 
     }
 
@@ -701,7 +711,6 @@ document.addEventListener(
       language
     ) {
 
-
       try {
 
         localStorage.setItem(
@@ -709,12 +718,11 @@ document.addEventListener(
           language
         );
 
-      } catch (error) {
+      } catch {
 
-        /* localStorage no disponible */
+        /* No hacemos nada */
 
       }
-
 
     }
 
@@ -723,7 +731,6 @@ document.addEventListener(
     function applyLanguage(
       language
     ) {
-
 
       const dictionary =
         translations[language]
@@ -742,7 +749,6 @@ document.addEventListener(
         .forEach(
           element => {
 
-
             const key =
               element.dataset.i18n;
 
@@ -759,7 +765,6 @@ document.addEventListener(
 
             }
 
-
           }
         );
 
@@ -771,7 +776,6 @@ document.addEventListener(
         )
         .forEach(
           element => {
-
 
             const key =
               element.dataset.i18nAlt;
@@ -789,7 +793,6 @@ document.addEventListener(
 
             }
 
-
           }
         );
 
@@ -801,7 +804,6 @@ document.addEventListener(
         )
         .forEach(
           element => {
-
 
             const key =
               element
@@ -823,7 +825,6 @@ document.addEventListener(
 
             }
 
-
           }
         );
 
@@ -835,7 +836,6 @@ document.addEventListener(
         )
         .forEach(
           button => {
-
 
             const active =
               button.dataset.lang
@@ -854,7 +854,6 @@ document.addEventListener(
               "aria-pressed",
               String(active)
             );
-
 
           }
         );
@@ -883,7 +882,6 @@ document.addEventListener(
         language
       );
 
-
     }
 
 
@@ -897,7 +895,6 @@ document.addEventListener(
     document.addEventListener(
       "click",
       event => {
-
 
         const languageButton =
           event.target.closest(
@@ -931,7 +928,6 @@ document.addEventListener(
         applyLanguage(
           language
         );
-
 
       }
     );
@@ -980,7 +976,7 @@ document.addEventListener(
 
 
     /* =====================================================
-       OBRIR SOBRE
+       OBRIR SOBRE FOTOREALISTA
        ===================================================== */
 
     if (
@@ -988,7 +984,6 @@ document.addEventListener(
       openInvitation &&
       invitationCard
     ) {
-
 
       openInvitation.addEventListener(
         "click",
@@ -1020,26 +1015,44 @@ document.addEventListener(
 
 
 
+          /* PAS 1: SOBRE OBERT */
+
           window.setTimeout(
             () => {
-
 
               invitationGate
                 .classList
                 .add(
-                  "is-card-rising"
+                  "is-envelope-open"
                 );
 
-
             },
-            700
+            120
           );
 
 
 
+          /* PAS 2: TARGETA ASOMANT */
+
           window.setTimeout(
             () => {
 
+              invitationGate
+                .classList
+                .add(
+                  "is-card-preview"
+                );
+
+            },
+            950
+          );
+
+
+
+          /* PAS 3: INVITACIÓ COMPLETA */
+
+          window.setTimeout(
+            () => {
 
               invitationGate
                 .classList
@@ -1060,15 +1073,13 @@ document.addEventListener(
                   preventScroll: true
                 });
 
-
             },
-            1900
+            2150
           );
 
 
         }
       );
-
 
     }
 
@@ -1082,7 +1093,6 @@ document.addEventListener(
       invitationGate &&
       enterSite
     ) {
-
 
       enterSite.addEventListener(
         "click",
@@ -1101,7 +1111,6 @@ document.addEventListener(
             .remove(
               "invitation-locked"
             );
-
 
 
           window.setTimeout(
@@ -1129,7 +1138,6 @@ document.addEventListener(
         }
       );
 
-
     }
 
 
@@ -1139,7 +1147,6 @@ document.addEventListener(
        ===================================================== */
 
     function closeMenu() {
-
 
       nav
         ?.classList
@@ -1175,7 +1182,6 @@ document.addEventListener(
 
       }
 
-
     }
 
 
@@ -1185,7 +1191,6 @@ document.addEventListener(
        ===================================================== */
 
     function showInvitationAgain() {
-
 
       if (
         !invitationGate ||
@@ -1216,7 +1221,8 @@ document.addEventListener(
         .remove(
           "is-leaving",
           "is-opening",
-          "is-card-rising",
+          "is-envelope-open",
+          "is-card-preview",
           "is-open"
         );
 
@@ -1246,16 +1252,13 @@ document.addEventListener(
       window.requestAnimationFrame(
         () => {
 
-
           openInvitation
             .focus({
               preventScroll: true
             });
 
-
         }
       );
-
 
     }
 
@@ -1282,7 +1285,6 @@ document.addEventListener(
 
     function updateHeader() {
 
-
       if (!header) {
 
         return;
@@ -1296,7 +1298,6 @@ document.addEventListener(
           "is-scrolled",
           window.scrollY > 24
         );
-
 
     }
 
@@ -1322,7 +1323,6 @@ document.addEventListener(
       menuToggle &&
       nav
     ) {
-
 
       menuToggle.addEventListener(
         "click",
@@ -1357,10 +1357,8 @@ document.addEventListener(
               ? "hidden"
               : "";
 
-
         }
       );
-
 
     }
 
@@ -1369,12 +1367,10 @@ document.addEventListener(
     navLinks.forEach(
       link => {
 
-
         link.addEventListener(
           "click",
           closeMenu
         );
-
 
       }
     );
@@ -1394,7 +1390,6 @@ document.addEventListener(
     function setPhotoPlaceholder(
       image
     ) {
-
 
       const container =
         image.closest(
@@ -1419,7 +1414,6 @@ document.addEventListener(
       image.hidden =
         true;
 
-
     }
 
 
@@ -1432,11 +1426,9 @@ document.addEventListener(
           "error",
           () => {
 
-
             setPhotoPlaceholder(
               image
             );
-
 
           }
         );
@@ -1447,14 +1439,11 @@ document.addEventListener(
           image.naturalWidth === 0
         ) {
 
-
           setPhotoPlaceholder(
             image
           );
 
-
         }
-
 
       }
     );
@@ -1470,7 +1459,6 @@ document.addEventListener(
       in window
     ) {
 
-
       const revealObserver =
         new IntersectionObserver(
 
@@ -1478,7 +1466,6 @@ document.addEventListener(
             entries,
             observer
           ) => {
-
 
             entries.forEach(
               entry => {
@@ -1505,10 +1492,8 @@ document.addEventListener(
                     entry.target
                   );
 
-
               }
             );
-
 
           },
 
@@ -1528,23 +1513,18 @@ document.addEventListener(
       revealElements.forEach(
         element => {
 
-
           revealObserver
             .observe(
               element
             );
 
-
         }
       );
 
-
     } else {
-
 
       revealElements.forEach(
         element => {
-
 
           element
             .classList
@@ -1552,10 +1532,8 @@ document.addEventListener(
               "is-visible"
             );
 
-
         }
       );
-
 
     }
 
@@ -1572,7 +1550,6 @@ document.addEventListener(
 
 
     if (countdown) {
-
 
       const target =
         new Date(
@@ -1607,7 +1584,6 @@ document.addEventListener(
 
       function tick() {
 
-
         const diff =
           target -
           new Date();
@@ -1617,28 +1593,21 @@ document.addEventListener(
           diff <= 0
         ) {
 
-
           days.textContent =
             "000";
-
 
           hours.textContent =
             "00";
 
-
           minutes.textContent =
             "00";
-
 
           seconds.textContent =
             "00";
 
-
           return;
 
-
         }
-
 
 
         const total =
@@ -1715,7 +1684,6 @@ document.addEventListener(
               "0"
             );
 
-
       }
 
 
@@ -1726,7 +1694,6 @@ document.addEventListener(
         tick,
         1000
       );
-
 
     }
 
