@@ -28,9 +28,7 @@
   <title>Núria & Luis · 24.06.2028</title>
 
 
-  <!-- =====================================================
-       TIPOGRAFIES
-       ===================================================== -->
+  <!-- TIPOGRAFIES -->
 
   <link
     rel="preconnect"
@@ -44,14 +42,10 @@
   >
 
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
     rel="stylesheet"
   >
 
-
-  <!-- =====================================================
-       ARXIUS
-       ===================================================== -->
 
   <link
     rel="icon"
@@ -59,17 +53,24 @@
     type="image/svg+xml"
   >
 
+
   <script>
     document.documentElement.classList.add("js");
   </script>
 
+
+  <!--
+       El ?v= fuerza al navegador/GitHub Pages
+       a cargar los archivos nuevos.
+  -->
+
   <link
     rel="stylesheet"
-    href="styles.css"
+    href="styles.css?v=20261214-02"
   >
 
   <script
-    src="script.js"
+    src="script.js?v=20261214-02"
     defer
   ></script>
 
@@ -89,13 +90,14 @@
     aria-label="Invitació de casament"
   >
 
+
     <div
       class="gate-paper-texture"
       aria-hidden="true"
     ></div>
 
 
-    <!-- IDIOMA DINS DE LA INVITACIÓ -->
+    <!-- IDIOMA -->
 
     <div
       class="language-switch language-switch--gate"
@@ -109,8 +111,6 @@
         CAT
       </button>
 
-      <span>/</span>
-
       <button
         type="button"
         data-lang="es"
@@ -121,28 +121,32 @@
     </div>
 
 
-    <!-- ===================================================
-         SOBRE
-         =================================================== -->
+
+    <!-- SOBRE -->
 
     <div
       class="envelope-scene"
       id="envelope-scene"
     >
 
+
       <div
         class="envelope"
         aria-hidden="true"
       >
 
+
         <div class="envelope-back"></div>
 
 
-        <!-- TARGETA QUE SURT DEL SOBRE -->
+
+        <!-- TARGETA QUE SURT -->
 
         <div class="envelope-letter-preview">
 
+
           <div class="letter-preview-inner">
+
 
             <div class="letter-preview-image">
 
@@ -170,12 +174,15 @@
 
             </div>
 
+
           </div>
+
 
         </div>
 
 
-        <!-- PLECS DEL SOBRE -->
+
+        <!-- PLECS -->
 
         <div
           class="envelope-front envelope-front--left"
@@ -191,7 +198,9 @@
 
         <div class="envelope-flap"></div>
 
+
       </div>
+
 
 
       <!-- SEGELL -->
@@ -218,7 +227,9 @@
         Toca el segell per obrir la invitació
       </p>
 
+
     </div>
+
 
 
     <!-- ===================================================
@@ -231,6 +242,7 @@
       aria-hidden="true"
     >
 
+
       <div class="invitation-card__art">
 
         <img
@@ -242,13 +254,22 @@
       </div>
 
 
+
       <div class="invitation-card__copy">
 
-        <img
-          class="invitation-card__mark"
-          src="assets/images/logo-header_v2.png"
-          alt=""
+
+        <div
+          class="paper-monogram invitation-card__mark"
+          aria-hidden="true"
         >
+
+          <span>N</span>
+
+          <em>&</em>
+
+          <span>L</span>
+
+        </div>
 
 
         <p
@@ -303,9 +324,12 @@
 
         </button>
 
+
       </div>
 
+
     </article>
+
 
   </section>
 
@@ -321,7 +345,7 @@
   >
 
 
-    <!-- EL SEGELL / LOGO TORNA A OBRIR LA INVITACIÓ -->
+    <!-- MONOGRAMA -->
 
     <button
       class="brand"
@@ -331,11 +355,18 @@
       aria-label="Tornar a veure la invitació"
     >
 
-      <img
-        class="brand-logo"
-        src="assets/images/logo-header_v2.png"
-        alt="Monograma de Núria i Luis"
+      <span
+        class="brand-mark"
+        aria-hidden="true"
       >
+
+        <span>N</span>
+
+        <em>&</em>
+
+        <span>L</span>
+
+      </span>
 
     </button>
 
@@ -412,8 +443,6 @@
           CAT
         </button>
 
-        <span>/</span>
-
         <button
           type="button"
           data-lang="es"
@@ -422,6 +451,7 @@
         </button>
 
       </div>
+
 
 
       <button
@@ -439,7 +469,9 @@
 
       </button>
 
+
     </div>
+
 
   </header>
 
@@ -457,10 +489,12 @@
       class="hero"
     >
 
+
       <div class="hero-grid">
 
 
         <div class="hero-copy reveal">
+
 
           <p
             class="eyebrow"
@@ -496,11 +530,13 @@
             Descobriu els detalls
           </a>
 
+
         </div>
 
 
 
         <div class="hero-art reveal">
+
 
           <div class="hero-art__frame">
 
@@ -512,10 +548,12 @@
 
           </div>
 
+
         </div>
 
 
       </div>
+
 
     </section>
 
@@ -530,7 +568,9 @@
       class="section section--intro"
     >
 
+
       <div class="section-inner narrow reveal">
+
 
         <p
           class="eyebrow"
@@ -561,21 +601,25 @@
           pràctica a mesura que s'acosti el dia.
         </p>
 
+
       </div>
+
 
     </section>
 
 
 
     <!-- ===================================================
-         FOTO SESSIÓ DE PARELLA 01
+         FOTO 01
          =================================================== -->
 
     <section class="couple-break couple-break--wide">
 
+
       <figure
         class="couple-photo couple-photo--one reveal"
       >
+
 
         <img
           src="assets/images/novios_01.jpg"
@@ -598,7 +642,9 @@
 
         </div>
 
+
       </figure>
+
 
     </section>
 
@@ -610,13 +656,17 @@
 
     <section
       id="plan"
-      class="section"
+      class="section section--plan"
     >
+
 
       <div class="section-inner">
 
 
-        <div class="section-heading reveal">
+        <div
+          class="section-heading section-heading--plan reveal"
+        >
+
 
           <p
             class="eyebrow"
@@ -637,123 +687,203 @@
             però de moment us avancem com imaginem el dia.
           </p>
 
+
         </div>
 
 
 
-        <div class="timeline">
+        <!-- RECORREGUT -->
+
+        <div class="timeline-journey">
 
 
-          <article class="timeline-item reveal">
+          <!-- CAMÍ PINTAT -->
 
-            <span class="timeline-time">
+          <svg
+            class="timeline-route"
+            viewBox="0 0 200 1000"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+
+            <path
+              class="timeline-route__wash"
+              d="
+                M100 0
+                C42 85 48 160 110 210
+                C165 258 158 340 90 405
+                C38 463 46 548 112 608
+                C165 660 154 745 88 810
+                C40 862 52 938 110 1000
+              "
+            ></path>
+
+            <path
+              class="timeline-route__line"
+              d="
+                M100 0
+                C42 85 48 160 110 210
+                C165 258 158 340 90 405
+                C38 463 46 548 112 608
+                C165 660 154 745 88 810
+                C40 862 52 938 110 1000
+              "
+            ></path>
+
+          </svg>
+
+
+
+          <!-- 01 -->
+
+          <article class="timeline-stop reveal">
+
+
+            <span class="timeline-stop__number">
               01
             </span>
 
-            <div>
+
+            <div class="timeline-stop__copy">
+
 
               <h3 data-i18n="plan.arrival.title">
                 Arribada
               </h3>
+
 
               <p data-i18n="plan.arrival.text">
                 Ens retrobarem a Torre d'en Bru
                 i començarem la tarda sense presses.
               </p>
 
+
             </div>
+
 
           </article>
 
 
 
-          <article class="timeline-item reveal">
+          <!-- 02 -->
 
-            <span class="timeline-time">
+          <article class="timeline-stop reveal">
+
+
+            <span class="timeline-stop__number">
               02
             </span>
 
-            <div>
+
+            <div class="timeline-stop__copy">
+
 
               <h3 data-i18n="plan.ceremony.title">
                 Cerimònia
               </h3>
+
 
               <p data-i18n="plan.ceremony.text">
                 Una cerimònia íntima,
                 senzilla i molt nostra.
               </p>
 
+
             </div>
+
 
           </article>
 
 
 
-          <article class="timeline-item reveal">
+          <!-- 03 -->
 
-            <span class="timeline-time">
+          <article class="timeline-stop reveal">
+
+
+            <span class="timeline-stop__number">
               03
             </span>
 
-            <div>
+
+            <div class="timeline-stop__copy">
+
 
               <h3 data-i18n="plan.aperitif.title">
                 Aperitiu
               </h3>
+
 
               <p data-i18n="plan.aperitif.text">
                 Capvespre, conversa, copes
                 i alguna cosa bona per compartir.
               </p>
 
+
             </div>
+
 
           </article>
 
 
 
-          <article class="timeline-item reveal">
+          <!-- 04 -->
 
-            <span class="timeline-time">
+          <article class="timeline-stop reveal">
+
+
+            <span class="timeline-stop__number">
               04
             </span>
 
-            <div>
+
+            <div class="timeline-stop__copy">
+
 
               <h3 data-i18n="plan.dinner.title">
                 Sopar a la fresca
               </h3>
+
 
               <p data-i18n="plan.dinner.text">
                 Una taula d'estiu,
                 llums càlides i ambient de revetlla.
               </p>
 
+
             </div>
+
 
           </article>
 
 
 
-          <article class="timeline-item reveal">
+          <!-- 05 -->
 
-            <span class="timeline-time">
+          <article class="timeline-stop reveal">
+
+
+            <span class="timeline-stop__number">
               05
             </span>
 
-            <div>
+
+            <div class="timeline-stop__copy">
+
 
               <h3 data-i18n="plan.party.title">
                 Festa
               </h3>
+
 
               <p data-i18n="plan.party.text">
                 Música, brindis i ganes
                 d'allargar la nit tant com puguem.
               </p>
 
+
             </div>
+
 
           </article>
 
@@ -761,14 +891,17 @@
         </div>
 
 
+
         <p
-          class="timeline-note reveal"
+          class="timeline-note timeline-note--journey reveal"
           data-i18n="plan.note"
         >
           Horaris i detalls definitius més endavant.
         </p>
 
+
       </div>
+
 
     </section>
 
@@ -783,10 +916,12 @@
       class="section section--place"
     >
 
+
       <div class="section-inner split">
 
 
         <div class="reveal">
+
 
           <p
             class="eyebrow"
@@ -827,7 +962,9 @@
           </p>
 
 
+
           <div class="button-row">
+
 
             <a
               class="button button--primary"
@@ -848,7 +985,9 @@
               Informació pràctica
             </a>
 
+
           </div>
+
 
         </div>
 
@@ -861,23 +1000,30 @@
           data-i18n-alt="place.alt"
         >
 
+
       </div>
+
 
     </section>
 
 
 
     <!-- ===================================================
-         FOTO SESSIÓ DE PARELLA 02
+         FOTO 02
          =================================================== -->
 
-    <section class="couple-break couple-break--editorial">
+    <section
+      class="couple-break couple-break--editorial"
+    >
+
 
       <div class="couple-break__inner">
+
 
         <figure
           class="couple-photo couple-photo--two reveal"
         >
+
 
           <img
             src="assets/images/novios_02.jpg"
@@ -900,9 +1046,12 @@
 
           </div>
 
+
         </figure>
 
+
       </div>
+
 
     </section>
 
@@ -917,7 +1066,9 @@
       class="section section--gift"
     >
 
+
       <div class="section-inner narrow reveal">
+
 
         <p
           class="eyebrow eyebrow--light"
@@ -953,14 +1104,16 @@
           més endavant.
         </p>
 
+
       </div>
+
 
     </section>
 
 
 
     <!-- ===================================================
-         PREGUNTES FREQÜENTS
+         FAQ
          =================================================== -->
 
     <section
@@ -968,10 +1121,12 @@
       class="section"
     >
 
+
       <div class="section-inner">
 
 
         <div class="section-heading reveal">
+
 
           <p
             class="eyebrow"
@@ -990,6 +1145,7 @@
             Anirem actualitzant aquesta secció
             a mesura que tinguem més detalls confirmats.
           </p>
+
 
         </div>
 
@@ -1095,14 +1251,16 @@
 
         </div>
 
+
       </div>
+
 
     </section>
 
 
 
     <!-- ===================================================
-         FINAL · FOTO 03 + COMPTE ENRERE + RSVP
+         FINAL · FOTO 03 + COMPTE ENRERE
          =================================================== -->
 
     <section
@@ -1110,14 +1268,14 @@
       class="section section--closing"
     >
 
+
       <div class="closing-grid">
 
-
-        <!-- FOTO 03 -->
 
         <figure
           class="couple-photo couple-photo--closing reveal"
         >
+
 
           <img
             src="assets/images/novios_03.jpg"
@@ -1140,20 +1298,26 @@
 
           </div>
 
+
         </figure>
 
 
 
-        <!-- TEXT + CONTADOR -->
-
         <div class="closing-copy reveal">
 
 
-          <img
-            class="rsvp-mark"
-            src="assets/images/logo-header_v2.png"
-            alt=""
+          <div
+            class="paper-monogram rsvp-mark"
+            aria-hidden="true"
           >
+
+            <span>N</span>
+
+            <em>&</em>
+
+            <span>L</span>
+
+          </div>
 
 
           <p
@@ -1187,10 +1351,12 @@
           </p>
 
 
+
           <div
             class="countdown countdown--closing"
             data-countdown="2028-06-24T18:00:00+02:00"
           >
+
 
             <div>
 
@@ -1243,7 +1409,9 @@
 
             </div>
 
+
           </div>
+
 
 
           <button
@@ -1255,10 +1423,12 @@
             Confirmació disponible aviat
           </button>
 
+
         </div>
 
 
       </div>
+
 
     </section>
 
@@ -1273,19 +1443,31 @@
 
   <footer class="site-footer">
 
+
     <button
       class="footer-invitation-link"
       id="footer-reopen-invitation"
       type="button"
-      data-i18n="footer.invitation"
     >
-      Tornar a veure la invitació
+
+      <span
+        class="footer-seal"
+        aria-hidden="true"
+      >
+        N&L
+      </span>
+
+      <span data-i18n="footer.invitation">
+        Reobrir la invitació
+      </span>
+
     </button>
 
 
     <p data-i18n="footer.date">
       Núria i Luis · 24 de juny de 2028
     </p>
+
 
   </footer>
 
