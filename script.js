@@ -3,10 +3,6 @@ document.addEventListener(
   () => {
 
 
-    /* =====================================================
-       ELEMENTS
-       ===================================================== */
-
     const body =
       document.body;
 
@@ -48,10 +44,6 @@ document.addEventListener(
 
     const translations = {
 
-
-      /* =========================
-         CATALÀ
-         ========================= */
 
       ca: {
 
@@ -362,10 +354,6 @@ document.addEventListener(
       },
 
 
-
-      /* =========================
-         ESPAÑOL
-         ========================= */
 
       es: {
 
@@ -720,7 +708,7 @@ document.addEventListener(
 
       } catch {
 
-        /* No hacemos nada */
+        /* res */
 
       }
 
@@ -806,9 +794,7 @@ document.addEventListener(
           element => {
 
             const key =
-              element
-                .dataset
-                .i18nAriaLabel;
+              element.dataset.i18nAriaLabel;
 
 
             if (
@@ -859,25 +845,6 @@ document.addEventListener(
         );
 
 
-
-      const description =
-        document.querySelector(
-          'meta[name="description"]'
-        );
-
-
-      if (description) {
-
-        description.setAttribute(
-          "content",
-          dictionary[
-            "meta.description"
-          ]
-        );
-
-      }
-
-
       saveLanguage(
         language
       );
@@ -913,9 +880,7 @@ document.addEventListener(
           languageButton.dataset.lang;
 
 
-        if (
-          !translations[language]
-        ) {
+        if (!translations[language]) {
 
           return;
 
@@ -976,123 +941,148 @@ document.addEventListener(
 
 
     /* =====================================================
-   OBRIR SOBRE FOTOREALISTA
-   ===================================================== */
+       SOBRE · TRANSICIÓN SUAVE
+       ===================================================== */
 
-if (
-  invitationGate &&
-  openInvitation &&
-  invitationCard
-) {
-
-  openInvitation.addEventListener(
-    "click",
-    () => {
-
-      if (
-        invitationGate
-          .classList
-          .contains("is-opening")
-      ) {
-        return;
-      }
+    if (
+      invitationGate &&
+      openInvitation &&
+      invitationCard
+    ) {
 
 
-      invitationGate
-        .classList
-        .add("is-opening");
-
-
-      openInvitation.disabled = true;
-
-
-      /* ===============================================
-         1 · SOBRE CERRADO -> SOBRE ABIERTO
-         =============================================== */
-
-      window.setTimeout(
+      openInvitation.addEventListener(
+        "click",
         () => {
 
-          invitationGate
-            .classList
-            .add("is-envelope-open");
 
-        },
-        150
-      );
+          if (
+            invitationGate
+              .classList
+              .contains(
+                "is-opening"
+              )
+          ) {
 
+            return;
 
-      /* ===============================================
-         2 · DEJAMOS VER EL SOBRE ABIERTO
+          }
 
-         Ahora permanece claramente visible antes
-         de empezar a sacar la tarjeta.
-         =============================================== */
-
-      window.setTimeout(
-        () => {
 
           invitationGate
             .classList
-            .remove("is-envelope-open");
-
-          invitationGate
-            .classList
-            .add("is-card-preview");
-
-        },
-        1800
-      );
-
-
-      /* ===============================================
-         3 · LA TARJETA QUEDA ASOMANDO
-         =============================================== */
-
-      window.setTimeout(
-        () => {
-
-          invitationGate
-            .classList
-            .add("is-card-lifted");
-
-        },
-        2600
-      );
-
-
-      /* ===============================================
-         4 · APARECE NUESTRA INVITACIÓN COMPLETA
-         =============================================== */
-
-      window.setTimeout(
-        () => {
-
-          invitationGate
-            .classList
-            .add("is-open");
-
-
-          invitationCard
-            .setAttribute(
-              "aria-hidden",
-              "false"
+            .add(
+              "is-opening"
             );
 
 
-          enterSite
-            ?.focus({
-              preventScroll: true
-            });
+          openInvitation.disabled =
+            true;
 
-        },
-        3900
+
+
+          /* 1 · SOBRE ABIERTO */
+
+          window.setTimeout(
+            () => {
+
+              invitationGate
+                .classList
+                .add(
+                  "is-envelope-open"
+                );
+
+            },
+            120
+          );
+
+
+
+          /* 2 · APARECE TARJETA SOBRE EL SOBRE ABIERTO */
+
+          window.setTimeout(
+            () => {
+
+              invitationGate
+                .classList
+                .add(
+                  "is-card-preview"
+                );
+
+            },
+            1550
+          );
+
+
+
+          /* 3 · YA PODEMOS RETIRAR EL SOBRE ABIERTO */
+
+          window.setTimeout(
+            () => {
+
+              invitationGate
+                .classList
+                .add(
+                  "is-card-settled"
+                );
+
+            },
+            2750
+          );
+
+
+
+          /* 4 · LA TARJETA SUBE */
+
+          window.setTimeout(
+            () => {
+
+              invitationGate
+                .classList
+                .add(
+                  "is-card-lifted"
+                );
+
+            },
+            3050
+          );
+
+
+
+          /* 5 · INVITACIÓN COMPLETA */
+
+          window.setTimeout(
+            () => {
+
+              invitationGate
+                .classList
+                .add(
+                  "is-open"
+                );
+
+
+              invitationCard
+                .setAttribute(
+                  "aria-hidden",
+                  "false"
+                );
+
+
+              enterSite
+                ?.focus({
+                  preventScroll: true
+                });
+
+            },
+            4200
+          );
+
+
+        }
       );
 
-    }
-  );
 
-}
+    }
 
 
 
@@ -1104,6 +1094,7 @@ if (
       invitationGate &&
       enterSite
     ) {
+
 
       enterSite.addEventListener(
         "click",
@@ -1127,7 +1118,6 @@ if (
           window.setTimeout(
             () => {
 
-
               invitationGate.hidden =
                 true;
 
@@ -1140,7 +1130,6 @@ if (
                   block: "start"
                 });
 
-
             },
             700
           );
@@ -1149,12 +1138,13 @@ if (
         }
       );
 
+
     }
 
 
 
     /* =====================================================
-       MENÚ MÒBIL
+       MENÚ
        ===================================================== */
 
     function closeMenu() {
@@ -1203,6 +1193,7 @@ if (
 
     function showInvitationAgain() {
 
+
       if (
         !invitationGate ||
         !invitationCard ||
@@ -1229,11 +1220,19 @@ if (
 
       invitationGate
         .classList
+        .add(
+          "is-resetting"
+        );
+
+
+      invitationGate
+        .classList
         .remove(
           "is-leaving",
           "is-opening",
           "is-envelope-open",
           "is-card-preview",
+          "is-card-settled",
           "is-card-lifted",
           "is-open"
         );
@@ -1264,13 +1263,27 @@ if (
       window.requestAnimationFrame(
         () => {
 
-          openInvitation
-            .focus({
-              preventScroll: true
-            });
+          window.requestAnimationFrame(
+            () => {
+
+              invitationGate
+                .classList
+                .remove(
+                  "is-resetting"
+                );
+
+
+              openInvitation
+                .focus({
+                  preventScroll: true
+                });
+
+            }
+          );
 
         }
       );
+
 
     }
 
@@ -1297,15 +1310,8 @@ if (
 
     function updateHeader() {
 
-      if (!header) {
-
-        return;
-
-      }
-
-
       header
-        .classList
+        ?.classList
         .toggle(
           "is-scrolled",
           window.scrollY > 24
@@ -1328,13 +1334,14 @@ if (
 
 
     /* =====================================================
-       MENÚ
+       MENÚ MÒBIL
        ===================================================== */
 
     if (
       menuToggle &&
       nav
     ) {
+
 
       menuToggle.addEventListener(
         "click",
@@ -1372,8 +1379,8 @@ if (
         }
       );
 
-    }
 
+    }
 
 
     navLinks.forEach(
@@ -1463,13 +1470,14 @@ if (
 
 
     /* =====================================================
-       ANIMACIONS SCROLL
+       SCROLL REVEAL
        ===================================================== */
 
     if (
       "IntersectionObserver"
       in window
     ) {
+
 
       const revealObserver =
         new IntersectionObserver(
@@ -1479,13 +1487,12 @@ if (
             observer
           ) => {
 
+
             entries.forEach(
               entry => {
 
 
-                if (
-                  !entry.isIntersecting
-                ) {
+                if (!entry.isIntersecting) {
 
                   return;
 
@@ -1533,7 +1540,9 @@ if (
         }
       );
 
+
     } else {
+
 
       revealElements.forEach(
         element => {
@@ -1547,12 +1556,13 @@ if (
         }
       );
 
+
     }
 
 
 
     /* =====================================================
-       COMPTE ENRERE
+       COUNTDOWN
        ===================================================== */
 
     const countdown =
@@ -1562,6 +1572,7 @@ if (
 
 
     if (countdown) {
+
 
       const target =
         new Date(
@@ -1596,14 +1607,13 @@ if (
 
       function tick() {
 
+
         const diff =
           target -
           new Date();
 
 
-        if (
-          diff <= 0
-        ) {
+        if (diff <= 0) {
 
           days.textContent =
             "000";
@@ -1656,7 +1666,6 @@ if (
           total % 60;
 
 
-
         days.textContent =
           String(
             remainingDays
@@ -1706,6 +1715,7 @@ if (
         tick,
         1000
       );
+
 
     }
 
