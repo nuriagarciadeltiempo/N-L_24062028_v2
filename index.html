@@ -17,7 +17,7 @@
 
   <meta
     name="description"
-    content="Casament de Núria i Luis · 24 de juny de 2028 · Torre d'en Bru, Vic"
+    content="Casament de Luis i Núria · 24 de juny de 2028 · Torre d'en Bru, Vic"
   >
 
   <meta
@@ -25,8 +25,10 @@
     content="#1F2A44"
   >
 
-  <title>Núria & Luis · 24.06.2028</title>
+  <title>Luis & Núria · 24.06.2028</title>
 
+
+  <!-- TIPOGRAFIES -->
 
   <link
     rel="preconnect"
@@ -57,14 +59,39 @@
   </script>
 
 
+  <!-- PRELOAD DEL SOBRE -->
+
   <link
-    rel="stylesheet"
-    href="styles.css?v=20261214-03"
+    rel="preload"
+    as="image"
+    href="assets/images/sobre_cerrado_LN.png"
+  >
+
+  <link
+    rel="preload"
+    as="image"
+    href="assets/images/sobre_abierto_LN.png"
+  >
+
+  <link
+    rel="preload"
+    as="image"
+    href="assets/images/sobre_tarjeta_LN.png"
   >
 
 
+  <!-- ESTILS -->
+
+  <link
+    rel="stylesheet"
+    href="styles.css?v=20261214-05"
+  >
+
+
+  <!-- JAVASCRIPT -->
+
   <script
-    src="script.js?v=20261214-03"
+    src="script.js?v=20261214-05"
     defer
   ></script>
 
@@ -75,7 +102,7 @@
 
 
   <!-- =====================================================
-       INVITACIÓ
+       INVITACIÓ D'ENTRADA
        ===================================================== -->
 
   <section
@@ -89,7 +116,6 @@
       class="gate-paper-texture"
       aria-hidden="true"
     ></div>
-
 
 
     <!-- IDIOMA -->
@@ -118,182 +144,69 @@
 
 
     <!-- ===================================================
-         SOBRE
+         SOBRE FOTOREALISTA
          =================================================== -->
 
     <div
-      class="envelope-scene"
+      class="envelope-photo-stage"
       id="envelope-scene"
     >
 
 
-      <div
-        class="envelope"
-        aria-hidden="true"
-      >
+      <div class="envelope-photo-stack">
 
 
-        <div class="envelope-back"></div>
+        <!-- 1 · SOBRE CERRADO -->
 
-
-
-        <!-- TARGETA QUE SURT DEL SOBRE -->
-
-        <div class="envelope-letter-preview">
-
-
-          <div class="letter-preview-inner">
-
-
-            <div class="letter-preview-image">
-
-              <img
-                src="assets/images/torre-en-bru-watercolor.png"
-                alt=""
-              >
-
-            </div>
-
-
-            <div class="letter-preview-copy">
-
-              <span data-i18n="inv.kicker">
-                Ens casem
-              </span>
-
-              <strong>
-                Núria & Luis
-              </strong>
-
-              <small>
-                24 · 06 · 2028
-              </small>
-
-            </div>
-
-
-          </div>
-
-
-        </div>
-
-
-
-        <!-- PART FRONTAL DEL SOBRE -->
-
-        <div class="envelope-front-panel"></div>
-
-
-
-        <!-- SOLAPA ONDULADA -->
-
-        <svg
-          class="envelope-wave-flap"
-          viewBox="0 0 1000 360"
-          preserveAspectRatio="none"
+        <img
+          class="envelope-frame envelope-frame--closed"
+          src="assets/images/sobre_cerrado_LN.png"
+          alt=""
           aria-hidden="true"
         >
 
-          <path
-            d="
-              M0 0
-              H1000
-              V210
 
-              C900 150
-              835 265
-              742 205
+        <!-- 2 · SOBRE ABIERTO -->
 
-              C650 145
-              575 270
-              492 200
+        <img
+          class="envelope-frame envelope-frame--open"
+          src="assets/images/sobre_abierto_LN.png"
+          alt=""
+          aria-hidden="true"
+        >
 
-              C410 132
-              338 260
-              250 200
 
-              C160 140
-              95 245
-              0 205
+        <!-- 3 · TARJETA ASOMANDO -->
 
-              Z
-            "
-          ></path>
+        <img
+          class="envelope-frame envelope-frame--card"
+          src="assets/images/sobre_tarjeta_LN.png"
+          alt=""
+          aria-hidden="true"
+        >
 
-        </svg>
+
+        <!--
+          ZONA CLICABLE.
+          Está encima de los corazones de la imagen.
+        -->
+
+        <button
+          class="envelope-click-target"
+          id="open-invitation"
+          type="button"
+          data-i18n-aria-label="aria.open"
+          aria-label="Obrir la invitació"
+        >
+
+          <span class="sr-only">
+            Obrir la invitació
+          </span>
+
+        </button>
 
 
       </div>
-
-
-
-      <!-- =================================================
-           NOU SEGELL: DOS CORS
-           ================================================= -->
-
-      <button
-        class="envelope-heart-button"
-        id="open-invitation"
-        type="button"
-        data-i18n-aria-label="aria.open"
-        aria-label="Obrir la invitació"
-      >
-
-
-        <svg
-          class="heart-monogram heart-monogram--envelope"
-          viewBox="0 0 125 75"
-          aria-hidden="true"
-        >
-
-
-          <path
-            class="heart heart--left"
-            d="
-              M56 17
-              C49 4 29 5 23 19
-              C17 35 31 49 53 64
-              C68 52 79 39 77 25
-              C75 12 61 8 56 17
-              Z
-            "
-          ></path>
-
-
-          <path
-            class="heart heart--right"
-            d="
-              M78 18
-              C71 5 52 6 46 20
-              C40 36 55 50 77 64
-              C94 52 104 39 102 25
-              C100 12 84 8 78 18
-              Z
-            "
-          ></path>
-
-
-          <text
-            x="45"
-            y="37"
-          >
-            N
-          </text>
-
-
-          <text
-            x="78"
-            y="38"
-          >
-            L
-          </text>
-
-
-        </svg>
-
-
-      </button>
-
 
 
       <p
@@ -309,7 +222,7 @@
 
 
     <!-- ===================================================
-         INVITACIÓ OBERTA
+         INVITACIÓ COMPLETA
          =================================================== -->
 
     <article
@@ -334,58 +247,28 @@
       <div class="invitation-card__copy">
 
 
-        <!-- CORAZONES N + L -->
-
-        <svg
-          class="heart-monogram heart-monogram--paper invitation-card__mark"
-          viewBox="0 0 125 75"
+        <div
+          class="invitation-wordmark"
           aria-hidden="true"
         >
 
-          <path
-            class="heart heart--left"
-            d="
-              M56 17
-              C49 4 29 5 23 19
-              C17 35 31 49 53 64
-              C68 52 79 39 77 25
-              C75 12 61 8 56 17
-              Z
-            "
-          ></path>
-
-
-          <path
-            class="heart heart--right"
-            d="
-              M78 18
-              C71 5 52 6 46 20
-              C40 36 55 50 77 64
-              C94 52 104 39 102 25
-              C100 12 84 8 78 18
-              Z
-            "
-          ></path>
-
-
-          <text
-            x="45"
-            y="37"
-          >
-            N
-          </text>
-
-
-          <text
-            x="78"
-            y="38"
-          >
+          <span>
             L
-          </text>
+          </span>
 
+          <em>
+            &
+          </em>
 
-        </svg>
+          <span>
+            N
+          </span>
 
+          <small>
+            24 · 06 · 2028
+          </small>
+
+        </div>
 
 
         <p
@@ -397,7 +280,7 @@
 
 
         <h1>
-          Núria <em>&</em> Luis
+          Luis <em>&</em> Núria
         </h1>
 
 
@@ -461,7 +344,11 @@
   >
 
 
-    <!-- NOU LOGO -->
+    <!--
+      De momento usamos un wordmark limpio.
+      Cuando aprobemos el logo definitivo,
+      solo habrá que sustituir este bloque.
+    -->
 
     <button
       class="brand"
@@ -471,58 +358,17 @@
       aria-label="Tornar a veure la invitació"
     >
 
+      <span class="brand-wordmark">
 
-      <svg
-        class="heart-monogram heart-monogram--header"
-        viewBox="0 0 125 75"
-        aria-hidden="true"
-      >
+        <strong>
+          L <em>&</em> N
+        </strong>
 
+        <small>
+          24·06·2028
+        </small>
 
-        <path
-          class="heart heart--left"
-          d="
-            M56 17
-            C49 4 29 5 23 19
-            C17 35 31 49 53 64
-            C68 52 79 39 77 25
-            C75 12 61 8 56 17
-            Z
-          "
-        ></path>
-
-
-        <path
-          class="heart heart--right"
-          d="
-            M78 18
-            C71 5 52 6 46 20
-            C40 36 55 50 77 64
-            C94 52 104 39 102 25
-            C100 12 84 8 78 18
-            Z
-          "
-        ></path>
-
-
-        <text
-          x="45"
-          y="37"
-        >
-          N
-        </text>
-
-
-        <text
-          x="78"
-          y="38"
-        >
-          L
-        </text>
-
-
-      </svg>
-
+      </span>
 
     </button>
 
@@ -581,6 +427,8 @@
     </nav>
 
 
+
+    <!-- IDIOMA + MENÚ -->
 
     <div class="header-actions">
 
@@ -659,7 +507,7 @@
 
 
           <h2 class="hero-title">
-            Núria <em>&</em> Luis
+            Luis <em>&</em> Núria
           </h2>
 
 
@@ -779,7 +627,7 @@
           src="assets/images/novios_01.jpg"
           data-couple-image
           loading="lazy"
-          alt="Núria i Luis"
+          alt="Luis i Núria"
           data-i18n-alt="photo.one.alt"
         >
 
@@ -885,6 +733,8 @@
 
 
 
+          <!-- 01 -->
+
           <article class="timeline-stop reveal">
 
             <span class="timeline-stop__number">
@@ -907,6 +757,8 @@
           </article>
 
 
+
+          <!-- 02 -->
 
           <article class="timeline-stop reveal">
 
@@ -931,6 +783,8 @@
 
 
 
+          <!-- 03 -->
+
           <article class="timeline-stop reveal">
 
             <span class="timeline-stop__number">
@@ -954,6 +808,8 @@
 
 
 
+          <!-- 04 -->
+
           <article class="timeline-stop reveal">
 
             <span class="timeline-stop__number">
@@ -976,6 +832,8 @@
           </article>
 
 
+
+          <!-- 05 -->
 
           <article class="timeline-stop reveal">
 
@@ -1051,7 +909,8 @@
             class="lead"
             data-i18n="place.lead"
           >
-            Ens casem a Casa Rural Torre d'en Bru, a Vic.
+            Ens casem a Casa Rural Torre d'en Bru,
+            a Vic.
           </p>
 
 
@@ -1139,7 +998,7 @@
             src="assets/images/novios_02.jpg"
             data-couple-image
             loading="lazy"
-            alt="Núria i Luis"
+            alt="Luis i Núria"
             data-i18n-alt="photo.two.alt"
           >
 
@@ -1210,7 +1069,8 @@
           class="gift-note"
           data-i18n="gift.note"
         >
-          Compartirem les dades per fer una aportació més endavant.
+          Compartirem les dades per fer una aportació
+          més endavant.
         </p>
 
 
@@ -1392,7 +1252,7 @@
             src="assets/images/novios_03.jpg"
             data-couple-image
             loading="lazy"
-            alt="Núria i Luis"
+            alt="Luis i Núria"
             data-i18n-alt="photo.three.alt"
           >
 
@@ -1417,52 +1277,20 @@
         <div class="closing-copy reveal">
 
 
-          <svg
-            class="heart-monogram heart-monogram--paper rsvp-mark"
-            viewBox="0 0 125 75"
+          <div
+            class="closing-monogram"
             aria-hidden="true"
           >
 
-            <path
-              class="heart heart--left"
-              d="
-                M56 17
-                C49 4 29 5 23 19
-                C17 35 31 49 53 64
-                C68 52 79 39 77 25
-                C75 12 61 8 56 17
-                Z
-              "
-            ></path>
+            <strong>
+              L <em>&</em> N
+            </strong>
 
-            <path
-              class="heart heart--right"
-              d="
-                M78 18
-                C71 5 52 6 46 20
-                C40 36 55 50 77 64
-                C94 52 104 39 102 25
-                C100 12 84 8 78 18
-                Z
-              "
-            ></path>
+            <small>
+              24 · 06 · 2028
+            </small>
 
-            <text
-              x="45"
-              y="37"
-            >
-              N
-            </text>
-
-            <text
-              x="78"
-              y="38"
-            >
-              L
-            </text>
-
-          </svg>
-
+          </div>
 
 
           <p
@@ -1595,65 +1423,22 @@
       type="button"
     >
 
-
-      <svg
-        class="heart-monogram heart-monogram--footer"
-        viewBox="0 0 125 75"
+      <span
         aria-hidden="true"
+        class="footer-envelope-icon"
       >
-
-        <path
-          class="heart heart--left"
-          d="
-            M56 17
-            C49 4 29 5 23 19
-            C17 35 31 49 53 64
-            C68 52 79 39 77 25
-            C75 12 61 8 56 17
-            Z
-          "
-        ></path>
-
-        <path
-          class="heart heart--right"
-          d="
-            M78 18
-            C71 5 52 6 46 20
-            C40 36 55 50 77 64
-            C94 52 104 39 102 25
-            C100 12 84 8 78 18
-            Z
-          "
-        ></path>
-
-        <text
-          x="45"
-          y="37"
-        >
-          N
-        </text>
-
-        <text
-          x="78"
-          y="38"
-        >
-          L
-        </text>
-
-      </svg>
-
+        ✉
+      </span>
 
       <span data-i18n="footer.invitation">
         Reobrir la invitació
       </span>
 
-
     </button>
 
 
-
     <p data-i18n="footer.date">
-      Núria i Luis · 24 de juny de 2028
+      Luis i Núria · 24 de juny de 2028
     </p>
 
 
