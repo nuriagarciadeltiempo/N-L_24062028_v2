@@ -635,7 +635,7 @@ document.addEventListener(
 
 
         "footer.date":
-          "Luis y Núria · 24 de junio de 2028",
+          "Luis i Núria · 24 de junio de 2028",
 
 
         "invitation.art.alt":
@@ -901,6 +901,24 @@ document.addEventListener(
       );
 
 
+    const envelopeClosed =
+      document.querySelector(
+        "#envelope-frame-closed"
+      );
+
+
+    const envelopeOpen =
+      document.querySelector(
+        "#envelope-frame-open"
+      );
+
+
+    const envelopeCard =
+      document.querySelector(
+        "#envelope-frame-card"
+      );
+
+
     const openInvitation =
       document.querySelector(
         "#open-invitation"
@@ -933,26 +951,122 @@ document.addEventListener(
 
 
     /* =====================================================
-       SOBRE · TRANSICIÓN ANTIGUA
+       CONTROL DE TIMERS
+       ===================================================== */
 
-       CERRADO
-         ↓
-       ABIERTO
-         ↓
-       SOBRE + TARJETA
-         ↓
-       SE RETIRA SOBRE ABIERTO
-         ↓
-       SUBE SOBRE + TARJETA
-         ↓
-       INVITACIÓN COMPLETA
+    let invitationTimers =
+      [];
 
-       TIEMPOS:
-       120 ms
-       1550 ms
-       2750 ms
-       3050 ms
-       4200 ms
+
+
+    function clearInvitationTimers() {
+
+      invitationTimers
+        .forEach(
+          timer => {
+
+            window.clearTimeout(
+              timer
+            );
+
+          }
+        );
+
+
+      invitationTimers =
+        [];
+
+    }
+
+
+
+    function scheduleInvitation(
+      callback,
+      delay
+    ) {
+
+      const timer =
+        window.setTimeout(
+          callback,
+          delay
+        );
+
+
+      invitationTimers
+        .push(
+          timer
+        );
+
+    }
+
+
+
+    /* =====================================================
+       MOSTRAR UNA ÚNICA IMAGEN DEL SOBRE
+
+       Esta función es la clave.
+
+       Nunca habrá dos sobres visibles simultáneamente.
+       ===================================================== */
+
+    function showEnvelopeFrame(
+      frame
+    ) {
+
+
+      if (
+        !envelopeClosed ||
+        !envelopeOpen ||
+        !envelopeCard
+      ) {
+
+        return;
+
+      }
+
+
+      envelopeClosed.hidden =
+        frame !== "closed";
+
+
+      envelopeOpen.hidden =
+        frame !== "open";
+
+
+      envelopeCard.hidden =
+        frame !== "card";
+
+    }
+
+
+
+    /*
+      Estado inicial.
+    */
+
+    showEnvelopeFrame(
+      "closed"
+    );
+
+
+
+    /* =====================================================
+       ABRIR INVITACIÓN
+
+       FASE 1
+       Sobre cerrado.
+
+       FASE 2 · 100 ms
+       Sobre abierto.
+
+       FASE 3 · 420 ms
+       Sobre abierto con la invitación saliendo.
+
+       FASE 4 · 1450 ms
+       Desaparece TODO el sobre.
+
+       FASE 5 · 1680 ms
+       Aparece la invitación final SOLA.
        ===================================================== */
 
     if (
@@ -980,6 +1094,17 @@ document.addEventListener(
           }
 
 
+          clearInvitationTimers();
+
+
+          invitationGate
+            .classList
+            .remove(
+              "is-envelope-gone",
+              "is-open"
+            );
+
+
           invitationGate
             .classList
             .add(
@@ -993,91 +1118,78 @@ document.addEventListener(
 
 
           /* ===============================================
-             1 · SOBRE ABIERTO
+             2 · SOBRE ABIERTO
+
+             Es una fase corta.
              =============================================== */
 
-          window.setTimeout(
+          scheduleInvitation(
             () => {
 
-              invitationGate
-                .classList
-                .add(
-                  "is-envelope-open"
-                );
+              showEnvelopeFrame(
+                "open"
+              );
 
             },
-            120
+            100
           );
 
 
 
           /* ===============================================
-             2 · APARECE SOBRE + TARJETA
-             sobre_tarjeta_LN.png
+             3 · SOBRE + INVITACIÓN
+
+             Aquí sobre_tarjeta_LN.png sustituye
+             COMPLETAMENTE al sobre abierto.
+
+             No hay fundido.
+             No hay dos PNG a la vez.
              =============================================== */
 
-          window.setTimeout(
+          scheduleInvitation(
             () => {
 
-              invitationGate
-                .classList
-                .add(
-                  "is-card-preview"
-                );
+              showEnvelopeFrame(
+                "card"
+              );
 
             },
-            1550
+            420
           );
 
 
 
           /* ===============================================
-             3 · RETIRAMOS EL SOBRE ABIERTO
+             4 · DESAPARECE TODO EL SOBRE
 
-             Ya queda visualmente
-             sobre_tarjeta_LN.png
+             La invitación HTML todavía sigue invisible.
              =============================================== */
 
-          window.setTimeout(
+          scheduleInvitation(
             () => {
 
               invitationGate
                 .classList
                 .add(
-                  "is-card-settled"
+                  "is-envelope-gone"
                 );
 
             },
-            2750
+            1450
           );
 
 
 
           /* ===============================================
-             4 · SOBRE + TARJETA SUBE
+             5 · INVITACIÓN FINAL SOLA
+
+             Cuando llegamos aquí el PNG del sobre ya
+             se ha desvanecido completamente.
              =============================================== */
 
-          window.setTimeout(
+          scheduleInvitation(
             () => {
 
-              invitationGate
-                .classList
-                .add(
-                  "is-card-lifted"
-                );
-
-            },
-            3050
-          );
-
-
-
-          /* ===============================================
-             5 · INVITACIÓN COMPLETA
-             =============================================== */
-
-          window.setTimeout(
-            () => {
 
               invitationGate
                 .classList
@@ -1099,13 +1211,24 @@ document.addEventListener(
                 );
 
 
+            },
+            1680
+          );
+
+
+
+          /* FOCUS AL TERMINAR */
+
+          scheduleInvitation(
+            () => {
+
               enterSite
                 ?.focus({
                   preventScroll: true
                 });
 
             },
-            4200
+            2050
           );
 
 
@@ -1130,6 +1253,9 @@ document.addEventListener(
       enterSite.addEventListener(
         "click",
         () => {
+
+
+          clearInvitationTimers();
 
 
           invitationGate
@@ -1162,7 +1288,7 @@ document.addEventListener(
                 });
 
             },
-            700
+            600
           );
 
 
@@ -1236,6 +1362,9 @@ document.addEventListener(
       }
 
 
+      clearInvitationTimers();
+
+
       closeMenu();
 
 
@@ -1261,12 +1390,18 @@ document.addEventListener(
         .remove(
           "is-leaving",
           "is-opening",
-          "is-envelope-open",
-          "is-card-preview",
-          "is-card-settled",
-          "is-card-lifted",
+          "is-envelope-gone",
           "is-open"
         );
+
+
+      /*
+        Volvemos inequívocamente al sobre cerrado.
+      */
+
+      showEnvelopeFrame(
+        "closed"
+      );
 
 
       invitationCard
