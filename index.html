@@ -22,7 +22,7 @@
 
   <meta
     name="theme-color"
-    content="#F6EEE8"
+    content="#F3E6DF"
   >
 
   <title>Luis & Núria · 24.06.2028</title>
@@ -45,9 +45,11 @@
   >
 
 
+  <!-- FAVICON NUEVO -->
+
   <link
     rel="icon"
-    href="assets/icons/favicon.svg"
+    href="assets/icons/favicon.svg?v=20261214-28"
     type="image/svg+xml"
   >
 
@@ -91,11 +93,11 @@
 
   <link
     rel="stylesheet"
-    href="styles.css?v=20261214-27"
+    href="styles.css?v=20261214-28"
   >
 
   <script
-    src="script.js?v=20261214-27"
+    src="script.js?v=20261214-28"
     defer
   ></script>
 
@@ -304,10 +306,12 @@
 
       <svg
         class="brand-logo-svg"
-        viewBox="0 0 190 120"
+        viewBox="0 0 200 120"
         aria-hidden="true"
       >
 
+
+        <!-- CORAZÓN GRANDE -->
 
         <path
           class="brand-heart brand-heart--large"
@@ -322,22 +326,34 @@
         ></path>
 
 
-        <path
-          class="brand-heart brand-heart--small"
-          d="
-            M124 39
-            C114 24 91 27 85 45
-            C78 65 96 83 121 101
-            C143 84 156 66 153 50
-            C150 33 132 28 124 39
-            Z
-          "
-        ></path>
+        <!--
+          CORAZÓN PEQUEÑO:
+          desplazamos SOLO el corazón,
+          no la N
+        -->
 
+        <g transform="translate(11 0)">
+
+          <path
+            class="brand-heart brand-heart--small"
+            d="
+              M124 39
+              C114 24 91 27 85 45
+              C78 65 96 83 121 101
+              C143 84 156 66 153 50
+              C150 33 132 28 124 39
+              Z
+            "
+          ></path>
+
+        </g>
+
+
+        <!-- INICIALES CENTRADAS -->
 
         <text
           class="brand-initial brand-initial--l"
-          x="69"
+          x="72"
           y="58"
         >
           L
@@ -346,8 +362,8 @@
 
         <text
           class="brand-initial brand-initial--n"
-          x="139"
-          y="69"
+          x="123"
+          y="68"
         >
           N
         </text>
@@ -355,7 +371,7 @@
 
         <text
           class="brand-logo-date"
-          x="92"
+          x="96"
           y="116"
         >
           24 · 06 · 2028
@@ -550,7 +566,11 @@
 
 
     <!-- =====================================================
-         PAREJA 1
+         FOTO 01
+
+         IMPORTANTE:
+         SUBE LA FOTO DEL LAGO COMO:
+         assets/images/pareja_1.jpg
          ===================================================== -->
 
     <section class="couple-break couple-break--wide">
@@ -563,7 +583,7 @@
           src="assets/images/pareja_1.jpg"
           data-couple-image
           loading="lazy"
-          alt="Luis i Núria al costat del llac"
+          alt="Luis i Núria asseguts al costat del llac"
           data-i18n-alt="photo.one.alt"
         >
 
@@ -894,7 +914,6 @@
 
           </article>
 
-
         </div>
 
 
@@ -912,7 +931,7 @@
 
 
     <!-- =====================================================
-         PAREJA 2
+         FOTO 02
          ===================================================== -->
 
     <section class="couple-break couple-break--sunset">
@@ -1036,7 +1055,7 @@
 
 
     <!-- =====================================================
-         PAREJA 3
+         FOTO CON EL PERRO
          ===================================================== -->
 
     <section class="couple-break couple-break--family">
