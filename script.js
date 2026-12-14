@@ -1032,8 +1032,6 @@ document.addEventListener(
 
 
 
-    /* ESTADO INICIAL */
-
     showEnvelopeFrame(
       "closed"
     );
@@ -1108,10 +1106,6 @@ document.addEventListener(
 
 
 
-          /* ===============================================
-             2 · SOBRE ABIERTO
-             =============================================== */
-
           scheduleInvitation(
             () => {
 
@@ -1124,10 +1118,6 @@ document.addEventListener(
           );
 
 
-
-          /* ===============================================
-             3 · SOBRE + INVITACIÓN
-             =============================================== */
 
           scheduleInvitation(
             () => {
@@ -1149,10 +1139,6 @@ document.addEventListener(
 
 
 
-          /* ===============================================
-             4 · LA TARJETA SUBE
-             =============================================== */
-
           scheduleInvitation(
             () => {
 
@@ -1167,10 +1153,6 @@ document.addEventListener(
           );
 
 
-
-          /* ===============================================
-             5 · HANDOFF
-             =============================================== */
 
           scheduleInvitation(
             () => {
@@ -1202,10 +1184,6 @@ document.addEventListener(
 
 
 
-          /* ===============================================
-             6 · INVITACIÓN FINAL
-             =============================================== */
-
           scheduleInvitation(
             () => {
 
@@ -1220,8 +1198,6 @@ document.addEventListener(
           );
 
 
-
-          /* FOCUS AL TERMINAR */
 
           scheduleInvitation(
             () => {
@@ -1245,11 +1221,7 @@ document.addEventListener(
 
 
     /* =====================================================
-       DESBLOQUEAR SCROLL
-
-       Safari/iPhone puede conservar el bloqueo aunque
-       eliminemos la clase del body. Por eso limpiamos
-       explícitamente html + body.
+       DESBLOQUEAR PÁGINA
        ===================================================== */
 
     function unlockPageScroll() {
@@ -1308,60 +1280,61 @@ document.addEventListener(
           clearInvitationTimers();
 
 
-          invitationGate
-            .classList
-            .add(
-              "is-leaving"
-            );
-
-
-
-          /*
-            IMPORTANTE:
-            desbloqueamos el scroll inmediatamente.
-          */
-
           unlockPageScroll();
 
 
 
-          window.setTimeout(
+          /*
+            RETIRAMOS COMPLETAMENTE
+            LA CAPA DE INVITACIÓN.
+
+            Así no puede quedarse invisible
+            capturando clics o gestos en iPhone.
+          */
+
+          invitationGate.hidden =
+            true;
+
+
+          invitationGate.style.display =
+            "none";
+
+
+          invitationGate.style.pointerEvents =
+            "none";
+
+
+
+          /*
+            Dejamos la web arriba del todo.
+          */
+
+          window.scrollTo(
+            0,
+            0
+          );
+
+
+
+          /*
+            Safari/iOS:
+            garantizamos scroll vertical
+            en el siguiente frame.
+          */
+
+          window.requestAnimationFrame(
             () => {
 
 
-              invitationGate.hidden =
-                true;
+              body.style.overflowY =
+                "auto";
 
 
-              /*
-                Dejamos la página en el inicio,
-                pero SIN scrollIntoView para evitar
-                que Safari vuelva a enganchar el viewport.
-              */
-
-              window.scrollTo({
-                top: 0,
-                left: 0,
-                behavior: "auto"
-              });
+              html.style.overflowY =
+                "auto";
 
 
-              /*
-                Una segunda limpieza en el siguiente frame
-                ayuda especialmente en Safari móvil.
-              */
-
-              window.requestAnimationFrame(
-                () => {
-
-                  unlockPageScroll();
-
-                }
-              );
-
-
-            },
-            600
+            }
           );
 
 
@@ -1408,11 +1381,7 @@ document.addEventListener(
           )
       ) {
 
-        body.style.overflow =
-          "";
-
-        html.style.overflow =
-          "";
+        unlockPageScroll();
 
       }
 
@@ -1451,8 +1420,23 @@ document.addEventListener(
       });
 
 
+
+      /*
+        Volvemos a mostrar físicamente
+        la capa de invitación.
+      */
+
       invitationGate.hidden =
         false;
+
+
+      invitationGate.style.display =
+        "grid";
+
+
+      invitationGate.style.pointerEvents =
+        "auto";
+
 
 
       invitationGate
@@ -1498,11 +1482,6 @@ document.addEventListener(
 
 
 
-      /*
-        Volvemos a bloquear la página mientras
-        mostramos la invitación.
-      */
-
       body
         .classList
         .add(
@@ -1516,6 +1495,7 @@ document.addEventListener(
 
       html.style.overflow =
         "";
+
 
 
       window.requestAnimationFrame(
@@ -1631,17 +1611,14 @@ document.addEventListener(
             );
 
 
+
           /*
-            Bloqueamos el fondo solamente mientras
-            el menú está abierto.
+            IMPORTANTE:
+            ya NO bloqueamos el body
+            cuando abrimos el menú.
           */
 
-          if (open) {
-
-            body.style.overflow =
-              "hidden";
-
-          } else {
+          if (!open) {
 
             unlockPageScroll();
 
@@ -1671,12 +1648,6 @@ document.addEventListener(
             closeMenu();
 
 
-            /*
-              Nos aseguramos de que Safari pueda
-              seguir haciendo scroll después de
-              navegar a una sección.
-            */
-
             unlockPageScroll();
 
 
@@ -1701,19 +1672,6 @@ document.addEventListener(
         ) {
 
           closeMenu();
-
-
-          if (
-            !body
-              .classList
-              .contains(
-                "invitation-locked"
-              )
-          ) {
-
-            unlockPageScroll();
-
-          }
 
         }
 
