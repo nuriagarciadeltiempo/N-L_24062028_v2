@@ -1241,23 +1241,45 @@ document.addEventListener(
         );
 
 
-      body.style.overflow = "";
-      body.style.overflowX = "";
-      body.style.overflowY = "";
+      body.style.overflow =
+        "";
 
-      body.style.position = "";
-      body.style.width = "";
-      body.style.height = "";
-      body.style.touchAction = "";
+      body.style.overflowX =
+        "";
+
+      body.style.overflowY =
+        "";
+
+      body.style.position =
+        "";
+
+      body.style.width =
+        "";
+
+      body.style.height =
+        "";
+
+      body.style.touchAction =
+        "";
 
 
-      html.style.overflow = "";
-      html.style.overflowX = "";
-      html.style.overflowY = "";
+      html.style.overflow =
+        "";
 
-      html.style.position = "";
-      html.style.height = "";
-      html.style.touchAction = "";
+      html.style.overflowX =
+        "";
+
+      html.style.overflowY =
+        "";
+
+      html.style.position =
+        "";
+
+      html.style.height =
+        "";
+
+      html.style.touchAction =
+        "";
 
     }
 
@@ -1747,7 +1769,8 @@ document.addEventListener(
 
           {
 
-            threshold: .12,
+            threshold:
+              .12,
 
             rootMargin:
               "0px 0px -6% 0px"
