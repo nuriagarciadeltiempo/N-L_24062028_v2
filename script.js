@@ -55,302 +55,227 @@ document.addEventListener(
         "gate.open":
           "Toca els cors per obrir la invitació",
 
-
         "inv.kicker":
           "Ens casem",
-
 
         "inv.date":
           "24 de juny de 2028",
 
-
         "inv.enter":
           "Descobriu la celebració",
-
 
         "nav.us":
           "Nosaltres",
 
-
         "nav.plan":
           "El pla",
-
 
         "nav.place":
           "El lloc",
 
-
         "nav.gift":
           "Regal",
-
 
         "nav.faq":
           "Preguntes",
 
-
         "nav.rsvp":
           "Confirmació",
-
 
         "hero.welcome":
           "Benvinguts",
 
-
         "hero.subtitle":
           "Ens casem!",
-
 
         "us.eyebrow":
           "Nosaltres",
 
-
         "us.title":
           "Ho volem celebrar amb vosaltres.",
-
 
         "us.lead":
           "El 24 de juny de 2028 volem reunir la nostra gent per celebrar una tarda d'estiu, una nit de revetlla i tot allò que ens ha portat fins aquí.",
 
-
         "us.body":
           "Aquesta web serà la nostra invitació i també l'espai on anirem afegint tota la informació pràctica a mesura que s'acosti el dia.",
-
 
         "photo.placeholder":
           "Espai reservat per a una foto vostra",
 
-
         "photo.cover.alt":
           "Luis i Núria sota un gran arbre",
 
-
         "photo.one.alt":
-          "Luis i Núria al costat del llac",
-
+          "Luis i Núria asseguts al costat del llac",
 
         "photo.two.alt":
           "Luis i Núria al capvespre",
 
-
         "photo.family.alt":
           "Luis, Núria i el seu gos al costat del llac",
-
 
         "photo.goodbye.alt":
           "Luis i Núria caminant junts al capvespre",
 
-
         "plan.eyebrow":
           "24 de juny",
-
 
         "plan.title":
           "El pla",
 
-
         "plan.intro":
           "Encara no tenim els horaris definitius. Quan s'acosti la data us explicarem tots els detalls, però de moment us avancem com imaginem el dia.",
-
 
         "plan.arrival.title":
           "Arribada",
 
-
         "plan.arrival.text":
           "Ens retrobarem a Torre d'en Bru i començarem la tarda sense presses.",
-
 
         "plan.ceremony.title":
           "Cerimònia",
 
-
         "plan.ceremony.text":
           "Una cerimònia íntima, senzilla i molt nostra.",
-
 
         "plan.aperitif.title":
           "Aperitiu",
 
-
         "plan.aperitif.text":
           "Capvespre, conversa, copes i alguna cosa bona per compartir.",
-
 
         "plan.dinner.title":
           "Sopar a la fresca",
 
-
         "plan.dinner.text":
           "Una taula d'estiu, llums càlides i ambient de revetlla.",
-
 
         "plan.party.title":
           "Festa",
 
-
         "plan.party.text":
           "Música, brindis i ganes d'allargar la nit tant com puguem.",
-
 
         "plan.note":
           "Horaris i detalls definitius més endavant.",
 
-
         "place.eyebrow":
           "El lloc",
-
 
         "place.lead":
           "Ens casem a Casa Rural Torre d'en Bru, a Vic.",
 
-
         "place.copy":
           "Una masia envoltada de natura on celebrarem la tarda, soparem a la fresca i allargarem la revetlla.",
-
 
         "place.map":
           "Com arribar-hi",
 
-
         "place.info":
           "Informació pràctica",
-
 
         "place.alt":
           "Casa Rural Torre d'en Bru",
 
-
         "gift.eyebrow":
           "Un petit detall",
-
 
         "gift.title":
           "El millor regal és compartir aquest dia amb vosaltres.",
 
-
         "gift.copy":
           "Si, a més, us fa il·lusió regalar-nos alguna cosa, ens encantarà que ens ajudeu a omplir la maleta de records per a la nostra lluna de mel.",
-
 
         "gift.note":
           "Compartirem les dades per fer una aportació més endavant.",
 
-
         "faq.eyebrow":
           "Informació útil",
-
 
         "faq.title":
           "Preguntes freqüents",
 
-
         "faq.intro":
           "Anirem actualitzant aquesta secció a mesura que tinguem més detalls confirmats.",
-
 
         "faq.schedule.q":
           "Quan sabrem els horaris?",
 
-
         "faq.schedule.a":
           "Els compartirem més endavant, quan el planning del dia estigui tancat.",
-
 
         "faq.dress.q":
           "Hi ha dress code?",
 
-
         "faq.dress.a":
           "Elegant i festiu, però sobretot còmode. Imagineu una revetlla mediterrània al camp: color, teixits amb moviment, volants i algun toc una mica màgic si us ve de gust.",
-
 
         "faq.allergy.q":
           "Què passa si tinc alguna al·lèrgia o intolerància?",
 
-
         "faq.allergy.a":
           "Us demanarem aquesta informació més endavant, quan tinguem el menú definitiu.",
-
 
         "faq.parking.q":
           "Hi ha aparcament?",
 
-
         "faq.parking.a":
           "Sí, la finca té aparcament suficient per a tothom.",
-
 
         "faq.transport.q":
           "Hi haurà transport?",
 
-
         "faq.transport.a":
           "No hi haurà servei de transport organitzat. A Vic hi arriba el tren i, si ho necessiteu, ens podeu escriure. Intentarem posar-vos en contacte amb altres convidats perquè pugueu compartir cotxe.",
-
 
         "faq.updates.q":
           "Com sabrem si hi ha informació nova?",
 
-
         "faq.updates.a":
           "Anirem actualitzant tota la informació pel grup de WhatsApp!",
-
 
         "closing.eyebrow":
           "Us esperem",
 
-
         "closing.title":
           "Vindràs?",
-
 
         "closing.lead":
           "La confirmació d'assistència s'activarà aviat. Quan estigui preparada, podreu respondre des d'aquí mateix.",
 
-
         "closing.countdown":
           "Cada vegada falta menys...",
-
 
         "closing.button":
           "Confirmació disponible aviat",
 
-
         "count.days":
           "dies",
-
 
         "count.hours":
           "hores",
 
-
         "count.minutes":
           "min",
-
 
         "count.seconds":
           "seg",
 
-
         "footer.invitation":
           "Reobrir la invitació",
-
 
         "footer.date":
           "Luis i Núria · 24 de juny de 2028",
 
-
         "invitation.art.alt":
           "Aquarel·la de Torre d'en Bru",
-
 
         "aria.open":
           "Obrir la invitació",
 
-
         "aria.reopen":
           "Tornar a veure la invitació",
-
 
         "aria.menu":
           "Obrir menú"
@@ -365,302 +290,227 @@ document.addEventListener(
         "gate.open":
           "Toca los corazones para abrir la invitación",
 
-
         "inv.kicker":
           "Nos casamos",
-
 
         "inv.date":
           "24 de junio de 2028",
 
-
         "inv.enter":
           "Descubrid la celebración",
-
 
         "nav.us":
           "Nosotros",
 
-
         "nav.plan":
           "El plan",
-
 
         "nav.place":
           "El lugar",
 
-
         "nav.gift":
           "Regalo",
-
 
         "nav.faq":
           "Preguntas",
 
-
         "nav.rsvp":
           "Confirmación",
-
 
         "hero.welcome":
           "Bienvenidos",
 
-
         "hero.subtitle":
           "¡Nos casamos!",
-
 
         "us.eyebrow":
           "Nosotros",
 
-
         "us.title":
           "Queremos celebrarlo con vosotros.",
-
 
         "us.lead":
           "El 24 de junio de 2028 queremos reunir a nuestra gente para celebrar una tarde de verano, una noche de verbena y todo lo que nos ha traído hasta aquí.",
 
-
         "us.body":
           "Esta web será nuestra invitación y también el espacio donde iremos añadiendo toda la información práctica a medida que se acerque el día.",
-
 
         "photo.placeholder":
           "Espacio reservado para una foto vuestra",
 
-
         "photo.cover.alt":
           "Luis y Núria bajo un gran árbol",
 
-
         "photo.one.alt":
-          "Luis y Núria junto al lago",
-
+          "Luis y Núria sentados junto al lago",
 
         "photo.two.alt":
           "Luis y Núria al atardecer",
 
-
         "photo.family.alt":
           "Luis, Núria y su perro junto al lago",
-
 
         "photo.goodbye.alt":
           "Luis y Núria caminando juntos al atardecer",
 
-
         "plan.eyebrow":
           "24 de junio",
-
 
         "plan.title":
           "El plan",
 
-
         "plan.intro":
           "Todavía no tenemos los horarios definitivos. Cuando se acerque la fecha os explicaremos todos los detalles, pero de momento os adelantamos cómo imaginamos el día.",
-
 
         "plan.arrival.title":
           "Llegada",
 
-
         "plan.arrival.text":
           "Nos reencontraremos en Torre d'en Bru y empezaremos la tarde sin prisas.",
-
 
         "plan.ceremony.title":
           "Ceremonia",
 
-
         "plan.ceremony.text":
           "Una ceremonia íntima, sencilla y muy nuestra.",
-
 
         "plan.aperitif.title":
           "Aperitivo",
 
-
         "plan.aperitif.text":
           "Atardecer, conversación, copas y algo rico para compartir.",
-
 
         "plan.dinner.title":
           "Cena al aire libre",
 
-
         "plan.dinner.text":
           "Una mesa de verano, luces cálidas y ambiente de verbena.",
-
 
         "plan.party.title":
           "Fiesta",
 
-
         "plan.party.text":
           "Música, brindis y ganas de alargar la noche todo lo que podamos.",
-
 
         "plan.note":
           "Horarios y detalles definitivos más adelante.",
 
-
         "place.eyebrow":
           "El lugar",
-
 
         "place.lead":
           "Nos casamos en Casa Rural Torre d'en Bru, en Vic.",
 
-
         "place.copy":
           "Una masía rodeada de naturaleza donde celebraremos la tarde, cenaremos al aire libre y alargaremos la verbena.",
-
 
         "place.map":
           "Cómo llegar",
 
-
         "place.info":
           "Información práctica",
-
 
         "place.alt":
           "Casa Rural Torre d'en Bru",
 
-
         "gift.eyebrow":
           "Un pequeño detalle",
-
 
         "gift.title":
           "El mejor regalo es compartir este día con vosotros.",
 
-
         "gift.copy":
           "Si, además, os hace ilusión regalarnos algo, nos encantará que nos ayudéis a llenar la maleta de recuerdos para nuestra luna de miel.",
-
 
         "gift.note":
           "Compartiremos los datos para hacer una aportación más adelante.",
 
-
         "faq.eyebrow":
           "Información útil",
-
 
         "faq.title":
           "Preguntas frecuentes",
 
-
         "faq.intro":
           "Iremos actualizando esta sección a medida que tengamos más detalles confirmados.",
-
 
         "faq.schedule.q":
           "¿Cuándo sabremos los horarios?",
 
-
         "faq.schedule.a":
           "Los compartiremos más adelante, cuando el planning del día esté cerrado.",
-
 
         "faq.dress.q":
           "¿Hay dress code?",
 
-
         "faq.dress.a":
           "Elegante y festivo, pero sobre todo cómodo. Imaginad una verbena mediterránea en el campo: color, tejidos con movimiento, volantes y algún toque un poco mágico si os apetece.",
-
 
         "faq.allergy.q":
           "¿Qué pasa si tengo alguna alergia o intolerancia?",
 
-
         "faq.allergy.a":
           "Os pediremos esta información más adelante, cuando tengamos el menú definitivo.",
-
 
         "faq.parking.q":
           "¿Hay aparcamiento?",
 
-
         "faq.parking.a":
           "Sí, la finca tiene aparcamiento suficiente para todos.",
-
 
         "faq.transport.q":
           "¿Habrá transporte?",
 
-
         "faq.transport.a":
           "No habrá servicio de transporte organizado. A Vic llega el tren y, si lo necesitáis, podéis escribirnos. Intentaremos poneros en contacto con otros invitados para que podáis compartir coche.",
-
 
         "faq.updates.q":
           "¿Cómo sabremos si hay información nueva?",
 
-
         "faq.updates.a":
           "¡Iremos actualizando toda la información por el grupo de WhatsApp!",
-
 
         "closing.eyebrow":
           "Os esperamos",
 
-
         "closing.title":
           "¿Vienes?",
-
 
         "closing.lead":
           "La confirmación de asistencia se activará pronto. Cuando esté preparada, podréis responder desde aquí mismo.",
 
-
         "closing.countdown":
           "Cada vez falta menos...",
-
 
         "closing.button":
           "Confirmación disponible pronto",
 
-
         "count.days":
           "días",
-
 
         "count.hours":
           "horas",
 
-
         "count.minutes":
           "min",
-
 
         "count.seconds":
           "seg",
 
-
         "footer.invitation":
           "Volver a abrir la invitación",
-
 
         "footer.date":
           "Luis i Núria · 24 de junio de 2028",
 
-
         "invitation.art.alt":
           "Acuarela de Torre d'en Bru",
-
 
         "aria.open":
           "Abrir la invitación",
 
-
         "aria.reopen":
           "Volver a ver la invitación",
-
 
         "aria.menu":
           "Abrir menú"
@@ -1012,7 +862,6 @@ document.addEventListener(
     function showEnvelopeFrame(
       frame
     ) {
-
 
       if (
         !envelopeClosed ||
