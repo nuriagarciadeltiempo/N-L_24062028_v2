@@ -1003,10 +1003,6 @@ document.addEventListener(
 
     /* =====================================================
        MOSTRAR UNA ÚNICA IMAGEN DEL SOBRE
-
-       Esta función es la clave.
-
-       Nunca habrá dos sobres visibles simultáneamente.
        ===================================================== */
 
     function showEnvelopeFrame(
@@ -1053,20 +1049,25 @@ document.addEventListener(
     /* =====================================================
        ABRIR INVITACIÓN
 
-       FASE 1
+       0 ms
        Sobre cerrado.
 
-       FASE 2 · 100 ms
+       90 ms
        Sobre abierto.
 
-       FASE 3 · 420 ms
-       Sobre abierto con la invitación saliendo.
+       300 ms
+       Sobre abierto + invitación.
 
-       FASE 4 · 1450 ms
-       Desaparece TODO el sobre.
+       760 ms
+       La composición empieza a subir.
 
-       FASE 5 · 1680 ms
-       Aparece la invitación final SOLA.
+       1220 ms
+       Crossfade:
+       el sobre desaparece mientras aparece
+       la invitación final.
+
+       1680 ms
+       Invitación final completamente sola.
        ===================================================== */
 
     if (
@@ -1100,7 +1101,9 @@ document.addEventListener(
           invitationGate
             .classList
             .remove(
-              "is-envelope-gone",
+              "is-card-preview",
+              "is-card-lifted",
+              "is-card-handoff",
               "is-open"
             );
 
@@ -1112,6 +1115,20 @@ document.addEventListener(
             );
 
 
+          invitationCard
+            .setAttribute(
+              "aria-hidden",
+              "true"
+            );
+
+
+          invitationCard
+            .setAttribute(
+              "inert",
+              ""
+            );
+
+
           openInvitation.disabled =
             true;
 
@@ -1119,8 +1136,6 @@ document.addEventListener(
 
           /* ===============================================
              2 · SOBRE ABIERTO
-
-             Es una fase corta.
              =============================================== */
 
           scheduleInvitation(
@@ -1131,7 +1146,7 @@ document.addEventListener(
               );
 
             },
-            100
+            90
           );
 
 
@@ -1139,11 +1154,8 @@ document.addEventListener(
           /* ===============================================
              3 · SOBRE + INVITACIÓN
 
-             Aquí sobre_tarjeta_LN.png sustituye
-             COMPLETAMENTE al sobre abierto.
-
-             No hay fundido.
-             No hay dos PNG a la vez.
+             La imagen de sobre_tarjeta_LN.png
+             aparece rápidamente después del sobre abierto.
              =============================================== */
 
           scheduleInvitation(
@@ -1153,38 +1165,51 @@ document.addEventListener(
                 "card"
               );
 
-            },
-            420
-          );
-
-
-
-          /* ===============================================
-             4 · DESAPARECE TODO EL SOBRE
-
-             La invitación HTML todavía sigue invisible.
-             =============================================== */
-
-          scheduleInvitation(
-            () => {
 
               invitationGate
                 .classList
                 .add(
-                  "is-envelope-gone"
+                  "is-card-preview"
                 );
 
             },
-            1450
+            300
           );
 
 
 
           /* ===============================================
-             5 · INVITACIÓN FINAL SOLA
+             4 · LA TARJETA "SUBE"
 
-             Cuando llegamos aquí el PNG del sobre ya
-             se ha desvanecido completamente.
+             Seguimos mostrando sobre_tarjeta_LN.png,
+             pero movemos ligeramente la composición.
+             =============================================== */
+
+          scheduleInvitation(
+            () => {
+
+              invitationGate
+                .classList
+                .add(
+                  "is-card-lifted"
+                );
+
+            },
+            760
+          );
+
+
+
+          /* ===============================================
+             5 · HANDOFF
+
+             Aquí ocurre el cambio clave:
+
+             el PNG del sobre empieza a desaparecer
+             AL MISMO TIEMPO que empieza a aparecer
+             la invitación HTML.
+
+             Nunca quedan las dos invisibles.
              =============================================== */
 
           scheduleInvitation(
@@ -1194,7 +1219,7 @@ document.addEventListener(
               invitationGate
                 .classList
                 .add(
-                  "is-open"
+                  "is-card-handoff"
                 );
 
 
@@ -1210,6 +1235,28 @@ document.addEventListener(
                   "inert"
                 );
 
+
+            },
+            1220
+          );
+
+
+
+          /* ===============================================
+             6 · INVITACIÓN FINAL
+
+             El fundido ya ha terminado.
+             Quitamos completamente el escenario del sobre.
+             =============================================== */
+
+          scheduleInvitation(
+            () => {
+
+              invitationGate
+                .classList
+                .add(
+                  "is-open"
+                );
 
             },
             1680
@@ -1228,7 +1275,7 @@ document.addEventListener(
                 });
 
             },
-            2050
+            1900
           );
 
 
@@ -1390,14 +1437,12 @@ document.addEventListener(
         .remove(
           "is-leaving",
           "is-opening",
-          "is-envelope-gone",
+          "is-card-preview",
+          "is-card-lifted",
+          "is-card-handoff",
           "is-open"
         );
 
-
-      /*
-        Volvemos inequívocamente al sobre cerrado.
-      */
 
       showEnvelopeFrame(
         "closed"
