@@ -57,7 +57,7 @@
   </script>
 
 
-  <!-- PRELOAD DE LAS 3 FASES DEL SOBRE -->
+  <!-- PRELOAD SOBRE -->
 
   <link
     rel="preload"
@@ -78,15 +78,24 @@
   >
 
 
+  <!-- PRELOAD PORTADA -->
+
+  <link
+    rel="preload"
+    as="image"
+    href="assets/images/portada.webp"
+  >
+
+
   <!-- VERSIÓN PARA EVITAR CACHÉ -->
 
   <link
     rel="stylesheet"
-    href="styles.css?v=20261214-24"
+    href="styles.css?v=20261214-25"
   >
 
   <script
-    src="script.js?v=20261214-24"
+    src="script.js?v=20261214-25"
     defer
   ></script>
 
@@ -97,7 +106,7 @@
 
 
   <!-- =====================================================
-       INVITACIÓ D'ENTRADA
+       INVITACIÓN
        ===================================================== -->
 
   <section
@@ -112,8 +121,6 @@
       aria-hidden="true"
     ></div>
 
-
-    <!-- IDIOMA -->
 
     <div
       class="language-switch language-switch--gate"
@@ -138,9 +145,7 @@
 
 
 
-    <!-- ===================================================
-         SOBRE
-         =================================================== -->
+    <!-- SOBRE -->
 
     <div
       class="envelope-photo-stage"
@@ -151,8 +156,6 @@
       <div class="envelope-photo-stack">
 
 
-        <!-- 1 · SOBRE CERRADO -->
-
         <img
           id="envelope-frame-closed"
           class="envelope-frame"
@@ -161,8 +164,6 @@
           aria-hidden="true"
         >
 
-
-        <!-- 2 · SOBRE ABIERTO -->
 
         <img
           id="envelope-frame-open"
@@ -174,8 +175,6 @@
         >
 
 
-        <!-- 3 · SOBRE ABIERTO + INVITACIÓN -->
-
         <img
           id="envelope-frame-card"
           class="envelope-frame"
@@ -185,8 +184,6 @@
           hidden
         >
 
-
-        <!-- CLICK SOBRE LOS CORAZONES -->
 
         <button
           class="envelope-click-target"
@@ -218,9 +215,7 @@
 
 
 
-    <!-- ===================================================
-         4 · INVITACIÓN FINAL
-         =================================================== -->
+    <!-- INVITACIÓN FINAL -->
 
     <article
       class="invitation-card"
@@ -521,12 +516,12 @@
         <div class="hero-art reveal">
 
 
-          <div class="hero-art__frame">
+          <div class="hero-art__frame hero-art__frame--photo">
 
             <img
-              src="assets/images/torre-en-bru-watercolor.png"
-              alt="Aquarel·la de Torre d'en Bru"
-              data-i18n-alt="invitation.art.alt"
+              src="assets/images/portada.webp"
+              alt="Luis i Núria sota un arbre"
+              data-i18n-alt="photo.cover.alt"
             >
 
           </div>
@@ -592,7 +587,9 @@
 
 
 
-    <!-- FOTO 01 -->
+    <!-- =====================================================
+         PAREJA 1
+         ===================================================== -->
 
     <section class="couple-break couple-break--wide">
 
@@ -603,10 +600,10 @@
 
 
         <img
-          src="assets/images/novios_01.jpg"
+          src="assets/images/pareja_1.webp"
           data-couple-image
           loading="lazy"
-          alt="Luis i Núria"
+          alt="Luis i Núria al costat del llac"
           data-i18n-alt="photo.one.alt"
         >
 
@@ -710,8 +707,6 @@
 
 
 
-          <!-- ARRIBADA -->
-
           <article class="timeline-stop reveal">
 
             <span class="timeline-flower" aria-hidden="true">
@@ -759,8 +754,6 @@
           </article>
 
 
-
-          <!-- CERIMÒNIA -->
 
           <article class="timeline-stop reveal">
 
@@ -810,8 +803,6 @@
 
 
 
-          <!-- APERITIU -->
-
           <article class="timeline-stop reveal">
 
             <span class="timeline-flower" aria-hidden="true">
@@ -860,8 +851,6 @@
 
 
 
-          <!-- SOPAR -->
-
           <article class="timeline-stop reveal">
 
             <span class="timeline-flower" aria-hidden="true">
@@ -909,8 +898,6 @@
           </article>
 
 
-
-          <!-- FESTA -->
 
           <article class="timeline-stop reveal">
 
@@ -968,6 +955,51 @@
         >
           Horaris i detalls definitius més endavant.
         </p>
+
+
+      </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         PAREJA 2.1 · FOTO ROMÁNTICA
+         ===================================================== -->
+
+    <section class="couple-break couple-break--sunset">
+
+
+      <div class="couple-break__inner">
+
+
+        <figure
+          class="couple-photo couple-photo--sunset reveal"
+        >
+
+
+          <img
+            src="assets/images/pareja_2.1.webp"
+            data-couple-image
+            loading="lazy"
+            alt="Luis i Núria al capvespre"
+            data-i18n-alt="photo.two.alt"
+          >
+
+
+          <div class="couple-photo__placeholder">
+
+            <span>02</span>
+
+            <p data-i18n="photo.placeholder">
+              Espai reservat per a una foto vostra
+            </p>
+
+          </div>
+
+
+        </figure>
 
 
       </div>
@@ -1076,31 +1108,33 @@
 
 
 
-    <!-- FOTO 02 -->
+    <!-- =====================================================
+         PAREJA 3 · CON EL PERRO
+         ===================================================== -->
 
-    <section class="couple-break couple-break--editorial">
+    <section class="couple-break couple-break--family">
 
 
       <div class="couple-break__inner">
 
 
         <figure
-          class="couple-photo couple-photo--two reveal"
+          class="couple-photo couple-photo--family reveal"
         >
 
 
           <img
-            src="assets/images/novios_02.jpg"
+            src="assets/images/pareja_3.webp"
             data-couple-image
             loading="lazy"
-            alt="Luis i Núria"
-            data-i18n-alt="photo.two.alt"
+            alt="Luis, Núria i el seu gos"
+            data-i18n-alt="photo.family.alt"
           >
 
 
           <div class="couple-photo__placeholder">
 
-            <span>02</span>
+            <span>03</span>
 
             <p data-i18n="photo.placeholder">
               Espai reservat per a una foto vostra
@@ -1317,7 +1351,7 @@
 
 
     <!-- =====================================================
-         FINAL
+         FINAL · DESPEDIDA
          ===================================================== -->
 
     <section
@@ -1335,17 +1369,17 @@
 
 
           <img
-            src="assets/images/novios_03.jpg"
+            src="assets/images/despedida.webp"
             data-couple-image
             loading="lazy"
-            alt="Luis i Núria"
-            data-i18n-alt="photo.three.alt"
+            alt="Luis i Núria caminant junts al capvespre"
+            data-i18n-alt="photo.goodbye.alt"
           >
 
 
           <div class="couple-photo__placeholder">
 
-            <span>03</span>
+            <span>04</span>
 
             <p data-i18n="photo.placeholder">
               Espai reservat per a una foto vostra
