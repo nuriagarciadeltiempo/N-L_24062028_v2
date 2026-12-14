@@ -57,7 +57,7 @@
   </script>
 
 
-  <!-- Precarga del sobre -->
+  <!-- PRELOAD SOBRE -->
 
   <link
     rel="preload"
@@ -74,11 +74,11 @@
 
   <link
     rel="stylesheet"
-    href="styles.css?v=20261214-08"
+    href="styles.css?v=20261214-10"
   >
 
   <script
-    src="script.js?v=20261214-08"
+    src="script.js?v=20261214-10"
     defer
   ></script>
 
@@ -131,7 +131,7 @@
 
 
     <!-- ===================================================
-         SOBRE
+         ESCENA DEL SOBRE
          =================================================== -->
 
     <div
@@ -163,50 +163,97 @@
         >
 
 
-        <!--
-          TARJETA REAL.
 
-          Esta tarjeta sustituye a la tercera fotografía.
-          Puede moverse de forma continua.
-        -->
+        <!-- =================================================
+             LA INVITACIÓN REAL
 
-        <div
-          class="envelope-live-card"
+             Esta misma tarjeta sale del sobre y termina
+             convirtiéndose en la invitación completa.
+             ================================================= -->
+
+        <article
+          class="invitation-card"
+          id="invitation-card"
           aria-hidden="true"
+          inert
         >
 
 
-          <div class="envelope-live-card__art">
+          <div class="invitation-card__art">
 
             <img
               src="assets/images/torre-en-bru-watercolor.png"
-              alt=""
+              alt="Aquarel·la de Torre d'en Bru"
+              data-i18n-alt="invitation.art.alt"
             >
 
           </div>
 
 
-          <div class="envelope-live-card__text">
+          <div class="invitation-card__copy">
 
-            <span data-i18n="inv.kicker">
+
+            <p
+              class="invitation-kicker"
+              data-i18n="inv.kicker"
+            >
               Ens casem
-            </span>
+            </p>
 
-            <strong>
+
+            <h1>
               Luis <em>&</em> Núria
-            </strong>
+            </h1>
 
-            <small>
-              24 · 06 · 2028
-            </small>
+
+            <p
+              class="invitation-date"
+              data-i18n="inv.date"
+            >
+              24 de juny de 2028
+            </p>
+
+
+            <div class="invitation-rule"></div>
+
+
+            <p class="invitation-place">
+              Casa Rural Torre d'en Bru
+            </p>
+
+
+            <p class="invitation-address">
+              Ctra. Barcelona, s/n
+              <br>
+              08500 Vic, Barcelona
+            </p>
+
+
+            <button
+              class="button button--primary invitation-enter"
+              id="enter-site"
+              type="button"
+            >
+
+              <span data-i18n="inv.enter">
+                Descobriu la celebració
+              </span>
+
+              <span aria-hidden="true">
+                →
+              </span>
+
+            </button>
+
 
           </div>
 
 
-        </div>
+        </article>
 
 
-        <!-- ZONA CLICABLE -->
+
+        <!-- BOTÓN INVISIBLE SOBRE EL SELLO -->
 
         <button
           class="envelope-click-target"
@@ -237,92 +284,6 @@
     </div>
 
 
-
-    <!-- ===================================================
-         INVITACIÓ COMPLETA
-         =================================================== -->
-
-    <article
-      class="invitation-card"
-      id="invitation-card"
-      aria-hidden="true"
-    >
-
-
-      <div class="invitation-card__art">
-
-        <img
-          src="assets/images/torre-en-bru-watercolor.png"
-          alt="Aquarel·la de Torre d'en Bru"
-          data-i18n-alt="invitation.art.alt"
-        >
-
-      </div>
-
-
-
-      <div class="invitation-card__copy">
-
-
-        <p
-          class="invitation-kicker"
-          data-i18n="inv.kicker"
-        >
-          Ens casem
-        </p>
-
-
-        <h1>
-          Luis <em>&</em> Núria
-        </h1>
-
-
-        <p
-          class="invitation-date"
-          data-i18n="inv.date"
-        >
-          24 de juny de 2028
-        </p>
-
-
-        <div class="invitation-rule"></div>
-
-
-        <p class="invitation-place">
-          Casa Rural Torre d'en Bru
-        </p>
-
-
-        <p class="invitation-address">
-          Ctra. Barcelona, s/n
-          <br>
-          08500 Vic, Barcelona
-        </p>
-
-
-        <button
-          class="button button--primary invitation-enter"
-          id="enter-site"
-          type="button"
-        >
-
-          <span data-i18n="inv.enter">
-            Descobriu la celebració
-          </span>
-
-          <span aria-hidden="true">
-            →
-          </span>
-
-        </button>
-
-
-      </div>
-
-
-    </article>
-
-
   </section>
 
 
@@ -337,7 +298,7 @@
   >
 
 
-    <!-- LOGO OFICIAL -->
+    <!-- LOGO CORAZONES -->
 
     <button
       class="brand"
@@ -355,8 +316,6 @@
       >
 
 
-        <!-- COR GRAN · L -->
-
         <path
           class="brand-heart brand-heart--large"
           d="
@@ -369,8 +328,6 @@
           "
         ></path>
 
-
-        <!-- COR PETIT · N -->
 
         <path
           class="brand-heart brand-heart--small"
@@ -419,7 +376,7 @@
 
 
 
-    <!-- NAVEGACIÓ -->
+    <!-- NAV -->
 
     <nav
       id="main-nav"
@@ -472,8 +429,6 @@
     </nav>
 
 
-
-    <!-- IDIOMA + MENÚ -->
 
     <div class="header-actions">
 
@@ -678,9 +633,7 @@
 
         <div class="couple-photo__placeholder">
 
-          <span>
-            01
-          </span>
+          <span>01</span>
 
           <p data-i18n="photo.placeholder">
             Espai reservat per a una foto vostra
@@ -740,8 +693,6 @@
 
         <div class="timeline-journey">
 
-
-          <!-- ENREDADERA -->
 
           <svg
             class="timeline-route"
@@ -881,37 +832,17 @@
                   <ellipse cx="14" cy="35" rx="15" ry="6"></ellipse>
                   <ellipse cx="56" cy="35" rx="15" ry="6"></ellipse>
 
-                  <ellipse
-                    cx="20"
-                    cy="20"
-                    rx="6"
-                    ry="14"
-                    transform="rotate(-45 20 20)"
-                  ></ellipse>
+                  <ellipse cx="20" cy="20" rx="6" ry="14"
+                    transform="rotate(-45 20 20)"></ellipse>
 
-                  <ellipse
-                    cx="50"
-                    cy="20"
-                    rx="6"
-                    ry="14"
-                    transform="rotate(45 50 20)"
-                  ></ellipse>
+                  <ellipse cx="50" cy="20" rx="6" ry="14"
+                    transform="rotate(45 50 20)"></ellipse>
 
-                  <ellipse
-                    cx="20"
-                    cy="50"
-                    rx="6"
-                    ry="14"
-                    transform="rotate(45 20 50)"
-                  ></ellipse>
+                  <ellipse cx="20" cy="50" rx="6" ry="14"
+                    transform="rotate(45 20 50)"></ellipse>
 
-                  <ellipse
-                    cx="50"
-                    cy="50"
-                    rx="6"
-                    ry="14"
-                    transform="rotate(-45 50 50)"
-                  ></ellipse>
+                  <ellipse cx="50" cy="50" rx="6" ry="14"
+                    transform="rotate(-45 50 50)"></ellipse>
 
                   <circle
                     class="timeline-daisy__centre"
@@ -964,37 +895,17 @@
                   <ellipse cx="14" cy="35" rx="15" ry="6"></ellipse>
                   <ellipse cx="56" cy="35" rx="15" ry="6"></ellipse>
 
-                  <ellipse
-                    cx="20"
-                    cy="20"
-                    rx="6"
-                    ry="14"
-                    transform="rotate(-45 20 20)"
-                  ></ellipse>
+                  <ellipse cx="20" cy="20" rx="6" ry="14"
+                    transform="rotate(-45 20 20)"></ellipse>
 
-                  <ellipse
-                    cx="50"
-                    cy="20"
-                    rx="6"
-                    ry="14"
-                    transform="rotate(45 50 20)"
-                  ></ellipse>
+                  <ellipse cx="50" cy="20" rx="6" ry="14"
+                    transform="rotate(45 50 20)"></ellipse>
 
-                  <ellipse
-                    cx="20"
-                    cy="50"
-                    rx="6"
-                    ry="14"
-                    transform="rotate(45 20 50)"
-                  ></ellipse>
+                  <ellipse cx="20" cy="50" rx="6" ry="14"
+                    transform="rotate(45 20 50)"></ellipse>
 
-                  <ellipse
-                    cx="50"
-                    cy="50"
-                    rx="6"
-                    ry="14"
-                    transform="rotate(-45 50 50)"
-                  ></ellipse>
+                  <ellipse cx="50" cy="50" rx="6" ry="14"
+                    transform="rotate(-45 50 50)"></ellipse>
 
                   <circle
                     class="timeline-daisy__centre"
@@ -1047,37 +958,17 @@
                   <ellipse cx="14" cy="35" rx="15" ry="6"></ellipse>
                   <ellipse cx="56" cy="35" rx="15" ry="6"></ellipse>
 
-                  <ellipse
-                    cx="20"
-                    cy="20"
-                    rx="6"
-                    ry="14"
-                    transform="rotate(-45 20 20)"
-                  ></ellipse>
+                  <ellipse cx="20" cy="20" rx="6" ry="14"
+                    transform="rotate(-45 20 20)"></ellipse>
 
-                  <ellipse
-                    cx="50"
-                    cy="20"
-                    rx="6"
-                    ry="14"
-                    transform="rotate(45 50 20)"
-                  ></ellipse>
+                  <ellipse cx="50" cy="20" rx="6" ry="14"
+                    transform="rotate(45 50 20)"></ellipse>
 
-                  <ellipse
-                    cx="20"
-                    cy="50"
-                    rx="6"
-                    ry="14"
-                    transform="rotate(45 20 50)"
-                  ></ellipse>
+                  <ellipse cx="20" cy="50" rx="6" ry="14"
+                    transform="rotate(45 20 50)"></ellipse>
 
-                  <ellipse
-                    cx="50"
-                    cy="50"
-                    rx="6"
-                    ry="14"
-                    transform="rotate(-45 50 50)"
-                  ></ellipse>
+                  <ellipse cx="50" cy="50" rx="6" ry="14"
+                    transform="rotate(-45 50 50)"></ellipse>
 
                   <circle
                     class="timeline-daisy__centre"
@@ -1130,37 +1021,17 @@
                   <ellipse cx="14" cy="35" rx="15" ry="6"></ellipse>
                   <ellipse cx="56" cy="35" rx="15" ry="6"></ellipse>
 
-                  <ellipse
-                    cx="20"
-                    cy="20"
-                    rx="6"
-                    ry="14"
-                    transform="rotate(-45 20 20)"
-                  ></ellipse>
+                  <ellipse cx="20" cy="20" rx="6" ry="14"
+                    transform="rotate(-45 20 20)"></ellipse>
 
-                  <ellipse
-                    cx="50"
-                    cy="20"
-                    rx="6"
-                    ry="14"
-                    transform="rotate(45 50 20)"
-                  ></ellipse>
+                  <ellipse cx="50" cy="20" rx="6" ry="14"
+                    transform="rotate(45 50 20)"></ellipse>
 
-                  <ellipse
-                    cx="20"
-                    cy="50"
-                    rx="6"
-                    ry="14"
-                    transform="rotate(45 20 50)"
-                  ></ellipse>
+                  <ellipse cx="20" cy="50" rx="6" ry="14"
+                    transform="rotate(45 20 50)"></ellipse>
 
-                  <ellipse
-                    cx="50"
-                    cy="50"
-                    rx="6"
-                    ry="14"
-                    transform="rotate(-45 50 50)"
-                  ></ellipse>
+                  <ellipse cx="50" cy="50" rx="6" ry="14"
+                    transform="rotate(-45 50 50)"></ellipse>
 
                   <circle
                     class="timeline-daisy__centre"
@@ -1314,9 +1185,7 @@
          FOTO 02
          =================================================== -->
 
-    <section
-      class="couple-break couple-break--editorial"
-    >
+    <section class="couple-break couple-break--editorial">
 
 
       <div class="couple-break__inner">
@@ -1338,9 +1207,7 @@
 
           <div class="couple-photo__placeholder">
 
-            <span>
-              02
-            </span>
+            <span>02</span>
 
             <p data-i18n="photo.placeholder">
               Espai reservat per a una foto vostra
@@ -1585,9 +1452,7 @@
 
           <div class="couple-photo__placeholder">
 
-            <span>
-              03
-            </span>
+            <span>03</span>
 
             <p data-i18n="photo.placeholder">
               Espai reservat per a una foto vostra
@@ -1635,60 +1500,32 @@
 
 
           <div
-            class="countdown countdown--closing"
+            class="countdown"
             data-countdown="2028-06-24T18:00:00+02:00"
           >
 
 
             <div>
-
-              <strong data-days>
-                000
-              </strong>
-
-              <span data-i18n="count.days">
-                dies
-              </span>
-
+              <strong data-days>000</strong>
+              <span data-i18n="count.days">dies</span>
             </div>
 
 
             <div>
-
-              <strong data-hours>
-                00
-              </strong>
-
-              <span data-i18n="count.hours">
-                hores
-              </span>
-
+              <strong data-hours>00</strong>
+              <span data-i18n="count.hours">hores</span>
             </div>
 
 
             <div>
-
-              <strong data-minutes>
-                00
-              </strong>
-
-              <span data-i18n="count.minutes">
-                min
-              </span>
-
+              <strong data-minutes>00</strong>
+              <span data-i18n="count.minutes">min</span>
             </div>
 
 
             <div>
-
-              <strong data-seconds>
-                00
-              </strong>
-
-              <span data-i18n="count.seconds">
-                seg
-              </span>
-
+              <strong data-seconds>00</strong>
+              <span data-i18n="count.seconds">seg</span>
             </div>
 
 
