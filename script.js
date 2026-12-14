@@ -3,10 +3,6 @@ document.addEventListener(
   () => {
 
 
-    /* =====================================================
-       ELEMENTOS GENERALES
-       ===================================================== */
-
     const body =
       document.body;
 
@@ -49,15 +45,7 @@ document.addEventListener(
     const translations = {
 
 
-      /* ===================================================
-         CATALÀ
-         =================================================== */
-
       ca: {
-
-
-        "meta.description":
-          "Casament de Luis i Núria · 24 de juny de 2028 · Torre d'en Bru, Vic",
 
 
         "gate.open":
@@ -363,15 +351,7 @@ document.addEventListener(
 
 
 
-      /* ===================================================
-         ESPAÑOL
-         =================================================== */
-
       es: {
-
-
-        "meta.description":
-          "Boda de Luis y Núria · 24 de junio de 2028 · Torre d'en Bru, Vic",
 
 
         "gate.open":
@@ -720,7 +700,7 @@ document.addEventListener(
 
       } catch {
 
-        /* No hacemos nada */
+        /* nada */
 
       }
 
@@ -912,7 +892,7 @@ document.addEventListener(
 
 
     /* =====================================================
-       INVITACIÓ
+       INVITACIÓN
        ===================================================== */
 
     const invitationGate =
@@ -951,9 +931,57 @@ document.addEventListener(
       );
 
 
+    let invitationTimers =
+      [];
+
+
+
+    function clearInvitationTimers() {
+
+      invitationTimers
+        .forEach(
+          timer => {
+
+            window.clearTimeout(
+              timer
+            );
+
+          }
+        );
+
+
+      invitationTimers =
+        [];
+
+    }
+
+
+
+    function scheduleInvitation(
+      callback,
+      delay
+    ) {
+
+      const timer =
+        window.setTimeout(
+          callback,
+          delay
+        );
+
+
+      invitationTimers
+        .push(
+          timer
+        );
+
+    }
+
+
 
     /* =====================================================
-       SOBRE · TRANSICIÓN RÁPIDA Y FLUIDA
+       ABRIR SOBRE
+
+       TOTAL: ~2,25 SEGUNDOS
        ===================================================== */
 
     if (
@@ -981,6 +1009,9 @@ document.addEventListener(
           }
 
 
+          clearInvitationTimers();
+
+
           invitationGate
             .classList
             .add(
@@ -994,10 +1025,10 @@ document.addEventListener(
 
 
           /* ===============================================
-             1 · EL SOBRE EMPIEZA A ABRIRSE
+             1 · SOBRE ABIERTO
              =============================================== */
 
-          window.setTimeout(
+          scheduleInvitation(
             () => {
 
               invitationGate
@@ -1007,19 +1038,16 @@ document.addEventListener(
                 );
 
             },
-            80
+            60
           );
 
 
 
           /* ===============================================
-             2 · APARECE LA TARJETA
-
-             El sobre abierto ya es visible, pero no dejamos
-             una pausa demasiado larga.
+             2 · LA MISMA INVITACIÓN EMPIEZA A ASOMAR
              =============================================== */
 
-          window.setTimeout(
+          scheduleInvitation(
             () => {
 
               invitationGate
@@ -1029,16 +1057,16 @@ document.addEventListener(
                 );
 
             },
-            1050
+            650
           );
 
 
 
           /* ===============================================
-             3 · LA TARJETA SALE DEL SOBRE
+             3 · LA INVITACIÓN SALE DEL SOBRE
              =============================================== */
 
-          window.setTimeout(
+          scheduleInvitation(
             () => {
 
               invitationGate
@@ -1048,18 +1076,16 @@ document.addEventListener(
                 );
 
             },
-            1750
+            1250
           );
 
 
 
           /* ===============================================
-             4 · INVITACIÓN COMPLETA
-
-             Tiempo total aproximado: 3 segundos.
+             4 · LA INVITACIÓN QUEDA COMPLETAMENTE ABIERTA
              =============================================== */
 
-          window.setTimeout(
+          scheduleInvitation(
             () => {
 
               invitationGate
@@ -1076,13 +1102,29 @@ document.addEventListener(
                 );
 
 
+              invitationCard
+                .removeAttribute(
+                  "inert"
+                );
+
+            },
+            2250
+          );
+
+
+
+          /* FOCUS DESPUÉS DE TERMINAR EL MOVIMIENTO */
+
+          scheduleInvitation(
+            () => {
+
               enterSite
                 ?.focus({
                   preventScroll: true
                 });
 
             },
-            3000
+            2500
           );
 
 
@@ -1095,7 +1137,7 @@ document.addEventListener(
 
 
     /* =====================================================
-       ENTRAR A LA WEB
+       ENTRAR EN LA WEB
        ===================================================== */
 
     if (
@@ -1107,6 +1149,9 @@ document.addEventListener(
       enterSite.addEventListener(
         "click",
         () => {
+
+
+          clearInvitationTimers();
 
 
           invitationGate
@@ -1139,7 +1184,7 @@ document.addEventListener(
                 });
 
             },
-            700
+            600
           );
 
 
@@ -1213,6 +1258,9 @@ document.addEventListener(
       }
 
 
+      clearInvitationTimers();
+
+
       closeMenu();
 
 
@@ -1225,12 +1273,6 @@ document.addEventListener(
       invitationGate.hidden =
         false;
 
-
-      /*
-       * Quitamos temporalmente las transiciones
-       * para evitar que la animación se reproduzca
-       * al revés durante el reset.
-       */
 
       invitationGate
         .classList
@@ -1258,6 +1300,13 @@ document.addEventListener(
         );
 
 
+      invitationCard
+        .setAttribute(
+          "inert",
+          ""
+        );
+
+
       openInvitation.disabled =
         false;
 
@@ -1279,6 +1328,7 @@ document.addEventListener(
           window.requestAnimationFrame(
             () => {
 
+
               invitationGate
                 .classList
                 .remove(
@@ -1290,6 +1340,7 @@ document.addEventListener(
                 .focus({
                   preventScroll: true
                 });
+
 
             }
           );
@@ -1534,8 +1585,7 @@ document.addEventListener(
 
           {
 
-            threshold:
-              .12,
+            threshold: .12,
 
             rootMargin:
               "0px 0px -6% 0px"
